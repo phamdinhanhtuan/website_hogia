@@ -1,0 +1,10 @@
+{
+  "name": "HOGIA GSP GMP WMS",
+  "short_name": "HOGIA WMS",
+  "description": "Warehouse and production management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#123b5d",
+  "icons": []
+}

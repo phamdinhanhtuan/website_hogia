@@ -1,0 +1,24 @@
+{
+  "name": "hogia-gsp-gmp-wms",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace @hogia/api",
+    "dev:web": "npm run dev --workspace @hogia/web",
+    "build:api": "npm run build --workspace @hogia/api",
+    "build:web": "npm run build --workspace @hogia/web",
+    "typecheck:api": "npm run typecheck --workspace @hogia/api",
+    "typecheck:web": "npm run typecheck --workspace @hogia/web",
+    "test:api": "npm test --workspace @hogia/api",
+    "lint:api": "npm run lint --workspace @hogia/api"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
