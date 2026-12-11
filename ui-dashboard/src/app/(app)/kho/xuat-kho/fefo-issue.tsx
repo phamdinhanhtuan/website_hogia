@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 const MIN_REASON = 20;
 const MATERIAL_OPTIONS = ["PARA", "TBS", "LAC"];
 
-const TIER_LABEL: Record<1 | 2 | 3, string> = { 1: "T1 · Bao dùng dở", 2: "T2 · FEFO HSD gần nhất", 3: "T3 · STT bao nhỏ nhất" };
+const TIER_LABEL: Record<1 | 2 | 3, string> = { 1: "Ưu tiên 1: bao dùng dở", 2: "Ưu tiên 2: HSD gần nhất", 3: "Ưu tiên 3: số thứ tự bao nhỏ nhất" };
 
 type Req = OverrideRequest & { fresh?: boolean };
 
@@ -44,7 +44,7 @@ export function FefoIssue() {
     if (c === expected.qr) {
       setTaken((t) => [...t, c]);
       setBlocked(null);
-      toast.success("Đúng quy tắc — lấy bao", { description: c });
+      toast.success("Đúng quy tắc, lấy bao này", { description: c });
       return;
     }
     const skip = skipped.find((s) => s.qr === c);
@@ -71,7 +71,7 @@ export function FefoIssue() {
     };
     setOverrideOpen(false);
     setReason("");
-    toast.info("Đã gửi yêu cầu qua WebSocket", { description: "Trưởng kho nhận thông báo ngay lập tức." });
+    toast.info("Đã gửi yêu cầu cho Trưởng kho", { description: "Trưởng kho nhận thông báo ngay." });
     setTimeout(() => setRequests((r) => [req, ...r]), 700);
   };
 
@@ -91,8 +91,7 @@ export function FefoIssue() {
   return (
     <PageBody>
       <PageHeader
-        title="Xuất kho cho sản xuất — FEFO"
-        wbs="3.5"
+        title="Xuất kho cho sản xuất theo FEFO"
         actions={
           <Select
             value={material}
@@ -144,7 +143,7 @@ export function FefoIssue() {
             {blocked && (
               <Alert variant="destructive" className="rounded-xl border-danger/40 bg-danger/5 p-4">
                 <CircleAlert />
-                <AlertTitle>Chặn xuất — sai quy tắc FEFO</AlertTitle>
+                <AlertTitle>Chặn xuất: sai quy tắc FEFO</AlertTitle>
                 <AlertDescription className="grid gap-3">
                   <p>Đã quét <span className="font-mono">{blocked.scanned}</span>, nhưng phải lấy <span className="font-mono">{blocked.expected}</span> trước.</p>
                   <div className="flex flex-wrap gap-2">
@@ -197,7 +196,7 @@ export function FefoIssue() {
 
       <div className="col-span-12 xl:col-span-4">
         <Panel className="xl:sticky xl:top-22">
-          <PanelHead title="Yêu cầu ngoại lệ" description="Trưởng kho nhận realtime" action={<Pill tone="success"><Radio className="size-3" /> WebSocket</Pill>} />
+          <PanelHead title="Yêu cầu ngoại lệ" description="Trưởng kho nhận ngay khi gửi" action={<Pill tone="success"><Radio className="size-3" /> Trực tuyến</Pill>} />
           <ul className="grid gap-3 px-5 pb-5 sm:px-6">
             {requests.map((r) => (
               <li key={r.id} className={cn("grid gap-2 rounded-xl border p-3", r.fresh && "animate-in fade-in slide-in-from-top-2 border-warning bg-warning/8")}>

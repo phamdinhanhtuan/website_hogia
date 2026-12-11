@@ -49,10 +49,9 @@ export default function ExpiryAlertsPage() {
     <PageBody>
       <PageHeader
         title="Cảnh báo hạn dùng & QC"
-        wbs="3.6"
       />
       <div className="col-span-12 sm:col-span-6 xl:col-span-3">
-        <StatCard title="Đã hết hạn — khóa xuất" value={expired.length} unit="lô" icon={OctagonAlert} tone="danger" />
+        <StatCard title="Đã hết hạn, khóa xuất" value={expired.length} unit="lô" icon={OctagonAlert} tone="danger" />
       </div>
       <div className="col-span-12 sm:col-span-6 xl:col-span-3">
         <StatCard title="Cận hạn < 90 ngày" value={near.length} unit="lô" icon={CalendarClock} tone="caution" />
@@ -61,18 +60,18 @@ export default function ExpiryAlertsPage() {
         <StatCard title="Chờ QC > 7 ngày" value={qcLate.length} unit="lô" icon={Clock3} tone="warning" />
       </div>
       <div className="col-span-12 sm:col-span-6 xl:col-span-3">
-        <StatCard title="Lần chạy gần nhất" value="00:00" icon={TimerReset} tone="success" hint="11/12/2026 · thành công · 1,8 giây" />
+        <StatCard title="Lần chạy gần nhất" value="00:00" icon={TimerReset} tone="success" hint="11/12/2026, chạy thành công trong 1,8 giây" />
       </div>
 
       <div className="col-span-12">
         <Panel>
-          <PanelHead title="Đã hết hạn (EXPIRED)" description="Toàn bộ bao của lô bị khóa xuất cứng" />
+          <PanelHead title="Đã hết hạn" description="Toàn bộ bao của lô bị khóa xuất" />
           <LotTable lots={expired} extra={(l) => <Pill tone="danger">Quá hạn {-daysUntil(l.exp)} ngày</Pill>} />
         </Panel>
       </div>
       <div className="col-span-12 xl:col-span-7">
         <Panel className="h-full">
-          <PanelHead title="Cận hạn sử dụng" description="Đỏ < 0 · Cam < 30 ngày · Vàng < 90 ngày" />
+          <PanelHead title="Cận hạn sử dụng" description="Đỏ: đã hết hạn. Cam: còn dưới 30 ngày. Vàng: còn dưới 90 ngày." />
           <LotTable lots={near} extra={(l) => <span className="inline-flex items-center gap-2"><span className="text-xs text-muted-foreground tabular-nums">còn {daysUntil(l.exp)} ngày</span><AlertBadge level={lotAlert(l).level} /></span>} />
         </Panel>
       </div>
@@ -91,7 +90,7 @@ export default function ExpiryAlertsPage() {
                 <TableRow>
                   <TableHead className="pl-4">Thời điểm</TableHead>
                   <TableHead>Thời gian chạy</TableHead>
-                  <TableHead>Gắn EXPIRED</TableHead>
+                  <TableHead>Gắn cờ hết hạn</TableHead>
                   <TableHead>Cận hạn</TableHead>
                   <TableHead>QC quá 7 ngày</TableHead>
                   <TableHead className="pr-4 text-right">Kết quả</TableHead>

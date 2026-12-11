@@ -51,7 +51,6 @@ export function Traceability() {
     <PageBody>
       <PageHeader
         title="Truy xuất nguồn gốc 2 chiều"
-        wbs="5.1"
       />
       <div className="col-span-12">
         <Panel>

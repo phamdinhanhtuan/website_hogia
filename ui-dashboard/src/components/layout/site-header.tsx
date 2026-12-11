@@ -114,7 +114,7 @@ export function SiteHeader() {
           />
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Thông báo realtime</DropdownMenuLabel>
+              <DropdownMenuLabel>Thông báo</DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             {NOTIFICATIONS.map((n) => (

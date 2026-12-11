@@ -52,8 +52,7 @@ export function WarehouseConfirm() {
   return (
     <PageBody>
       <PageHeader
-        title="Xác nhận nhập kho — lớp 2"
-        wbs="2.4"
+        title="Xác nhận nhập kho lớp 2"
       />
 
       <div className="col-span-12 grid content-start gap-4 sm:gap-6 lg:col-span-4">
@@ -165,7 +164,7 @@ export function WarehouseConfirm() {
                 onClick={() => {
                   const lot = `L2612-${selected.material}-0${Math.floor(Math.random() * 7) + 3}`;
                   finish("XAC_NHAN_LOP_2");
-                  toast.success(`Đã xác nhận lớp 2 — tạo lô kho ${lot}`, { description: "Lô chuyển sang bước Bóc tách & in tem QR." });
+                  toast.success(`Đã xác nhận lớp 2, tạo lô kho ${lot}`, { description: "Lô chuyển sang bước Bóc tách & in tem QR." });
                 }}
               >
                 <CheckCircle2 /> Xác nhận & tạo lô kho
@@ -178,7 +177,7 @@ export function WarehouseConfirm() {
       <Dialog open={reportOpen} onOpenChange={setReportOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Biên bản sai lệch — {selected?.id}</DialogTitle>
+            <DialogTitle>Biên bản sai lệch phiên {selected?.id}</DialogTitle>
             <DialogDescription>Biên bản gửi Trưởng kho và lưu kèm ảnh chứng cứ; phiên cảng giữ nguyên dữ liệu gốc.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
@@ -220,7 +219,7 @@ export function WarehouseConfirm() {
                 setReportOpen(false);
                 setNote("");
                 setEvidence([]);
-                toast.warning("Đã phát hành biên bản sai lệch", { description: `Kèm ${evidence.length} ảnh · đã gửi Trưởng kho.` });
+                toast.warning("Đã phát hành biên bản sai lệch", { description: `Kèm ${evidence.length} ảnh, đã gửi Trưởng kho.` });
               }}
             >
               Phát hành biên bản

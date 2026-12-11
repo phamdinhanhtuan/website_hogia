@@ -35,15 +35,15 @@ export function ApprovalQc() {
   const approve = (p: PendingApproval) => {
     setPending((ps) => ps.filter((x) => x.lot !== p.lot));
     setQuarantine((q) => [{ ...LOTS[0], code: p.lot, material: p.material, bags: p.bags, spec: p.spec, remaining: p.bags * p.spec, exp: p.exp, portSession: p.port, status: "BIET_TRU", qcSince: DEMO_TODAY }, ...q]);
-    toast.success(`Đã duyệt ${p.lot} → Biệt trữ QC`, { description: "In Tem Vàng · khóa xuất cứng toàn bộ bao." });
+    toast.success(`Đã duyệt ${p.lot} sang Biệt trữ QC`, { description: "In Tem Vàng và khóa xuất toàn bộ bao." });
   };
 
   const decide = () => {
     if (!dialog) return;
     setQuarantine((q) => q.filter((l) => l.code !== dialog.lot.code));
     setDecided((d) => [{ lot: dialog.lot, pass: dialog.pass, cert }, ...d]);
-    if (dialog.pass) toast.success(`${dialog.lot.code}: QC Đạt — Tem Xanh`, { description: `Mở khóa ${formatWeight(dialog.lot.remaining)} sẵn sàng xuất.` });
-    else toast.error(`${dialog.lot.code}: QC Không đạt — Tem Đỏ`, { description: "Khóa vĩnh viễn, không thể xuất." });
+    if (dialog.pass) toast.success(`${dialog.lot.code}: QC Đạt, Tem Xanh`, { description: `Mở khóa ${formatWeight(dialog.lot.remaining)} sẵn sàng xuất.` });
+    else toast.error(`${dialog.lot.code}: QC Không đạt, Tem Đỏ`, { description: "Khóa vĩnh viễn, không thể xuất." });
     setDialog(null);
     setCert("");
     setNote("");
@@ -53,7 +53,6 @@ export function ApprovalQc() {
     <PageBody>
       <PageHeader
         title="Duyệt phiên & Biệt trữ QC"
-        wbs="3.4"
       />
 
       <div className="col-span-12 flex flex-wrap items-center gap-2 rounded-2xl border bg-background p-3">
@@ -93,7 +92,7 @@ export function ApprovalQc() {
                 </ul>
                 <div className="flex justify-end gap-2 border-t px-5 py-4 sm:px-6">
                   <Button size="lg" className="h-11 rounded-xl" disabled={!allOk} onClick={() => approve(p)}>
-                    <ShieldCheck /> Phê duyệt → Biệt trữ
+                    <ShieldCheck /> Duyệt sang Biệt trữ
                   </Button>
                 </div>
               </Panel>
@@ -150,10 +149,10 @@ export function ApprovalQc() {
       <Dialog open={!!dialog} onOpenChange={(o) => !o && setDialog(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>{dialog?.pass ? "Kết luận QC Đạt" : "Kết luận QC Không đạt"} — {dialog?.lot.code}</DialogTitle>
+            <DialogTitle>{dialog?.pass ? "Kết luận QC Đạt" : "Kết luận QC Không đạt"} cho lô {dialog?.lot.code}</DialogTitle>
             <DialogDescription>
               {dialog?.pass
-                ? "Đổi sang Tem Xanh và mở khóa remaining_weight để xuất sản xuất."
+                ? "Đổi sang Tem Xanh và mở khóa khối lượng còn lại để xuất cho sản xuất."
                 : "Đổi sang Tem Đỏ và khóa vĩnh viễn. Thao tác không thể hoàn tác."}
             </DialogDescription>
           </DialogHeader>

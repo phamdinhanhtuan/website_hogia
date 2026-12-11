@@ -28,7 +28,7 @@ export default function DashboardPage() {
   const byStatus = (pred: (s: (typeof LOTS)[number]["status"]) => boolean) =>
     toKg(LOTS.filter((l) => pred(l.status)).reduce((s, l) => s + l.remaining, 0));
   const donut: DonutSlice[] = [
-    { key: "dat", label: "QC Đạt — xuất được", kg: byStatus((s) => s === "DAT"), color: "var(--success)" },
+    { key: "dat", label: "QC Đạt, xuất được", kg: byStatus((s) => s === "DAT"), color: "var(--success)" },
     { key: "biettru", label: "Biệt trữ / chờ duyệt", kg: byStatus((s) => s === "BIET_TRU" || s === "CHO_DUYET"), color: "var(--warning)" },
     { key: "khoa", label: "Khóa (Không đạt / hết hạn)", kg: byStatus((s) => s === "KHONG_DAT" || s === "HET_HAN"), color: "var(--danger)" },
   ];
@@ -45,7 +45,6 @@ export default function DashboardPage() {
     <PageBody>
       <PageHeader
         title="Dashboard tồn kho vật lý"
-        wbs="5.1"
         actions={
           <LinkButton href="/quan-tri/api" variant="outline" className="rounded-xl">
             <Download /> Xuất Excel/CSV
@@ -178,7 +177,7 @@ export default function DashboardPage() {
             title="Hoạt động gần đây"
             action={
               <Link href="/quan-tri/nhat-ky" className="text-xs font-medium text-muted-foreground hover:text-foreground">
-                Nhật ký →
+                Xem nhật ký
               </Link>
             }
           />

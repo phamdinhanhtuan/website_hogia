@@ -11,7 +11,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: { default: "HOGIA WMS", template: "%s · HOGIA WMS" },
-  description: "Quản lý Kho Nguyên liệu & Sản xuất Dược phẩm (GSP/GMP) — bản giao diện demo",
+  description: "Quản lý Kho Nguyên liệu & Sản xuất Dược phẩm (GSP/GMP), bản giao diện demo",
   applicationName: "HOGIA WMS",
 };
 

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Check, FileImage, Loader2, Lock, QrCode, ScanText, Sparkles } from "lucide-react";
+import { Check, FileImage, Loader2, Lock, QrCode, ScanText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -53,7 +53,7 @@ export function PortInspection() {
     setTimeout(() => {
       setFields(OCR_RESULT.map((f) => ({ ...f, edited: false, confirmed: f.confidence >= CONFIDENCE_THRESHOLD })));
       setExtracting(false);
-      toast.info("AI Vision đã trả JSON có cấu trúc — kiểm tra các ô được tô màu.");
+      toast.info("Đã đọc xong chứng từ. Kiểm tra lại các ô được tô màu.");
     }, 1400);
   };
 
@@ -92,7 +92,6 @@ export function PortInspection() {
     <PageBody>
       <PageHeader
         title="Kiểm hàng tại cảng"
-        wbs="2.1 – 2.3"
         actions={
           locked ? (
             <Pill tone="success"><Lock className="size-3" /> Đã chốt lớp 1</Pill>
@@ -119,7 +118,7 @@ export function PortInspection() {
         <Panel>
           <PanelHead
             title="Ảnh chứng từ"
-            description={`Nén tự động trên máy (cạnh dài ≤ ${MAX_EDGE}px, JPEG 0.8) rồi upload qua Presigned URL.`}
+            description={`Ảnh tự nén (cạnh dài tối đa ${MAX_EDGE}px) trước khi tải lên.`}
             action={
               !photos.length && (
                 <Button variant="outline" className="rounded-xl" onClick={() => setPhotos(SAMPLE_PHOTOS)}>
@@ -149,14 +148,14 @@ export function PortInspection() {
         <Panel>
           <PanelHead
             title="Đối soát kết quả AI"
-            description={`Ô tô vàng/đỏ: độ tin cậy < ${CONFIDENCE_THRESHOLD} — cần người kiểm xác nhận hoặc sửa.`}
+            description={`Ô tô vàng hoặc đỏ có độ tin cậy dưới ${CONFIDENCE_THRESHOLD.toLocaleString("vi-VN")}, cần người kiểm xác nhận hoặc sửa.`}
             action={
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" className="rounded-xl" disabled={!fields || locked} onClick={() => setScanOpen(true)}>
                   <QrCode /> Quét QR NCC
                 </Button>
                 <Button className="rounded-xl" disabled={!photos.length || extracting || locked} onClick={extract}>
-                  {extracting ? <Loader2 className="animate-spin" /> : <Sparkles />} {fields ? "Trích xuất lại" : "Trích xuất bằng AI"}
+                  {extracting ? <Loader2 className="animate-spin" /> : <ScanText />} {fields ? "Trích xuất lại" : "Trích xuất bằng AI"}
                 </Button>
               </div>
             }
@@ -165,7 +164,7 @@ export function PortInspection() {
             <div className="mx-5 mb-6 grid place-items-center gap-2 rounded-xl border border-dashed py-10 text-center sm:mx-6">
               <ScanText className="size-6 text-muted-foreground" />
               <p className="text-sm font-medium">{extracting ? "AI Vision đang đọc chứng từ…" : "Chưa có dữ liệu trích xuất"}</p>
-              <p className="max-w-sm text-xs text-muted-foreground">Trả về JSON: Mã lô, Tên nguyên liệu, Số bao, Quy cách, NSX, HSD kèm điểm tin cậy; bản gốc lưu ở raw_ocr_json.</p>
+              <p className="max-w-sm text-xs text-muted-foreground">Hệ thống đọc Mã lô, Tên nguyên liệu, Số bao, Quy cách, NSX, HSD kèm độ tin cậy của từng ô. Kết quả gốc được lưu lại để đối soát.</p>
             </div>
           ) : (
             <div className="grid gap-4 px-5 pb-6 sm:grid-cols-2 sm:px-6">
@@ -217,7 +216,7 @@ export function PortInspection() {
                     ? `Còn ${pending} ô cần xác nhận.`
                     : Object.keys(errors).length
                       ? "Sửa các lỗi kiểm tra trước khi chốt."
-                      : "Dữ liệu hợp lệ — có thể chốt phiên."}
+                      : "Dữ liệu hợp lệ, có thể chốt phiên."}
               </p>
               <Button size="lg" className="h-11 rounded-xl px-5" disabled={!canLock} onClick={() => setConfirmOpen(true)}>
                 <Lock /> Chốt phiên lớp 1
@@ -301,7 +300,7 @@ export function PortInspection() {
               onClick={() => {
                 setLocked(true);
                 setConfirmOpen(false);
-                toast.success("Đã chốt phiên KC-2612-005 — chuyển Thủ kho xác nhận lớp 2.");
+                toast.success("Đã chốt phiên KC-2612-005. Chuyển Thủ kho xác nhận lớp 2.");
               }}
             >
               <Lock /> Chốt & khóa

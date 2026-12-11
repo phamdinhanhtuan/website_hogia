@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 /** WBS 1.1: manifest PWA để cài lên màn hình chính Tablet Android/iOS. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "HOGIA WMS — Kho Nguyên liệu Dược phẩm",
+    name: "HOGIA WMS: Kho Nguyên liệu Dược phẩm",
     short_name: "HOGIA WMS",
     description: "Quản lý kho nguyên liệu & sản xuất dược phẩm chuẩn GSP/GMP",
     lang: "vi",

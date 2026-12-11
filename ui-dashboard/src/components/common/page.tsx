@@ -10,12 +10,10 @@ export function PageBody({ className, children }: { className?: string; children
 export function PageHeader({
   title,
   description,
-  wbs,
   actions,
 }: {
   title: string;
   description?: string;
-  wbs?: string;
   actions?: React.ReactNode;
 }) {
   return (
@@ -23,11 +21,6 @@ export function PageHeader({
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
-          {wbs && (
-            <span className="rounded-md border px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums" title="Đầu việc trong WBS">
-              WBS {wbs}
-            </span>
-          )}
         </div>
         {description && <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{description}</p>}
       </div>

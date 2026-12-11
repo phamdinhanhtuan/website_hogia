@@ -69,7 +69,6 @@ export function ApiExport() {
     <PageBody>
       <PageHeader
         title="Cổng API Read-only & Xuất dữ liệu"
-        wbs="1.4"
       />
 
       <div className="col-span-12 xl:col-span-7">
@@ -96,7 +95,7 @@ export function ApiExport() {
 
       <div className="col-span-12 xl:col-span-5">
         <Panel className="h-full">
-          <PanelHead title="Xuất báo cáo" description="Chỉ số lượng & khối lượng vật lý — không có cột giá trị" />
+          <PanelHead title="Xuất báo cáo" description="Chỉ có số lượng và khối lượng vật lý, không có cột giá trị tiền." />
           <div className="grid gap-4 px-5 pb-6 sm:px-6">
             <div className="grid gap-1.5">
               <Label>Loại báo cáo</Label>

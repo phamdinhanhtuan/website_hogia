@@ -77,7 +77,7 @@ export function AppSidebar() {
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success-ink" />
           <div className="text-xs leading-relaxed text-muted-foreground">
             <p className="font-medium text-foreground">Môi trường DEMO</p>
-            Dữ liệu mẫu · không kết nối backend
+            Dữ liệu mẫu, chưa kết nối hệ thống thật
           </div>
         </div>
       </SidebarFooter>

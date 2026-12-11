@@ -6,7 +6,7 @@ import { ArrowRight, Check, CircleAlert, Delete, Database, PackageX, RotateCcw, 
 import { Button } from "@/components/ui/button";
 import { PageBody, PageHeader, Panel, PanelHead } from "@/components/common/page";
 import { Pill } from "@/components/common/status";
-import { PRODUCTION_ORDERS, materialName } from "@/lib/mock-data";
+import { BAG_STATUS, PRODUCTION_ORDERS, materialName } from "@/lib/mock-data";
 import { suggestFefo } from "@/lib/fefo";
 import { formatWeight, parseToGrams, splitWeight, type Grams } from "@/lib/weight";
 import { cn } from "@/lib/utils";
@@ -63,7 +63,7 @@ export function Weighing() {
     setLegs((ls) => [...ls, { qr: bag.qr, before: bag.remaining, taken: bag.remaining }]);
     setScanned(false);
     setEntry("");
-    toast.info(`Lấy hết ${formatWeight(bag.remaining)} — bao chuyển CONSUMED`, { description: "Quét bao kế tiếp để cân bù." });
+    toast.info(`Đã lấy hết ${formatWeight(bag.remaining)}, bao này đã dùng hết`, { description: "Quét bao kế tiếp để cân bù." });
   };
 
   const confirmLeg = () => {
@@ -75,7 +75,7 @@ export function Weighing() {
 
   const commit = () => {
     setCommitted(true);
-    toast.success("Đã ghi nhận trong 1 transaction ACID", { description: `${legs.length} bao · tổng ${formatWeight(taken)} · khóa FOR UPDATE từng bao` });
+    toast.success("Đã ghi nhận lượt cân", { description: `${legs.length} bao, tổng ${formatWeight(taken)}. Các bao được ghi cùng lúc nên không lệch số.` });
   };
 
   const reset = () => {
@@ -96,7 +96,6 @@ export function Weighing() {
     <PageBody>
       <PageHeader
         title="Cân bóc tách lẻ"
-        wbs="4.2 – 4.3"
         actions={<Pill tone="info">{ORDER.code} · Lô pha chế {BATCH_NO}</Pill>}
       />
 
@@ -141,7 +140,7 @@ export function Weighing() {
                     </span>
                     <span className="flex items-center gap-3">
                       <span className="text-lg font-semibold tabular-nums">{formatWeight(l.taken)}</span>
-                      {left === 0 ? <Pill tone="neutral">CONSUMED</Pill> : <Pill tone="caution">Còn {formatWeight(left)}</Pill>}
+                      {left === 0 ? <Pill tone="neutral">{BAG_STATUS.CONSUMED}</Pill> : <Pill tone="caution">Còn {formatWeight(left)}</Pill>}
                     </span>
                   </li>
                 );
@@ -183,20 +182,13 @@ export function Weighing() {
 
             {done && !committed && (
               <Button size="lg" className="h-14 rounded-xl text-base" onClick={commit}>
-                <Database className="size-5" /> Ghi nhận ({legs.length} bao · 1 transaction)
+                <Database className="size-5" /> Ghi nhận ({legs.length} bao)
               </Button>
             )}
             {committed && (
               <div className="grid gap-3 rounded-xl border border-success/50 bg-success/8 p-4">
                 <p className="flex items-center gap-2 font-medium text-success-ink"><Check className="size-4" /> Đã lưu Paracetamol {formatWeight(taken)} cho lô {BATCH_NO}</p>
-                <pre className="overflow-x-auto rounded-lg bg-background p-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
-{`BEGIN;
-${legs.map((l) => `  SELECT … FROM bags WHERE qr='${l.qr}' FOR UPDATE;\n  UPDATE bags SET remaining_g = ${l.before - l.taken}${l.before - l.taken === 0 ? ", status='CONSUMED'" : ""} …;`).join("\n")}
-  INSERT INTO batch_dispensing_items (…, weighed_g) VALUES (…, ${taken});
-  INSERT INTO audit_logs …;
-COMMIT;`}
-                </pre>
-                <Button variant="outline" className="h-11 rounded-xl" onClick={reset}><RotateCcw /> Làm lại demo</Button>
+                <Button variant="outline" className="h-11 rounded-xl" onClick={reset}><RotateCcw /> Làm lại</Button>
               </div>
             )}
           </div>

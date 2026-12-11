@@ -16,10 +16,10 @@ import { formatWeight } from "@/lib/weight";
 import { cn } from "@/lib/utils";
 
 const PRINTERS = [
-  { value: "browser", label: "Trình duyệt — CSS @page 50×30mm" },
-  { value: "zebra", label: "QZ Tray → Zebra ZD421 (kho A)" },
-  { value: "tsc", label: "QZ Tray → TSC TE244 (kho B)" },
-  { value: "xprinter", label: "Print Bridge → Xprinter XP-420B" },
+  { value: "browser", label: "In từ trình duyệt (tem 50×30 mm)" },
+  { value: "zebra", label: "Máy in Zebra ZD421 (kho A)" },
+  { value: "tsc", label: "Máy in TSC TE244 (kho B)" },
+  { value: "xprinter", label: "Máy in Xprinter XP-420B" },
 ];
 
 export function SplitAndLabel() {
@@ -53,7 +53,7 @@ export function SplitAndLabel() {
     if (printer === "browser") {
       window.print();
     } else {
-      toast.success(`Đã gửi ${selected.size} tem tới ${PRINTERS.find((p) => p.value === printer)?.label.split("→ ")[1]}`, { description: "Lệnh in raw (ZPL/TSPL) qua cầu nối cục bộ." });
+      toast.success(`Đã gửi ${selected.size} tem tới ${PRINTERS.find((p) => p.value === printer)?.label}`, { description: "Máy in nhận lệnh in tem hàng loạt." });
     }
   };
 
@@ -63,7 +63,6 @@ export function SplitAndLabel() {
     <PageBody>
       <PageHeader
         title="Bóc tách lô & in tem QR"
-        wbs="3.1 – 3.2"
       />
 
       <div className="col-span-12 grid content-start gap-4 sm:gap-6 xl:col-span-4">

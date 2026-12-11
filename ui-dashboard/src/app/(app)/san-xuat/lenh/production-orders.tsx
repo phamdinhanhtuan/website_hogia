@@ -66,7 +66,6 @@ export function ProductionOrders() {
     <PageBody>
       <PageHeader
         title="Lệnh sản xuất & công thức BOM"
-        wbs="4.1"
         actions={<Button className="rounded-xl" onClick={() => setCreateOpen(true)}><Plus /> Tạo lệnh sản xuất</Button>}
       />
 

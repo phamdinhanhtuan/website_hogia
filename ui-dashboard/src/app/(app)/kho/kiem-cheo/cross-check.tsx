@@ -42,7 +42,7 @@ export function CrossCheck() {
     const time = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     let res: ScanResult;
     if (!ALL.includes(code)) {
-      res = { code, ok: false, message: code.startsWith(LOT) ? "Mã sai chữ ký (hash) — nghi tem giả/in lỗi" : "Bao không thuộc lô đang kiểm", at: time };
+      res = { code, ok: false, message: code.startsWith(LOT) ? "Mã không hợp lệ, nghi tem giả hoặc in lỗi" : "Bao không thuộc lô đang kiểm", at: time };
     } else if (okSet.has(code)) {
       res = { code, ok: false, message: "Đã quét trước đó (trùng)", at: time };
     } else {
@@ -63,8 +63,7 @@ export function CrossCheck() {
   return (
     <PageBody>
       <PageHeader
-        title="Kiểm chéo dán tem — 2 lớp"
-        wbs="3.3"
+        title="Kiểm chéo dán tem 2 lớp"
         actions={<Pill tone="info">Lô {LOT} · {TOTAL} bao</Pill>}
       />
 
@@ -126,7 +125,7 @@ export function CrossCheck() {
                 disabled={!tk1Ready || tk1Done}
                 onClick={() => {
                   setTk1Done(true);
-                  toast.success("Thủ kho 1 đã xác nhận dán tem — chờ Thủ kho 2 kiểm chéo.");
+                  toast.success("Thủ kho 1 đã xác nhận dán tem. Chờ Thủ kho 2 kiểm chéo.");
                 }}
               >
                 <CheckCircle2 /> {tk1Done ? "Đã xác nhận" : "Xác nhận dán tem xong"}
@@ -142,7 +141,7 @@ export function CrossCheck() {
               <div className="relative grid aspect-video place-items-center overflow-hidden rounded-2xl bg-foreground text-background">
                 <div className="size-44 rounded-3xl border-[3px] border-background/80" />
                 <span className="absolute inset-x-16 top-1/2 h-0.5 animate-pulse bg-danger" />
-                <span className="absolute bottom-3 text-xs text-background/70">Camera sau · @zxing/browser (bản demo)</span>
+                <span className="absolute bottom-3 text-xs text-background/70">Camera sau</span>
               </div>
               <form
                 className="flex gap-2"
@@ -196,7 +195,7 @@ export function CrossCheck() {
                 disabled={okSet.size !== TOTAL || tk2Done}
                 onClick={() => {
                   setTk2Done(true);
-                  toast.success("Đã xác nhận kiểm chéo lần 2", { description: "Phiên chuyển Trưởng kho phê duyệt → Biệt trữ QC." });
+                  toast.success("Đã xác nhận kiểm chéo lần 2", { description: "Phiên chuyển sang Trưởng kho duyệt vào Biệt trữ QC." });
                 }}
               >
                 <Send /> {tk2Done ? "Đã gửi Trưởng kho duyệt" : "Xác nhận kiểm chéo lần 2"}

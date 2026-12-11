@@ -113,7 +113,7 @@ export const LOT_STATUS: Record<LotStatus, { label: string; tem?: "Vàng" | "Xan
   BIET_TRU: { label: "Biệt trữ QC", tem: "Vàng" },
   DAT: { label: "QC Đạt", tem: "Xanh" },
   KHONG_DAT: { label: "QC Không đạt", tem: "Đỏ" },
-  HET_HAN: { label: "Hết hạn (EXPIRED)", tem: "Đỏ" },
+  HET_HAN: { label: "Hết hạn", tem: "Đỏ" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -122,7 +122,7 @@ export const LOT_STATUS: Record<LotStatus, { label: string; tem?: "Vàng" | "Xan
 export type AlertLevel = "DO" | "CAM" | "VANG" | null;
 
 export const ALERT_LEVEL: Record<Exclude<AlertLevel, null>, { label: string; rule: string }> = {
-  DO: { label: "Đỏ", rule: "Hết hạn hoặc QC Không đạt — khóa xuất" },
+  DO: { label: "Đỏ", rule: "Hết hạn hoặc QC Không đạt, khóa xuất" },
   CAM: { label: "Cam", rule: "HSD còn dưới 30 ngày" },
   VANG: { label: "Vàng", rule: "HSD còn dưới 90 ngày hoặc chờ QC quá 7 ngày" },
 };
@@ -206,7 +206,7 @@ export type PortStatus = "NHAP" | "CHOT_LOP_1" | "XAC_NHAN_LOP_2" | "SAI_LECH";
 
 export const PORT_STATUS: Record<PortStatus, string> = {
   NHAP: "Đang kiểm",
-  CHOT_LOP_1: "Chốt lớp 1 — chờ kho",
+  CHOT_LOP_1: "Chốt lớp 1, chờ kho",
   XAC_NHAN_LOP_2: "Đã nhập kho (lớp 2)",
   SAI_LECH: "Biên bản sai lệch",
 };
@@ -391,9 +391,31 @@ export const AUDIT_ACTION: Record<AuditEntry["action"], string> = {
   THEM: "Thêm",
   SUA: "Sửa",
   DOI_TRANG_THAI: "Đổi trạng thái",
-  OVERRIDE: "Override",
+  OVERRIDE: "Xin ngoại lệ",
   DANG_NHAP: "Đăng nhập",
 };
+
+/** Tên hiển thị cho trường dữ liệu trong bản ghi nhật ký (người xem không cần biết tên cột). */
+export const AUDIT_FIELD: Record<string, string> = {
+  status: "Trạng thái",
+  tem: "Tem",
+  export_locked: "Khóa xuất",
+  locked: "Đã khóa",
+  mfg: "NSX",
+  reason: "Lý do",
+  remaining_g: "Khối lượng còn (gram)",
+  scanned_bag: "Bao đã quét",
+};
+
+/** Đổi mã trạng thái trong nhật ký sang chữ, dùng lại nhãn sẵn có của lô, bao và phiên cảng. */
+export function auditValue(v: string): string {
+  if (v === "true") return "Có";
+  if (v === "false") return "Không";
+  if (v in LOT_STATUS) return LOT_STATUS[v as LotStatus].label;
+  if (v in BAG_STATUS) return BAG_STATUS[v as BagStatus];
+  if (v in PORT_STATUS) return PORT_STATUS[v as PortStatus];
+  return v;
+}
 
 export const AUDIT_LOG: AuditEntry[] = [
   { id: 10482, at: "2026-12-11T08:43", user: "Phạm Quốc Bảo", role: "TRUONG_KHO", action: "DOI_TRANG_THAI", entity: "Lô L2612-LAC-02", ip: "10.0.1.24", device: "PC Văn phòng kho · Chrome", diff: [{ field: "status", before: "CHO_DUYET", after: "BIET_TRU" }, { field: "tem", before: "—", after: "Vàng" }] },
@@ -402,7 +424,7 @@ export const AUDIT_LOG: AuditEntry[] = [
   { id: 10479, at: "2026-12-11T07:55", user: "Nguyễn Văn Hải", role: "KIEM_CANG", action: "DOI_TRANG_THAI", entity: "Phiên KC-2612-004", ip: "10.8.0.17", device: "Tablet Cảng 01 · Chrome", diff: [{ field: "status", before: "NHAP", after: "CHOT_LOP_1" }, { field: "locked", before: "false", after: "true" }] },
   { id: 10478, at: "2026-12-11T07:31", user: "Nguyễn Văn Hải", role: "KIEM_CANG", action: "SUA", entity: "Phiên KC-2612-004", ip: "10.8.0.17", device: "Tablet Cảng 01 · Chrome", diff: [{ field: "mfg", before: "2026-11-28 (AI, 0.62)", after: "2026-11-20" }] },
   { id: 10477, at: "2026-12-11T07:02", user: "Đỗ Thu Hà", role: "QC", action: "DANG_NHAP", entity: "Phiên làm việc", ip: "10.0.1.40", device: "PC Phòng QC · Edge", diff: [] },
-  { id: 10476, at: "2026-12-11T00:00", user: "Tác vụ tự động 00:00", role: "ADMIN", action: "DOI_TRANG_THAI", entity: "Lô L2608-MGS-01", ip: "—", device: "Cronjob", diff: [{ field: "status", before: "DAT", after: "HET_HAN" }, { field: "export_locked", before: "false", after: "true" }] },
+  { id: 10476, at: "2026-12-11T00:00", user: "Tác vụ tự động 00:00", role: "ADMIN", action: "DOI_TRANG_THAI", entity: "Lô L2608-MGS-01", ip: "—", device: "Tác vụ tự động", diff: [{ field: "status", before: "DAT", after: "HET_HAN" }, { field: "export_locked", before: "false", after: "true" }] },
   { id: 10475, at: "2026-12-10T16:48", user: "Đỗ Thu Hà", role: "QC", action: "DOI_TRANG_THAI", entity: "Lô L2611-PVP-01", ip: "10.0.1.40", device: "PC Phòng QC · Edge", diff: [{ field: "status", before: "BIET_TRU", after: "KHONG_DAT" }, { field: "tem", before: "Vàng", after: "Đỏ" }] },
 ];
 

@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PageBody, PageHeader, Panel, Field } from "@/components/common/page";
 import { Pill, type Tone } from "@/components/common/status";
-import { AUDIT_ACTION, AUDIT_LOG, ROLES, type AuditEntry } from "@/lib/mock-data";
+import { AUDIT_ACTION, AUDIT_FIELD, AUDIT_LOG, ROLES, auditValue, type AuditEntry } from "@/lib/mock-data";
 import { formatDateTime } from "@/lib/dates";
 
 const ACTION_TONE: Record<AuditEntry["action"], Tone> = { THEM: "success", SUA: "info", DOI_TRANG_THAI: "warning", OVERRIDE: "danger", DANG_NHAP: "neutral" };
@@ -28,11 +28,10 @@ export function AuditLog() {
     <PageBody>
       <PageHeader
         title="Nhật ký hệ thống (Audit Trail)"
-        wbs="1.3"
       />
       <div className="col-span-12 flex items-start gap-3 rounded-2xl border border-info/30 bg-info/6 p-4 text-sm">
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-info-ink" />
-        <p><span className="font-medium">Bất biến:</span> bảng nhật ký chỉ cho phép INSERT — không có chức năng sửa hay xóa. Dữ liệu nghiệp vụ dùng xóa mềm (deleted_at), không xóa vật lý.</p>
+        <p><span className="font-medium">Bất biến:</span> nhật ký chỉ được ghi thêm, không thể sửa hay xóa. Dữ liệu nghiệp vụ khi xóa chỉ được đánh dấu, không mất hẳn.</p>
       </div>
       <div className="col-span-12">
         <Panel>
@@ -106,15 +105,15 @@ export function AuditLog() {
                 <Field label="IP">{open.ip}</Field>
                 <Field label="Thiết bị">{open.device}</Field>
               </div>
-              <div className="overflow-hidden rounded-xl border font-mono text-xs">
+              <div className="overflow-hidden rounded-xl border text-xs">
                 <div className="grid grid-cols-[1fr_1.4fr_1.4fr] border-b bg-muted/60 px-3 py-2 font-sans font-medium">
                   <span>Trường</span><span>Giá trị cũ</span><span>Giá trị mới</span>
                 </div>
                 {open.diff.map((d) => (
                   <div key={d.field} className="grid grid-cols-[1fr_1.4fr_1.4fr] gap-2 border-b px-3 py-2 last:border-0">
-                    <span>{d.field}</span>
-                    <span className="break-all rounded bg-danger/10 px-1.5 py-0.5 text-danger-ink line-through">{d.before}</span>
-                    <span className="break-all rounded bg-success/12 px-1.5 py-0.5 text-success-ink">{d.after}</span>
+                    <span>{AUDIT_FIELD[d.field] ?? d.field}</span>
+                    <span className="break-all rounded bg-danger/10 px-1.5 py-0.5 text-danger-ink line-through">{auditValue(d.before)}</span>
+                    <span className="break-all rounded bg-success/12 px-1.5 py-0.5 text-success-ink">{auditValue(d.after)}</span>
                   </div>
                 ))}
               </div>

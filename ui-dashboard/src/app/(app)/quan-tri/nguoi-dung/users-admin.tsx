@@ -46,7 +46,6 @@ export function UsersAdmin() {
     <PageBody>
       <PageHeader
         title="Người dùng, vai trò & phiên làm việc"
-        wbs="1.2"
         actions={<Button className="rounded-xl" onClick={() => setAddOpen(true)}><UserPlus /> Thêm người dùng</Button>}
       />
       <div className="col-span-12 sm:col-span-4">
@@ -116,7 +115,7 @@ export function UsersAdmin() {
 
         <TabsContent value="rbac">
           <Panel>
-            <PanelHead title="Quyền theo vai trò" description="Xem · Thao tác · Duyệt — áp dụng ở cả giao diện và API" />
+            <PanelHead title="Quyền theo vai trò" description="Mỗi vai trò có quyền Xem, Thao tác hoặc Duyệt, áp dụng cho cả giao diện và API." />
             <div className="overflow-x-auto px-2 pb-3">
               <Table>
                 <TableHeader>
@@ -148,9 +147,9 @@ export function UsersAdmin() {
         <TabsContent value="policy" className="grid gap-4 md:grid-cols-2">
           {[
             { icon: MonitorSmartphone, title: "1 phiên Active / tài khoản", body: "Đăng nhập trên thiết bị mới sẽ thu hồi phiên cũ ngay lập tức; thiết bị cũ nhận thông báo và về màn đăng nhập." },
-            { icon: Lock, title: "Tự khóa sau 15 phút", body: "Không chạm/gõ trong 15 phút → khóa màn hình, giữ nguyên dữ liệu đang nhập. Mở khóa bằng mật khẩu của chính tài khoản." },
+            { icon: Lock, title: "Tự khóa sau 15 phút", body: "Không chạm hoặc gõ trong 15 phút thì màn hình tự khóa, dữ liệu đang nhập vẫn được giữ. Mở khóa bằng mật khẩu của chính tài khoản." },
             { icon: ShieldCheck, title: "Ghi nhật ký đăng nhập", body: "Mỗi lần đăng nhập, khóa, mở khóa, thu hồi phiên đều ghi IP, thiết bị, thời điểm vào nhật ký bất biến." },
-            { icon: Timer, title: "Thử ngay", body: "Mở menu tài khoản góc phải → “Khóa màn hình” để xem màn khóa phiên." },
+            { icon: Timer, title: "Thử ngay", body: "Mở menu tài khoản ở góc phải, chọn “Khóa màn hình” để xem màn khóa phiên." },
           ].map((c) => (
             <Panel key={c.title}>
               <div className="flex gap-4 p-5">

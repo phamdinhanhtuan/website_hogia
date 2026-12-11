@@ -14,7 +14,7 @@ import { formatWeight } from "@/lib/weight";
 const ORDER = PRODUCTION_ORDERS[0];
 const COLUMNS: { status: BatchStatus; next?: BatchStatus; action?: string }[] = [
   { status: "DA_CAN", next: "KHAU_PHU", action: "Chuyển Khâu phụ" },
-  { status: "KHAU_PHU", next: "DONG_GOI", action: "Xong khâu phụ → Đóng gói" },
+  { status: "KHAU_PHU", next: "DONG_GOI", action: "Xong khâu phụ, chuyển đóng gói" },
   { status: "DONG_GOI", next: "HOAN_TAT", action: "Hoàn tất & cấp mã lô TP" },
   { status: "HOAN_TAT" },
 ];
@@ -31,7 +31,7 @@ export function Packaging() {
       return;
     }
     setBatches((bs) => bs.map((x) => (x.no === b.no ? { ...x, status: next } : x)));
-    toast.success(`Lô pha chế ${b.no} → ${BATCH_STATUS[next]}`);
+    toast.success(`Lô pha chế ${b.no} chuyển sang ${BATCH_STATUS[next]}`);
   };
 
   const finish = () => {
@@ -46,7 +46,6 @@ export function Packaging() {
     <PageBody>
       <PageHeader
         title="Khâu phụ & Đóng gói thành phẩm"
-        wbs="4.4"
         actions={<Pill tone="info">{ORDER.code} · {ORDER.product}</Pill>}
       />
       <div className="col-span-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -87,7 +86,7 @@ export function Packaging() {
       <Dialog open={!!finishing} onOpenChange={(o) => !o && setFinishing(null)}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Cấp mã lô thành phẩm — lô pha chế {finishing?.no}</DialogTitle>
+            <DialogTitle>Cấp mã lô thành phẩm cho lô pha chế {finishing?.no}</DialogTitle>
             <DialogDescription>Mã lô TP được liên kết với từng bao nguyên liệu đã xuất cho lô pha chế này.</DialogDescription>
           </DialogHeader>
           <div className="grid place-items-center gap-1 rounded-xl bg-muted/60 p-4">
