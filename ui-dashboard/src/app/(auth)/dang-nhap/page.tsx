@@ -1,8 +1,8 @@
 "use client";
 
 // Nguồn: next-shadcn-admin-dashboard (MIT) — src/app/(main)/auth/v1/login/page.tsx, auth/_components/login-form.tsx
-// Giữ: bố cục chia màn (khối màu 1/3 bên trái từ màn lg, form 2/3 bên phải), lỗi hiện ngay dưới từng ô.
-// Bỏ: đăng nhập Google, đăng ký, "ghi nhớ 30 ngày" (BR-AUTH-02: tài khoản do Admin cấp, 1 phiên Active).
+// Giữ: form gọn ở giữa màn, lỗi hiện ngay dưới từng ô.
+// Bỏ: khối màu trang trí bên trái (theo yêu cầu Bên đặt hàng), đăng nhập Google, đăng ký, "ghi nhớ 30 ngày" (BR-AUTH-02: tài khoản do Admin cấp, 1 phiên Active).
 // Màn T0 (05-screens-tablet): nút Đăng nhập Primary cỡ lớn dưới form; phiên cũ đang mở thì hỏi trước khi đóng.
 
 import { useState } from "react";
@@ -50,15 +50,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-svh">
-      <aside className="hidden flex-col justify-between bg-hero p-10 text-hero-foreground lg:flex lg:w-1/3 xl:p-12">
-        <Logo inverted />
-        <p className="text-sm opacity-70">Công ty TNHH Công nghệ và Thương mại Hồ Gia</p>
-      </aside>
-
-      <main className="flex w-full items-center justify-center bg-background p-6 sm:p-10 lg:w-2/3">
+    <div className="min-h-svh">
+      <main className="flex min-h-svh w-full items-center justify-center bg-background p-6 sm:p-10">
         <div className="w-full max-w-md">
-          <Logo className="mb-10 lg:hidden" />
+          <Logo className="mb-10" />
           <h1 className="text-3xl font-medium tracking-[-0.03em]">Đăng nhập</h1>
           <p className="mt-2 text-sm text-muted-foreground">Dùng tài khoản do Quản trị viên cấp.</p>
 
