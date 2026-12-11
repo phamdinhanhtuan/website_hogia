@@ -104,6 +104,8 @@ Trang đã rời được giữ **ẩn kèm state** (React Activity), không b�
 | `lib/csv.spec.ts` | Chống chèn công thức, quy tắc bọc nháy |
 | `lib/build-mode.spec.ts` | 3 kiểu bản dựng `mock`/`api`/`demo`: nguồn dữ liệu được phép, bỏ lựa chọn đã lưu không hợp lệ |
 
+Kiểm kiểu: `npm run typecheck` kiểm mọi file kể cả `*.spec.ts`; `next build` dùng `tsconfig.build.json` (bỏ `*.spec.ts`, `src/test/`) vì test đối chiếu import rule của `apps/api` (cần NestJS) — bản deploy chỉ cài thư viện của web.
+
 Accessibility được quét bằng axe-core (WCAG 2.0/2.1/2.2 A–AA + best-practice) trên mọi màn của 6 vai trò, cả trạng thái mở dialog/sheet. Không thêm axe vào dependency — chạy thủ công khi review.
 
 ## 11. Khác biệt so với cấu trúc thư mục đề xuất

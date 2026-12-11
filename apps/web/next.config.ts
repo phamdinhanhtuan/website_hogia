@@ -47,6 +47,9 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // `next build` chỉ kiểm kiểu mã chạy thật; file *.spec.ts (đối chiếu với rule của apps/api, cần thư viện NestJS)
+  // do `npm run typecheck` và Jest kiểm. Nhờ vậy bản deploy chỉ cần cài thư viện của web.
+  typescript: { tsconfigPath: "tsconfig.build.json" },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
