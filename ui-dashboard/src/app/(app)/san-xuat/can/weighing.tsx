@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ArrowRight, Check, CircleAlert, Delete, Database, PackageX, RotateCcw, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageBody, PageHeader, Panel, PanelHead } from "@/components/common/page";
+import { ActionBar } from "@/components/common/action-bar";
 import { Pill } from "@/components/common/status";
 import { BAG_STATUS, PRODUCTION_ORDERS, materialName } from "@/lib/mock-data";
 import { suggestFefo } from "@/lib/fefo";
@@ -159,36 +160,25 @@ export function Weighing() {
                     <p className="text-xs text-muted-foreground">Còn {formatWeight(bag.remaining)}</p>
                   </div>
                   {!scanned ? (
-                    <Button size="lg" className="h-14 rounded-xl px-6 text-base" onClick={() => setScanned(true)}>
-                      <ScanLine className="size-5" /> Quét QR bao
-                    </Button>
+                    <Pill tone="info"><ScanLine className="size-3" /> Chưa quét bao</Pill>
                   ) : (
                     <Pill tone="success"><Check className="size-3" /> Đã quét đúng bao</Pill>
                   )}
                 </div>
                 {scanned && bagShort && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-caution/50 bg-caution/10 p-3">
+                  <div className="rounded-xl border border-caution/50 bg-caution/10 p-3">
                     <p className="flex items-start gap-2 text-sm">
                       <PackageX className="mt-0.5 size-4 shrink-0 text-caution-ink" />
                       Bao không đủ định mức ({formatWeight(bag.remaining)} &lt; {formatWeight(need)}). Lấy hết phần còn lại rồi cân bù từ bao kế tiếp.
                     </p>
-                    <Button size="lg" className="h-12 rounded-xl" onClick={takeAll}>
-                      Lấy hết {formatWeight(bag.remaining)} <ArrowRight />
-                    </Button>
                   </div>
                 )}
               </div>
             )}
 
-            {done && !committed && (
-              <Button size="lg" className="h-14 rounded-xl text-base" onClick={commit}>
-                <Database className="size-5" /> Ghi nhận ({legs.length} bao)
-              </Button>
-            )}
             {committed && (
-              <div className="grid gap-3 rounded-xl border border-success/50 bg-success/8 p-4">
+              <div className="rounded-xl border border-success/50 bg-success/8 p-4">
                 <p className="flex items-center gap-2 font-medium text-success-ink"><Check className="size-4" /> Đã lưu Paracetamol {formatWeight(taken)} cho lô {BATCH_NO}</p>
-                <Button variant="outline" className="h-11 rounded-xl" onClick={reset}><RotateCcw /> Làm lại</Button>
               </div>
             )}
           </div>
@@ -231,8 +221,8 @@ export function Weighing() {
                 <Button
                   key={k}
                   type="button"
-                  variant="outline"
-                  className="h-16 rounded-xl text-2xl font-semibold"
+                  variant="secondary"
+                  className="h-16 text-2xl font-semibold"
                   disabled={!scanned || bagShort || committed || (k === "," && unit === "g")}
                   onClick={() => press(k)}
                   aria-label={k === "⌫" ? "Xóa" : k}
@@ -241,9 +231,6 @@ export function Weighing() {
                 </Button>
               ))}
             </div>
-            <Button size="lg" className="h-16 rounded-xl text-lg" disabled={!scanned || bagShort || committed || !entry || !!error || entryG === null || !inRange} onClick={confirmLeg}>
-              <Check className="size-5" /> Xác nhận lượt cân
-            </Button>
             {scanned && !bagShort && !entry && (
               <Button
                 variant="ghost"
@@ -258,6 +245,49 @@ export function Weighing() {
           </div>
         </Panel>
       </div>
+
+      {/* Thanh hành động (05-screens-tablet T8, 04-button-placement §1.6): Hủy trái; 1 nút chính cực phải đổi theo bước */}
+      <ActionBar
+        back={
+          (legs.length > 0 || scanned || committed) && (
+            <Button variant="ghost" onClick={reset}>
+              <RotateCcw /> {committed ? "Làm lại" : "Hủy"}
+            </Button>
+          )
+        }
+        note={
+          committed
+            ? `Đã lưu ${formatWeight(taken)} cho lô ${BATCH_NO}.`
+            : done
+              ? `Đủ định mức sau ${legs.length} bao. Ghi nhận để lưu tất cả cùng lúc.`
+              : !bag
+                ? "Không còn bao hợp lệ để cân."
+                : !scanned
+                  ? `Quét mã QR trên bao ${bag.qr}.`
+                  : bagShort
+                    ? "Bao không đủ định mức: lấy hết rồi cân bù từ bao kế tiếp."
+                    : error || (!entry ? "Gõ số hiển thị trên cân." : !inRange ? `Tổng phải trong khoảng ${formatWeight(MIN)} – ${formatWeight(MAX)}.` : "Khối lượng trong dung sai.")
+        }
+        primary={
+          committed ? undefined : done ? (
+            <Button size="lg" variant="confirm" onClick={commit}>
+              <Database /> Ghi nhận ({legs.length} bao)
+            </Button>
+          ) : !bag ? undefined : !scanned ? (
+            <Button size="lg" onClick={() => setScanned(true)}>
+              <ScanLine /> Quét QR bao
+            </Button>
+          ) : bagShort ? (
+            <Button size="lg" onClick={takeAll}>
+              Lấy hết {formatWeight(bag.remaining)} <ArrowRight />
+            </Button>
+          ) : (
+            <Button size="lg" variant="confirm" disabled={!entry || !!error || entryG === null || !inRange} onClick={confirmLeg}>
+              <Check /> Xác nhận khối lượng
+            </Button>
+          )
+        }
+      />
     </PageBody>
   );
 }

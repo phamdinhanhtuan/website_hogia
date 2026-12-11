@@ -4,7 +4,7 @@ import { LinkButton } from "@/components/common/link-button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
-import { PageBody, PageHeader, Panel, PanelHead, StatCard } from "@/components/common/page";
+import { MetricPanel, PageBody, PageHeader, Panel, PanelHead, StatCard } from "@/components/common/page";
 import { AlertBadge, LotStatusBadge } from "@/components/common/status";
 import { FlowChart, StatusDonut, type DonutSlice } from "@/components/dashboard/charts";
 import { ALERT_LEVEL, AUDIT_ACTION, AUDIT_LOG, LOTS, MATERIALS, bagsOf, lotAlert, materialName } from "@/lib/mock-data";
@@ -46,37 +46,40 @@ export default function DashboardPage() {
       <PageHeader
         title="Dashboard tồn kho vật lý"
         actions={
-          <LinkButton href="/quan-tri/api" variant="outline" className="rounded-xl">
-            <Download /> Xuất Excel/CSV
+          <LinkButton href="/quan-tri/api"  variant="secondary">
+            <Download /> Xuất Excel / CSV
           </LinkButton>
         }
       />
 
       {/* Hàng thống kê: thẻ lớn + 3 mức cảnh báo */}
       <div className="col-span-12 xl:col-span-6">
-        {/* Khối nền tối + số lớn chữ mảnh: kiểu hero của Muro */}
-        <Panel className="relative h-full overflow-hidden border-transparent bg-hero text-hero-foreground">
-          <div className="flex h-full flex-col justify-between gap-8 p-5 sm:p-6">
-            <div>
-              <p className="text-lg font-medium">Tồn kho vật lý</p>
-              <p className="text-xs text-hero-foreground/60">{LOTS.length} lô · {bagsLeft} bao còn hàng · 6 nguyên liệu</p>
+        <MetricPanel>
+          <div className="flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
+            <div className="flex items-center gap-2">
+              <span className="grid size-7 place-items-center rounded-lg border bg-muted text-muted-foreground">
+                <Warehouse className="size-4" />
+              </span>
+              <div>
+                <p className="text-sm font-medium">Tồn kho vật lý</p>
+                <p className="text-xs text-muted-foreground">{LOTS.length} lô · {bagsLeft} bao còn hàng · 6 nguyên liệu</p>
+              </div>
             </div>
             <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
               <div>
-                <p className="text-xs text-hero-foreground/60">Tổng khối lượng</p>
-                <p className="text-4xl font-normal tracking-[-0.04em] tabular-nums sm:text-5xl xl:text-4xl 2xl:text-5xl">{formatWeight(totalG)}</p>
+                <p className="text-xs text-muted-foreground">Tổng khối lượng</p>
+                <p className="text-4xl leading-tight font-medium tracking-tight tabular-nums xl:text-3xl 2xl:text-4xl">{formatWeight(totalG)}</p>
               </div>
-              <Separator orientation="vertical" className="hidden h-14 bg-hero-foreground/15 sm:block" />
+              <Separator orientation="vertical" className="hidden h-12 sm:block" />
               <div>
-                <p className="flex items-center gap-1.5 text-xs text-hero-foreground/60">
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <span aria-hidden className="size-1.5 rounded-full bg-success" /> Sẵn sàng xuất (Tem Xanh)
                 </p>
-                <p className="text-4xl font-normal tracking-[-0.04em] tabular-nums sm:text-5xl xl:text-4xl 2xl:text-5xl">{formatWeight(usableG)}</p>
+                <p className="text-4xl leading-tight font-medium tracking-tight text-success-ink tabular-nums xl:text-3xl 2xl:text-4xl">{formatWeight(usableG)}</p>
               </div>
             </div>
           </div>
-          <Warehouse aria-hidden className="pointer-events-none absolute -right-6 -bottom-8 hidden size-44 text-hero-foreground/[0.06] sm:block" strokeWidth={1} />
-        </Panel>
+        </MetricPanel>
       </div>
       <div className="col-span-12 sm:col-span-4 xl:col-span-2">
         <StatCard title="Mức Đỏ" value={count("DO")} unit="lô" icon={OctagonAlert} tone="danger" hint={ALERT_LEVEL.DO.rule} />
@@ -122,9 +125,9 @@ export default function DashboardPage() {
         <Panel className="h-full">
           <PanelHead
             title="Lô cần chú ý"
-            description="Phân loại tự động bởi tác vụ 00:00 hằng ngày"
+            description="Hệ thống tự phân loại lúc 00:00 mỗi ngày"
             action={
-              <LinkButton href="/kho/canh-bao" variant="outline" size="sm" className="rounded-lg">
+              <LinkButton href="/kho/canh-bao" variant="secondary" size="sm">
                 Xem tất cả <ArrowRight />
               </LinkButton>
             }
@@ -187,7 +190,7 @@ export default function DashboardPage() {
           <ol className="grid gap-4 px-5 pb-5 sm:px-6">
             {AUDIT_LOG.slice(0, 5).map((a) => (
               <li key={a.id} className="relative grid gap-0.5 border-l pl-4">
-                <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-brand ring-2 ring-card" />
+                <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-primary ring-2 ring-card" />
                 <p className="text-sm"><span className="font-medium">{a.user}</span> · {AUDIT_ACTION[a.action].toLowerCase()} {a.entity}</p>
                 <p className="text-xs text-muted-foreground tabular-nums">{formatDateTime(a.at)}</p>
               </li>

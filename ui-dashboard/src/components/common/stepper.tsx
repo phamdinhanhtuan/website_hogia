@@ -22,7 +22,7 @@ export function Stepper({
 }) {
   return (
     <div className={cn("flex items-center gap-2", className)} role="group" aria-label={label}>
-      <Button type="button" variant="outline" className="size-14 rounded-xl" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Giảm ${label}`} disabled={value <= min}>
+      <Button type="button" variant="secondary" className="size-14" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`Giảm ${label}`} disabled={value <= min}>
         <Minus className="size-5" />
       </Button>
       <input
@@ -36,7 +36,7 @@ export function Stepper({
         }}
         className="h-14 w-24 rounded-xl border bg-background text-center text-2xl font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       />
-      <Button type="button" variant="outline" className="size-14 rounded-xl" onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Tăng ${label}`} disabled={value >= max}>
+      <Button type="button" variant="secondary" className="size-14" onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Tăng ${label}`} disabled={value >= max}>
         <Plus className="size-5" />
       </Button>
     </div>

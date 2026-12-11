@@ -55,3 +55,12 @@ Khi đổi màu/kích thước: **sửa duy nhất `tokens.css`** + cập nhật
 - **Mật độ**: `data-density="touch"` (Tablet: nút 56/64px, vùng chạm ≥ 48px) / `"compact"` (PC: 36/44px) — đặt ở layout `(tablet)` / `(desktop)`; cỡ chữ đổi theo token.
 - Thành phần dùng chung: `components/shared` (Button 6 loại, StatusBadge, QrCode), `forms` (TextField OCR, WeightInput, SegmentedControl, Select/Date/Search, FormSection), `feedback` (Alert, ConfirmDialog có `error`, Progress, Skeleton, Empty/Error), `layout` (ActionBar, PageHeader, Breadcrumb, Drawer, khung PC/Tablet), `data` (DataTable, Pagination, FilterBar), `ui/tabs` (Tabs Radix). Menu "⋯" của dòng (04-button-placement) chưa cần: chưa màn nào có quá 2 thao tác/dòng, `scan` (QrScanner, ScanSheet, nhập tay).
 - Xem trực quan mọi thành phần ở cả 2 mật độ: **`/dev/components`**.
+
+## Triển khai trong `ui-dashboard` (bản demo hình ảnh, 12/2026)
+- `ui-dashboard/src/app/globals.css` nạp trực tiếp `docs/design-system/tokens.css`; tên màu shadcn (`primary`, `muted`, `border`, `sidebar`…) chỉ trỏ về token, **không có mã màu** trong file này. Không có chế độ tối (tokens chưa định nghĩa).
+- 6 loại nút là `variant` của `components/ui/button.tsx`: `default` (Primary), `confirm`, `danger`, `warning`, `secondary`, `ghost`. TypeScript chặn mọi `variant` khác.
+- Mật độ: script đầu trang gắn `<html data-density="touch">` trên thiết bị cảm ứng, `"compact"` trên PC; kích thước nút/ô nhập lấy từ biến `--btn-h-*`, `--input-h`, `--touch-min` của `tokens.css`.
+- Sidebar PC nền `primary-900`, mục đang chọn `primary-600` (06-screens-pc).
+- `manifest.ts` không đọc được biến CSS nên ghi lại 2 mã `--color-bg`, `--color-primary-900`; đổi token thì đổi cả ở đây.
+- Thanh hành động dính đáy (04-button-placement §1.2) là `components/common/action-bar.tsx`: `back` (Ghost) và `secondary` bên trái, `risk` (Warning/Danger, cách ≥ 24px) và đúng 1 `primary` (Primary/Confirm, `size="lg"`) ở cực phải, `note` ghi lý do khi nút bị khóa. Đang dùng ở T1, T2, T3, T4, T7, T8.
+- Chữ Tablet: trong `[data-density="touch"]`, biến `--text-xs / --text-sm / --text-base` của Tailwind trỏ về `--font-caption / --font-body` (14px / 18px); menu trái dùng `--font-label` (16px).

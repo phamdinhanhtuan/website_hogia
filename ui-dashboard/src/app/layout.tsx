@@ -22,12 +22,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const DENSITY_SCRIPT =
+  "document.documentElement.dataset.density = matchMedia('(pointer: coarse)').matches ? 'touch' : 'compact';";
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable}`}>
       {/* Biến font đặt trên <html> vì globals.css áp font-sans ở thẻ html (bản gốc đặt ở body → rơi về serif) */}
+      <head>
+        {/* Mật độ giao diện theo thiết bị, chạy trước khi vẽ để không nhảy bố cục: cảm ứng (Tablet) → "touch", chuột (PC) → "compact" */}
+        <script dangerouslySetInnerHTML={{ __html: DENSITY_SCRIPT }} />
+      </head>
       <body className="antialiased">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider>
             {children}
             <Toaster position="top-right" richColors />

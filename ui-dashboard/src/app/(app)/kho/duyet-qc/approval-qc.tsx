@@ -91,8 +91,8 @@ export function ApprovalQc() {
                   ))}
                 </ul>
                 <div className="flex justify-end gap-2 border-t px-5 py-4 sm:px-6">
-                  <Button size="lg" className="h-11 rounded-xl" disabled={!allOk} onClick={() => approve(p)}>
-                    <ShieldCheck /> Duyệt sang Biệt trữ
+                  <Button size="lg" variant="confirm" className="h-11" disabled={!allOk} onClick={() => approve(p)}>
+                    <ShieldCheck /> Duyệt chuyển biệt trữ QC
                   </Button>
                 </div>
               </Panel>
@@ -118,11 +118,12 @@ export function ApprovalQc() {
                     </div>
                     <div className="flex items-center gap-3">
                       {waited > 7 ? <Pill tone="warning">Chờ QC {waited} ngày</Pill> : <Pill>Chờ {waited} ngày</Pill>}
-                      <Button variant="outline" className="h-11 rounded-xl border-danger/40 text-danger-ink hover:bg-danger/10" onClick={() => setDialog({ lot: l, pass: false })}>
-                        <CircleX /> Không đạt
+                      {/* 04-button-placement §4: Không đạt trái, Đạt phải, cách nhau ≥ 48px */}
+                      <Button variant="danger" className="mr-9 h-11" onClick={() => setDialog({ lot: l, pass: false })}>
+                        <CircleX /> QC Không đạt
                       </Button>
-                      <Button className="h-11 rounded-xl bg-success text-background hover:bg-success/90" onClick={() => setDialog({ lot: l, pass: true })}>
-                        <Check /> Đạt
+                      <Button variant="confirm" className="h-11" onClick={() => setDialog({ lot: l, pass: true })}>
+                        <Check /> QC Đạt
                       </Button>
                     </div>
                   </div>
@@ -169,14 +170,13 @@ export function ApprovalQc() {
             <Textarea id="qc-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={dialog?.pass ? "Tùy chọn" : "Chỉ tiêu không đạt, vd: Độ ẩm 7,2% > 5,0%"} />
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog(null)}>Hủy</Button>
+            <Button variant="ghost" onClick={() => setDialog(null)}>Hủy</Button>
             <Button
-              variant={dialog?.pass ? "default" : "destructive"}
-              className={cn(dialog?.pass && "bg-success text-background hover:bg-success/90")}
+              variant={dialog?.pass ? "confirm" : "danger"}
               disabled={!cert.trim() || (!dialog?.pass && !note.trim())}
               onClick={decide}
             >
-              {dialog?.pass ? "Xác nhận Đạt" : "Xác nhận Không đạt"}
+              {dialog?.pass ? "QC Đạt" : "QC Không đạt"}
             </Button>
           </DialogFooter>
         </DialogContent>

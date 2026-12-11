@@ -69,11 +69,11 @@ export function Packaging() {
                       <p className="flex items-center gap-1.5 rounded-lg bg-muted px-2 py-1.5 font-mono text-xs"><Tag className="size-3.5" />{b.fgLot}</p>
                     )}
                     {col.next && col.action ? (
-                      <Button size="lg" variant={col.next === "HOAN_TAT" ? "default" : "outline"} className="h-11 rounded-lg" onClick={() => move(b, col.next!)}>
+                      <Button size="lg" variant={col.next === "HOAN_TAT" ? "confirm" : "default"} className="h-11" onClick={() => move(b, col.next!)}>
                         {col.action} <ArrowRight />
                       </Button>
                     ) : (
-                      <LinkButton href="/truy-xuat" variant="ghost" size="sm" className="justify-start rounded-lg"><Link2 /> Truy xuất nguồn gốc</LinkButton>
+                      <LinkButton href="/truy-xuat" variant="ghost" size="sm" className="justify-start"><Link2 /> Truy xuất nguồn gốc</LinkButton>
                     )}
                   </li>
                 ))}
@@ -106,8 +106,8 @@ export function Packaging() {
             ))}
           </ul>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setFinishing(null)}>Hủy</Button>
-            <Button onClick={finish}><PackageCheck /> Hoàn tất đóng gói</Button>
+            <Button variant="ghost" onClick={() => setFinishing(null)}>Hủy</Button>
+            <Button variant="confirm" onClick={finish}><PackageCheck /> Hoàn tất đóng gói</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageBody, PageHeader, Panel, PanelHead } from "@/components/common/page";
+import { ActionBar } from "@/components/common/action-bar";
 import { Pill } from "@/components/common/status";
 import { OVERRIDES, materialName, type OverrideRequest } from "@/lib/mock-data";
 import { suggestFefo } from "@/lib/fefo";
@@ -133,23 +134,18 @@ export function FefoIssue() {
               }}
             >
               <Input className="h-12 flex-1 rounded-xl font-mono text-sm" placeholder="Quét / gõ mã QR bao" value={scan} onChange={(e) => setScan(e.target.value)} aria-label="Mã QR bao" />
-              <Button type="submit" className="h-12 rounded-xl px-5"><ScanLine /> Kiểm tra</Button>
             </form>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" className="h-11 rounded-xl" disabled={!expected} onClick={() => expected && check(expected.qr)}><Check /> Mô phỏng quét đúng bao</Button>
-              <Button variant="outline" className="h-11 rounded-xl" disabled={!altBag} onClick={() => altBag && check(altBag.qr)}><CircleAlert /> Mô phỏng quét sai thứ tự</Button>
-              {skipped[0] && <Button variant="outline" className="h-11 rounded-xl" onClick={() => check(skipped[0].qr)}><Ban /> Mô phỏng quét bao bị khóa</Button>}
+              <Button variant="secondary" className="h-11" disabled={!expected} onClick={() => expected && check(expected.qr)}><Check /> Mô phỏng quét đúng bao</Button>
+              <Button variant="secondary" className="h-11" disabled={!altBag} onClick={() => altBag && check(altBag.qr)}><CircleAlert /> Mô phỏng quét sai thứ tự</Button>
+              {skipped[0] && <Button variant="secondary" className="h-11" onClick={() => check(skipped[0].qr)}><Ban /> Mô phỏng quét bao bị khóa</Button>}
             </div>
             {blocked && (
               <Alert variant="destructive" className="rounded-xl border-danger/40 bg-danger/5 p-4">
                 <CircleAlert />
                 <AlertTitle>Chặn xuất: sai quy tắc FEFO</AlertTitle>
-                <AlertDescription className="grid gap-3">
-                  <p>Đã quét <span className="font-mono">{blocked.scanned}</span>, nhưng phải lấy <span className="font-mono">{blocked.expected}</span> trước.</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="destructive" className="h-10 rounded-lg" onClick={() => setOverrideOpen(true)}><Send /> Xin duyệt ngoại lệ</Button>
-                    <Button variant="ghost" className="h-10 rounded-lg" onClick={() => setBlocked(null)}>Quét lại</Button>
-                  </div>
+                <AlertDescription>
+                  <p>Đã quét <span className="font-mono">{blocked.scanned}</span>, nhưng phải lấy <span className="font-mono">{blocked.expected}</span> trước. Quét lại đúng bao, hoặc xin Trưởng kho duyệt ngoại lệ.</p>
                 </AlertDescription>
               </Alert>
             )}
@@ -211,8 +207,8 @@ export function FefoIssue() {
                 <p className="rounded-lg bg-muted/60 p-2 text-xs">“{r.reason}”</p>
                 {r.status === "CHO_DUYET" && (
                   <div className="grid grid-cols-2 gap-2">
-                    <Button variant="outline" className="h-10 rounded-lg" onClick={() => resolve(r.id, false)}><X /> Từ chối</Button>
-                    <Button className="h-10 rounded-lg" onClick={() => resolve(r.id, true)}><Check /> Duyệt</Button>
+                    <Button variant="danger" className="h-10" onClick={() => resolve(r.id, false)}><X /> Từ chối</Button>
+                    <Button variant="confirm" className="h-10" onClick={() => resolve(r.id, true)}><Check /> Duyệt</Button>
                   </div>
                 )}
               </li>
@@ -220,6 +216,30 @@ export function FefoIssue() {
           </ul>
         </Panel>
       </div>
+
+      {/* Thanh hành động (05-screens-tablet T7): Quét lại trái; Xin duyệt ngoại lệ (W) cách ≥24px; Quét QR xác nhận (P) cực phải */}
+      <ActionBar
+        back={
+          blocked && (
+            <Button variant="ghost" onClick={() => setBlocked(null)}>
+              Quét lại
+            </Button>
+          )
+        }
+        note={blocked ? "Bao vừa quét sai thứ tự FEFO, chưa được xuất." : !scan.trim() ? "Quét hoặc gõ mã QR trên bao." : undefined}
+        risk={
+          blocked && (
+            <Button variant="warning" onClick={() => setOverrideOpen(true)}>
+              <Send /> Xin duyệt ngoại lệ
+            </Button>
+          )
+        }
+        primary={
+          <Button size="lg" disabled={!scan.trim() || !!blocked} onClick={() => check(scan)}>
+            <ScanLine /> Quét QR xác nhận
+          </Button>
+        }
+      />
 
       <Dialog open={overrideOpen} onOpenChange={setOverrideOpen}>
         <DialogContent className="sm:max-w-md">
@@ -235,8 +255,8 @@ export function FefoIssue() {
             </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOverrideOpen(false)}>Hủy</Button>
-            <Button disabled={reason.trim().length < MIN_REASON} onClick={sendOverride}><Send /> Gửi Trưởng kho</Button>
+            <Button variant="ghost" onClick={() => setOverrideOpen(false)}>Hủy</Button>
+            <Button variant="warning" disabled={reason.trim().length < MIN_REASON} onClick={sendOverride}><Send /> Xin duyệt ngoại lệ</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

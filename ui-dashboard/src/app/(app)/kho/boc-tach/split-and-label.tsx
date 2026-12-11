@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageBody, PageHeader, Panel, PanelHead, Field } from "@/components/common/page";
 import { Pill } from "@/components/common/status";
+import { ActionBar } from "@/components/common/action-bar";
 import { BagLabel } from "@/components/common/bag-label";
 import { SPLIT_QUEUE, bagQr, materialName } from "@/lib/mock-data";
 import { formatDate } from "@/lib/dates";
@@ -101,11 +102,6 @@ export function SplitAndLabel() {
             <Field label="HSD">{formatDate(lot.exp)}</Field>
             <Field label="Phiên cảng">{lot.source}</Field>
           </div>
-          <div className="border-t px-5 py-4 sm:px-6">
-            <Button size="lg" className="h-12 w-full rounded-xl" disabled={split} onClick={doSplit}>
-              <Split /> {split ? "Đã bóc tách" : `Bóc tách thành ${lot.bags} bao lẻ`}
-            </Button>
-          </div>
         </Panel>
       </div>
 
@@ -117,6 +113,7 @@ export function SplitAndLabel() {
             action={
               split && (
                 <div className="flex flex-wrap items-center gap-2">
+                  <Label className="text-muted-foreground">Máy in</Label>
                   <Select value={printer} onValueChange={(v) => setPrinter(String(v))}>
                     <SelectTrigger className="h-9 min-w-64 rounded-xl">
                       <SelectValue>{PRINTERS.find((p) => p.value === printer)?.label}</SelectValue>
@@ -127,9 +124,6 @@ export function SplitAndLabel() {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Button className="h-9 rounded-xl" disabled={!selected.size} onClick={print}>
-                    <Printer /> In {selected.size} tem
-                  </Button>
                 </div>
               )
             }
@@ -165,6 +159,22 @@ export function SplitAndLabel() {
           )}
         </Panel>
       </div>
+
+      {/* Thanh hành động (05-screens-tablet T3): 1 nút Primary cực phải, đổi theo bước */}
+      <ActionBar
+        note={!split ? `Bóc tách lô ${lot.code} để sinh mã QR cho từng bao.` : selected.size ? `${selected.size}/${lot.bags} tem được chọn để in.` : "Chọn ít nhất 1 tem để in."}
+        primary={
+          !split ? (
+            <Button size="lg" onClick={doSplit}>
+              <Split /> Bóc tách thành {lot.bags} bao lẻ
+            </Button>
+          ) : (
+            <Button size="lg" disabled={!selected.size} onClick={print}>
+              <Printer /> In tem ({selected.size})
+            </Button>
+          )
+        }
+      />
 
       {/* Vùng in: chỉ hiện khi window.print() — mỗi tem 1 trang 50×30mm */}
       <div className="print-area hidden print:block">

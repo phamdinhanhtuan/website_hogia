@@ -11,6 +11,7 @@ import { BAG_STATUS, LOTS, LOT_STATUS, bagsOf, lotAlert, materialName, type BagS
 import { formatDate } from "@/lib/dates";
 import { formatWeight } from "@/lib/weight";
 import { cn } from "@/lib/utils";
+import { EmptyRow } from "@/components/common/empty-row";
 
 const FILTERS: { key: "ALL" | LotStatus; label: string }[] = [
   { key: "ALL", label: "Tất cả" },
@@ -41,7 +42,7 @@ export function LotList() {
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
             <div className="flex flex-wrap gap-1.5">
               {FILTERS.map((f) => (
-                <Button key={f.key} size="sm" variant={filter === f.key ? "default" : "outline"} className="h-8 rounded-full px-3" onClick={() => setFilter(f.key)}>
+                <Button key={f.key} size="sm" variant={filter === f.key ? "secondary" : "ghost"} className="h-8 rounded-full px-3" onClick={() => setFilter(f.key)}>
                   {f.label}
                   <span className="tabular-nums opacity-60">{f.key === "ALL" ? LOTS.length : LOTS.filter((l) => l.status === f.key).length}</span>
                 </Button>
@@ -68,7 +69,7 @@ export function LotList() {
               </TableHeader>
               <TableBody>
                 {rows.length === 0 && (
-                  <TableRow><TableCell colSpan={8} className="py-10 text-center text-muted-foreground">Không tìm thấy lô phù hợp.</TableCell></TableRow>
+                  <EmptyRow colSpan={8} title="Không tìm thấy lô phù hợp" hint="Thử bỏ bớt bộ lọc hoặc gõ lại mã lô, tên nguyên liệu." />
                 )}
                 {rows.map((l) => {
                   const isOpen = open === l.code;
@@ -100,9 +101,9 @@ export function LotList() {
                             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                               {bags.map((b) => (
                                 <li key={b.qr} className={cn("grid gap-1 rounded-lg border bg-background p-2.5", b.status === "CONSUMED" && "opacity-50")}>
-                                  <span className="truncate font-mono text-[11px]">{b.qr}</span>
+                                  <span className="truncate font-mono text-xs">{b.qr}</span>
                                   <span className="flex items-center justify-between gap-2">
-                                    <Pill tone={BAG_TONE[b.status]} className="h-5 px-2 text-[11px]">{BAG_STATUS[b.status]}</Pill>
+                                    <Pill tone={BAG_TONE[b.status]} className="px-2 text-xs">{BAG_STATUS[b.status]}</Pill>
                                     <span className="text-xs font-medium tabular-nums">{formatWeight(b.remaining)}</span>
                                   </span>
                                 </li>

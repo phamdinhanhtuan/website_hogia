@@ -55,8 +55,8 @@ export function LockProvider({ children }: { children: React.ReactNode }) {
     <LockContext.Provider value={{ lock }}>
       {children}
       {locked && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-foreground/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lock-title">
-          <form onSubmit={unlock} className="w-full max-w-sm rounded-2xl bg-background p-6 shadow-xl">
+        <div className="fixed inset-0 z-[100] grid place-items-center bg-foreground/90 p-4" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+          <form onSubmit={unlock} className="w-full max-w-sm rounded-2xl bg-card p-6 shadow-[var(--shadow-dialog)]">
             <div className="flex flex-col items-center gap-3 text-center">
               <span className="grid size-12 place-items-center rounded-full bg-muted">
                 <Lock className="size-5" />

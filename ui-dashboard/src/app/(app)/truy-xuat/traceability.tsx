@@ -76,7 +76,7 @@ export function Traceability() {
                 <InputGroupInput className="font-mono" value={q} onChange={(e) => setQ(e.target.value)} placeholder={dir === "nguoc" ? "Mã lô thành phẩm" : "Mã QR bao nguyên liệu"} aria-label="Mã cần truy xuất" />
                 <InputGroupAddon><SearchIcon /></InputGroupAddon>
               </InputGroup>
-              <Button type="submit" className="h-10 rounded-xl px-5"><ArrowRightLeft /> Truy xuất</Button>
+              <Button type="submit" className="h-10 px-5"><ArrowRightLeft /> Truy xuất</Button>
             </form>
           </div>
         </Panel>

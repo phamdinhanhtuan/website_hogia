@@ -15,7 +15,7 @@ export default function NotFound() {
           <h1 className="text-xl font-semibold">Không tìm thấy màn hình</h1>
           <p className="text-sm text-muted-foreground">Đường dẫn không tồn tại hoặc đã thay đổi.</p>
         </div>
-        <LinkButton href="/" className="mt-3 h-10 rounded-xl px-5"><ArrowLeft /> Về Dashboard</LinkButton>
+        <LinkButton href="/" className="mt-3 h-10 px-5"><ArrowLeft /> Về Dashboard</LinkButton>
       </div>
     </AuthShell>
   );

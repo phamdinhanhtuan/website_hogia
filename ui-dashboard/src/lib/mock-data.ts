@@ -43,14 +43,14 @@ export const CURRENT_USER = USERS[3];
 
 /** Ma trận quyền (đọc/ghi) hiển thị trên màn Người dùng & vai trò. */
 export const PERMISSIONS: { module: string; access: Record<RoleKey, "" | "Xem" | "Thao tác" | "Duyệt"> }[] = [
-  { module: "Kiểm hàng cảng (AI OCR)", access: { KIEM_CANG: "Thao tác", THU_KHO_1: "Xem", THU_KHO_2: "", TRUONG_KHO: "Xem", QC: "", ADMIN: "Xem" } },
+  { module: "Kiểm hàng cảng", access: { KIEM_CANG: "Thao tác", THU_KHO_1: "Xem", THU_KHO_2: "", TRUONG_KHO: "Xem", QC: "", ADMIN: "Xem" } },
   { module: "Xác nhận nhập kho lớp 2", access: { KIEM_CANG: "", THU_KHO_1: "Thao tác", THU_KHO_2: "Xem", TRUONG_KHO: "Duyệt", QC: "", ADMIN: "Xem" } },
   { module: "Bóc tách & in tem QR", access: { KIEM_CANG: "", THU_KHO_1: "Thao tác", THU_KHO_2: "", TRUONG_KHO: "Xem", QC: "", ADMIN: "Xem" } },
   { module: "Kiểm chéo quét QR", access: { KIEM_CANG: "", THU_KHO_1: "Thao tác", THU_KHO_2: "Thao tác", TRUONG_KHO: "Xem", QC: "", ADMIN: "Xem" } },
   { module: "Duyệt phiên & Biệt trữ", access: { KIEM_CANG: "", THU_KHO_1: "", THU_KHO_2: "", TRUONG_KHO: "Duyệt", QC: "Xem", ADMIN: "Xem" } },
   { module: "Kết luận kiểm nghiệm QC", access: { KIEM_CANG: "", THU_KHO_1: "", THU_KHO_2: "", TRUONG_KHO: "Xem", QC: "Duyệt", ADMIN: "Xem" } },
   { module: "Xuất kho FEFO & ngoại lệ", access: { KIEM_CANG: "", THU_KHO_1: "Thao tác", THU_KHO_2: "Thao tác", TRUONG_KHO: "Duyệt", QC: "", ADMIN: "Xem" } },
-  { module: "Lệnh sản xuất & BOM", access: { KIEM_CANG: "", THU_KHO_1: "Xem", THU_KHO_2: "Xem", TRUONG_KHO: "Thao tác", QC: "Xem", ADMIN: "Xem" } },
+  { module: "Lệnh sản xuất & định mức", access: { KIEM_CANG: "", THU_KHO_1: "Xem", THU_KHO_2: "Xem", TRUONG_KHO: "Thao tác", QC: "Xem", ADMIN: "Xem" } },
   { module: "Cân bóc tách lẻ", access: { KIEM_CANG: "", THU_KHO_1: "Thao tác", THU_KHO_2: "Thao tác", TRUONG_KHO: "Xem", QC: "", ADMIN: "" } },
   { module: "Dashboard & Truy xuất", access: { KIEM_CANG: "", THU_KHO_1: "Xem", THU_KHO_2: "Xem", TRUONG_KHO: "Xem", QC: "Xem", ADMIN: "Xem" } },
   { module: "Người dùng, API, Nhật ký", access: { KIEM_CANG: "", THU_KHO_1: "", THU_KHO_2: "", TRUONG_KHO: "Xem", QC: "", ADMIN: "Thao tác" } },
@@ -450,7 +450,7 @@ export const API_KEYS = [
 export const NOTIFICATIONS = [
   { title: "Yêu cầu ngoại lệ NL-0091", body: "Trần Thị Mai xin xuất bao khác gợi ý FEFO", at: "08:37", href: "/kho/xuat-kho", level: "VANG" as const },
   { title: "Phiên KC-2612-004 đã chốt lớp 1", body: "40 bao Paracetamol chờ kho kiểm đếm", at: "07:55", href: "/nhap-hang/xac-nhan", level: null },
-  { title: "Cron 00:00: 1 lô hết hạn", body: "L2608-MGS-01 đã khóa xuất", at: "00:00", href: "/kho/canh-bao", level: "DO" as const },
+  { title: "Kiểm tra 00:00: 1 lô hết hạn", body: "L2608-MGS-01 đã khóa xuất", at: "00:00", href: "/kho/canh-bao", level: "DO" as const },
 ];
 
 /* ------------------------------------------------------------------ */

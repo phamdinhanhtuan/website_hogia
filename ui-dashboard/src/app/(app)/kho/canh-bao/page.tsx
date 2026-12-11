@@ -83,7 +83,7 @@ export default function ExpiryAlertsPage() {
       </div>
       <div className="col-span-12">
         <Panel>
-          <PanelHead title="Lịch sử chạy tác vụ 00:00" />
+          <PanelHead title="Lịch sử kiểm tra hạn dùng lúc 00:00" />
           <div className="overflow-x-auto px-2 pb-3">
             <Table>
               <TableHeader>

@@ -65,8 +65,8 @@ export function ProductionOrders() {
   return (
     <PageBody>
       <PageHeader
-        title="Lệnh sản xuất & công thức BOM"
-        actions={<Button className="rounded-xl" onClick={() => setCreateOpen(true)}><Plus /> Tạo lệnh sản xuất</Button>}
+        title="Lệnh sản xuất & định mức"
+        actions={<Button onClick={() => setCreateOpen(true)}><Plus /> Tạo lệnh sản xuất</Button>}
       />
 
       <div className="col-span-12 grid gap-4 sm:grid-cols-2 sm:gap-6">
@@ -99,7 +99,7 @@ export function ProductionOrders() {
 
       <div className="col-span-12 xl:col-span-5">
         <Panel className="h-full">
-          <PanelHead title="Công thức BOM / 1 lô pha chế" description={order.product} />
+          <PanelHead title="Định mức cho 1 lô pha chế" description={order.product} />
           <div className="overflow-x-auto px-2 pb-3">
             <Table>
               <TableHeader>
@@ -183,7 +183,7 @@ export function ProductionOrders() {
               </ul>
               {batch.status === "DANG_CAN" || batch.status === "CHO_CAN" ? (
                 <div className="flex justify-end border-t px-4 py-3">
-                  <LinkButton href="/san-xuat/can" className="rounded-lg">Mở màn cân <ArrowRight /></LinkButton>
+                  <LinkButton href="/san-xuat/can">Mở màn cân <ArrowRight /></LinkButton>
                 </div>
               ) : batch.fgLot ? (
                 <p className="border-t px-4 py-3 text-xs text-muted-foreground">Lô thành phẩm: <span className="font-mono text-foreground">{batch.fgLot}</span></p>
@@ -197,7 +197,7 @@ export function ProductionOrders() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Tạo lệnh sản xuất</DialogTitle>
-            <DialogDescription>Hệ thống tự sinh {BATCHES_PER_ORDER} lô pha chế theo công thức BOM của sản phẩm.</DialogDescription>
+            <DialogDescription>Hệ thống tự sinh {BATCHES_PER_ORDER} lô pha chế theo định mức của sản phẩm.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-1.5">
@@ -229,7 +229,7 @@ export function ProductionOrders() {
             </ul>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)}>Hủy</Button>
+            <Button variant="ghost" onClick={() => setCreateOpen(false)}>Hủy</Button>
             <Button disabled={!plannedAt} onClick={create}>Tạo lệnh ({BATCHES_PER_ORDER} lô)</Button>
           </DialogFooter>
         </DialogContent>

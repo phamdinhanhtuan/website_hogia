@@ -2,10 +2,11 @@
 
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Camera, FileImage, ImagePlus, Loader2, X } from "lucide-react";
+import { Camera, FileImage, ImagePlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { compressImage, formatBytes, JPEG_QUALITY, MAX_EDGE } from "@/lib/image-compress";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 export type CapturedPhoto = { id: string; url?: string; name: string; original: number; compressed: number; size: string };
 
@@ -67,8 +68,8 @@ export function PhotoCaptureGroup({ title, hint, photos, onAdd, onRemove, disabl
             e.target.value = "";
           }}
         />
-        <Button size="lg" variant="secondary" className="h-11 rounded-xl px-4" disabled={disabled || busy} onClick={open}>
-          {busy ? <Loader2 className="animate-spin" /> : <Camera />} Chụp
+        <Button size="lg" variant="secondary" className="h-11 px-4" disabled={disabled || busy} onClick={open}>
+          {busy ? <Spinner /> : <Camera />} Chụp
         </Button>
       </div>
       {photos.length ? (
@@ -82,8 +83,8 @@ export function PhotoCaptureGroup({ title, hint, photos, onAdd, onRemove, disabl
               ) : (
                 <span className="grid size-full place-items-center text-muted-foreground"><FileImage className="size-5" /></span>
               )}
-              <span className="absolute inset-x-0 bottom-0 bg-foreground/70 px-1.5 py-0.5 text-[10px] text-background tabular-nums">
-                {formatBytes(p.original)} → {formatBytes(p.compressed)}
+              <span className="absolute inset-x-0 bottom-0 bg-foreground/70 px-1.5 py-0.5 text-xs text-background tabular-nums">
+                {formatBytes(p.original)} còn {formatBytes(p.compressed)}
               </span>
               {!disabled && (
                 <button type="button" aria-label={`Xóa ảnh ${p.name}`} onClick={() => onRemove(p.id)} className="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-background/90 opacity-0 shadow group-hover:opacity-100 focus:opacity-100">

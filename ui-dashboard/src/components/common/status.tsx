@@ -58,7 +58,8 @@ export function LotStatusBadge({ status }: { status: LotStatus }) {
 /** Tem màu dán trên bao (WBS 3.4): Vàng = Biệt trữ, Xanh = Đạt, Đỏ = Không đạt/hết hạn. */
 export function TemSwatch({ tem, className }: { tem?: "Vàng" | "Xanh" | "Đỏ"; className?: string }) {
   if (!tem) return <span className="text-xs text-muted-foreground">—</span>;
-  const cls = tem === "Vàng" ? "bg-warning" : tem === "Xanh" ? "bg-success" : "bg-danger";
+  // Màu tem QC bất biến (tokens.css: --tag-vang / --tag-xanh / --tag-do)
+  const cls = tem === "Vàng" ? "bg-tag-vang" : tem === "Xanh" ? "bg-tag-xanh" : "bg-tag-do";
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium", className)}>
       <span className={cn("h-3.5 w-5 rounded-[3px] ring-1 ring-foreground/10", cls)} />

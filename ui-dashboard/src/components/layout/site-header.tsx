@@ -3,11 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
-import { BellRing, Lock, LogOut, Moon, SearchIcon, Sun, UserRound } from "lucide-react";
+import { BellRing, SearchIcon } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,17 +18,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { ALL_LEAVES, isActive, sectionOf } from "@/lib/nav";
-import { CURRENT_USER, NOTIFICATIONS, ROLES } from "@/lib/mock-data";
-import { initials } from "@/lib/utils";
-import { useLock } from "@/components/layout/lock-screen";
+import { NOTIFICATIONS } from "@/lib/mock-data";
 import { AlertDot } from "@/components/common/status";
 
-/** Header chuyển thể từ `site-header` của dashboard-shell-01: thêm tiêu đề trang, tìm màn hình, đổi giao diện sáng/tối. */
+// Nguồn: next-shadcn-admin-dashboard (MIT) — header trong src/app/(main)/dashboard/layout.tsx
+// Giữ: nút thu sidebar + vạch ngăn + tìm kiếm bên trái, nút công cụ bên phải. Tài khoản chuyển xuống chân sidebar (NavUser).
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
-  const { lock } = useLock();
   const [q, setQ] = useState("");
   const [focused, setFocused] = useState(false);
 
@@ -68,7 +63,7 @@ export function SiteHeader() {
 
       <div className="flex items-center gap-1.5 sm:gap-2">
         <div className="relative hidden sm:block">
-          <InputGroup className="w-56 rounded-xl lg:w-72">
+          <InputGroup className="w-56 lg:w-72">
             <InputGroupInput
               placeholder="Tìm màn hình…"
               value={q}
@@ -85,7 +80,7 @@ export function SiteHeader() {
             </InputGroupAddon>
           </InputGroup>
           {focused && results.length > 0 && (
-            <ul className="absolute top-full right-0 left-0 z-50 mt-1 overflow-hidden rounded-xl border bg-popover p-1 shadow-lg">
+            <ul className="absolute top-full right-0 left-0 z-50 mt-1 overflow-hidden rounded-xl border bg-popover p-1 shadow-[var(--shadow-card)]">
               {results.map((r) => (
                 <li key={r.href}>
                   <button
@@ -103,16 +98,6 @@ export function SiteHeader() {
           )}
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="rounded-full"
-          aria-label="Đổi giao diện sáng/tối"
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-        >
-          <Sun className="hidden dark:block" />
-          <Moon className="dark:hidden" />
-        </Button>
 
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -141,40 +126,6 @@ export function SiteHeader() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <button type="button" className="flex items-center gap-2 rounded-full p-0.5 pr-0.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:pr-3 md:hover:bg-muted" aria-label="Tài khoản">
-                <Avatar className="size-8">
-                  <AvatarFallback className="bg-brand text-xs font-semibold text-brand-foreground">{initials(CURRENT_USER.name)}</AvatarFallback>
-                </Avatar>
-                <span className="hidden text-left leading-tight md:block">
-                  <span className="block text-sm font-medium">{CURRENT_USER.name}</span>
-                  <span className="block text-xs text-muted-foreground">{ROLES[CURRENT_USER.role].label}</span>
-                </span>
-              </button>
-            }
-          />
-          <DropdownMenuContent align="end" className="w-60">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className="font-normal">
-                <p className="font-medium text-foreground">{CURRENT_USER.name}</p>
-                <p className="text-xs">@{CURRENT_USER.username} · {CURRENT_USER.device}</p>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem render={<Link href="/quan-tri/nguoi-dung" />}>
-              <UserRound /> Hồ sơ & phiên làm việc
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={lock}>
-              <Lock /> Khóa màn hình
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" render={<Link href="/dang-nhap" />}>
-              <LogOut /> Đăng xuất
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
     </div>
   );

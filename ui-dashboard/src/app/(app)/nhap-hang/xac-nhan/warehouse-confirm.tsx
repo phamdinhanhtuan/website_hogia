@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { PageBody, PageHeader, Panel, PanelHead, Field } from "@/components/common/page";
 import { Pill } from "@/components/common/status";
 import { Stepper } from "@/components/common/stepper";
+import { ActionBar } from "@/components/common/action-bar";
 import { PhotoCaptureGroup, type CapturedPhoto } from "@/components/common/photo-capture";
 import { PORT_SESSIONS, PORT_STATUS, materialName, type PortSession } from "@/lib/mock-data";
 import { formatDate, formatDateTime } from "@/lib/dates";
@@ -153,26 +154,35 @@ export function WarehouseConfirm() {
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t px-5 py-4 sm:px-6">
-              <Button size="lg" variant="outline" className="h-12 rounded-xl px-5" onClick={() => setReportOpen(true)}>
-                <ClipboardX /> Lập biên bản sai lệch
-              </Button>
-              <Button
-                size="lg"
-                className="h-12 rounded-xl px-5"
-                disabled={!matches}
-                onClick={() => {
-                  const lot = `L2612-${selected.material}-0${Math.floor(Math.random() * 7) + 3}`;
-                  finish("XAC_NHAN_LOP_2");
-                  toast.success(`Đã xác nhận lớp 2, tạo lô kho ${lot}`, { description: "Lô chuyển sang bước Bóc tách & in tem QR." });
-                }}
-              >
-                <CheckCircle2 /> Xác nhận & tạo lô kho
-              </Button>
-            </div>
           </Panel>
         )}
       </div>
+
+      {/* Thanh hành động (05-screens-tablet T2): Lập biên bản (D) cách ≥24px, Xác nhận nhập kho (C) cực phải */}
+      {selected && (
+        <ActionBar
+          note={matches ? "Số bao và nhãn khớp, có thể nhập kho." : "Số bao hoặc nhãn chưa khớp: lập biên bản sai lệch thay vì nhập kho."}
+          risk={
+            <Button variant="danger" onClick={() => setReportOpen(true)}>
+              <ClipboardX /> Lập biên bản sai lệch
+            </Button>
+          }
+          primary={
+            <Button
+              size="lg"
+              variant="confirm"
+              disabled={!matches}
+              onClick={() => {
+                const lot = `L2612-${selected.material}-0${Math.floor(Math.random() * 7) + 3}`;
+                finish("XAC_NHAN_LOP_2");
+                toast.success(`Đã xác nhận lớp 2, tạo lô kho ${lot}`, { description: "Lô chuyển sang bước Bóc tách & in tem QR." });
+              }}
+            >
+              <CheckCircle2 /> Xác nhận nhập kho
+            </Button>
+          }
+        />
+      )}
 
       <Dialog open={reportOpen} onOpenChange={setReportOpen}>
         <DialogContent className="sm:max-w-lg">
@@ -210,9 +220,9 @@ export function WarehouseConfirm() {
             />
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setReportOpen(false)}>Hủy</Button>
+            <Button variant="ghost" onClick={() => setReportOpen(false)}>Hủy</Button>
             <Button
-              variant="destructive"
+              variant="danger"
               disabled={!note.trim() || evidence.length === 0}
               onClick={() => {
                 finish("SAI_LECH");

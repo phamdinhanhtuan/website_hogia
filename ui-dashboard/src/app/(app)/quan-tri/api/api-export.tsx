@@ -31,7 +31,7 @@ function downloadCsv(kind: string, from: string, to: string) {
     const nhap = l.bags * l.spec;
     return [l.code, materialName(l.material), l.supplierLot, l.mfg, l.exp, l.bags, nhap, nhap - l.remaining, l.remaining, LOT_STATUS[l.status].label];
   });
-  const meta = [`# Báo cáo: ${REPORTS.find((r) => r.value === kind)?.label}`, `# Kỳ: ${from} → ${to}`, "# Đơn vị khối lượng: gram (số nguyên)"];
+  const meta = [`# Báo cáo: ${REPORTS.find((r) => r.value === kind)?.label}`, `# Kỳ: ${from} đến ${to}`, "# Đơn vị khối lượng: gram (số nguyên)"];
   const body = [...meta, header.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))].join("\r\n");
   const blob = new Blob(["﻿" + body], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -73,7 +73,7 @@ export function ApiExport() {
 
       <div className="col-span-12 xl:col-span-7">
         <Panel className="h-full">
-          <PanelHead title="Endpoint dữ liệu chuẩn" description="Header: X-API-Key · chỉ phương thức GET" />
+          <PanelHead title="Đường dẫn lấy dữ liệu" description="Phần mềm kế toán gửi kèm khóa truy cập, chỉ đọc được, không sửa được" />
           <ul className="grid gap-2 px-5 pb-5 sm:px-6">
             {API_ENDPOINTS.map((e) => (
               <li key={e.path} className="flex flex-wrap items-center gap-3 rounded-xl border px-3 py-2.5">
@@ -116,25 +116,26 @@ export function ApiExport() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               <Button
-                variant="outline"
-                className="h-11 rounded-xl"
+                variant="secondary"
+                className="h-11"
                 disabled={!from || !to || to < from}
                 onClick={() => {
                   downloadCsv(report, from, to);
                   toast.success("Đã tạo file CSV");
                 }}
               >
-                <Download /> CSV
+                <Download /> Xuất CSV
               </Button>
               <Button
-                className="h-11 rounded-xl"
+                variant="secondary"
+                className="h-11"
                 disabled={!from || !to || to < from}
                 onClick={() => {
                   downloadCsv(report, from, to);
-                  toast.success("Đã tạo file mở được bằng Excel", { description: "Bản thật xuất .xlsx ở backend." });
+                  toast.success("Đã tạo file mở được bằng Excel", { description: "Bản chính thức sẽ xuất file .xlsx." });
                 }}
               >
-                <FileSpreadsheet /> Excel
+                <FileSpreadsheet /> Xuất Excel
               </Button>
             </div>
             {to < from && <p className="text-xs text-danger-ink">Ngày kết thúc phải sau ngày bắt đầu.</p>}
@@ -144,7 +145,7 @@ export function ApiExport() {
 
       <div className="col-span-12">
         <Panel>
-          <PanelHead title="API Key" description="Khóa chỉ hiển thị đầy đủ 1 lần lúc tạo; hệ thống lưu bản băm." action={<Button className="rounded-xl" onClick={() => setCreateOpen(true)}><Plus /> Tạo API Key</Button>} />
+          <PanelHead title="Khóa truy cập" description="Khóa chỉ hiện đầy đủ một lần lúc tạo, hệ thống không lưu bản gốc." action={<Button onClick={() => setCreateOpen(true)}><Plus /> Tạo khóa</Button>} />
           <div className="overflow-x-auto px-2 pb-3">
             <Table>
               <TableHeader>
@@ -168,9 +169,8 @@ export function ApiExport() {
                     <TableCell className="pr-4 text-right">
                       {k.active ? (
                         <Button
-                          variant="outline"
+                          variant="danger"
                           size="sm"
-                          className="rounded-lg"
                           onClick={() => {
                             setKeys((ks) => ks.map((x) => (x.prefix === k.prefix ? { ...x, active: false } : x)));
                             toast.success(`Đã thu hồi khóa ${k.name}`);
@@ -193,15 +193,15 @@ export function ApiExport() {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Tạo API Key chỉ đọc</DialogTitle>
-            <DialogDescription>Khóa chỉ gọi được 4 endpoint GET ở trên.</DialogDescription>
+            <DialogTitle>Tạo khóa truy cập chỉ đọc</DialogTitle>
+            <DialogDescription>Khóa chỉ dùng để đọc 4 đường dẫn ở trên.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-1.5">
             <Label htmlFor="key-name">Tên hệ thống sử dụng*</Label>
             <Input id="key-name" className="h-10" value={keyName} onChange={(e) => setKeyName(e.target.value)} placeholder="vd: Phần mềm kế toán" />
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)}>Hủy</Button>
+            <Button variant="ghost" onClick={() => setCreateOpen(false)}>Hủy</Button>
             <Button disabled={!keyName.trim()} onClick={create}>Tạo khóa</Button>
           </DialogFooter>
         </DialogContent>
@@ -217,7 +217,7 @@ export function ApiExport() {
             <code className="flex-1 font-mono text-xs break-all">{newKey}</code>
             <Button
               size="icon"
-              variant="outline"
+              variant="secondary"
               aria-label="Sao chép"
               onClick={() => {
                 if (newKey) void navigator.clipboard?.writeText(newKey);

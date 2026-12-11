@@ -27,9 +27,9 @@ export function PageHeader({
   );
 }
 
-/** Thẻ bo 2xl, viền mảnh, không đổ bóng — kiểu card của template. */
+/** Thẻ bo xl, viền mảnh: kiểu card của Studio Admin. */
 export function Panel({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <Card className={cn("gap-0 rounded-2xl py-0 shadow-none ring-0 border", className)}>{children}</Card>;
+  return <Card className={cn("gap-0 rounded-xl py-0 shadow-none ring-0 border", className)}>{children}</Card>;
 }
 
 export function PanelHead({ title, description, action, className }: { title: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode; className?: string }) {
@@ -44,6 +44,8 @@ export function PanelHead({ title, description, action, className }: { title: Re
   );
 }
 
+// Nguồn: next-shadcn-admin-dashboard (MIT) — dashboard/default/_components/metric-cards.tsx
+// Ô icon nhỏ có viền, số lớn chữ vừa. Màu icon theo mức cảnh báo (token).
 export function StatCard({
   title,
   value,
@@ -63,35 +65,40 @@ export function StatCard({
 }) {
   const ring =
     tone === "danger"
-      ? "bg-danger/10 text-danger-ink"
+      ? "border-danger/20 bg-danger/10 text-danger-ink"
       : tone === "caution"
-        ? "bg-caution/12 text-caution-ink"
+        ? "border-caution/25 bg-caution/12 text-caution-ink"
         : tone === "warning"
-          ? "bg-warning/20 text-warning-ink"
+          ? "border-warning/30 bg-warning/20 text-warning-ink"
           : tone === "success"
-            ? "bg-success/12 text-success-ink"
+            ? "border-success/25 bg-success/12 text-success-ink"
             : tone === "info"
-              ? "bg-info/12 text-info-ink"
-              : "bg-brand text-brand-foreground";
+              ? "border-info/25 bg-info/12 text-info-ink"
+              : "bg-muted text-muted-foreground";
   return (
-    <Panel className="h-full">
-      <CardContent className="flex h-full flex-col justify-between gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-1">
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            <p className="text-2xl font-semibold tabular-nums sm:text-3xl">
-              {value}
-              {unit && <span className="ml-1 text-base font-medium text-muted-foreground">{unit}</span>}
-            </p>
-          </div>
-          <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", ring)}>
-            <Icon className="size-4.5" />
+    <MetricPanel>
+      <CardContent className="flex h-full flex-col gap-3 p-5">
+        <div className="flex items-center gap-2">
+          <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg border", ring)}>
+            <Icon className="size-4" />
           </span>
+          <p className="text-sm text-muted-foreground">{title}</p>
         </div>
-        {hint && <div className="text-xs leading-relaxed text-muted-foreground">{hint}</div>}
+        <p className="text-3xl leading-none font-medium tracking-tight tabular-nums">
+          {value}
+          {unit && <span className="ml-1 text-base font-normal text-muted-foreground">{unit}</span>}
+        </p>
+        {hint && <div className="mt-auto text-xs leading-relaxed text-muted-foreground">{hint}</div>}
         {footer}
       </CardContent>
-    </Panel>
+    </MetricPanel>
+  );
+}
+
+/** Khung thẻ số liệu: nền trắng, viền mảnh (không gradient theo 01-colors §8). */
+export function MetricPanel({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <Panel className={cn("h-full", className)}>{children}</Panel>
   );
 }
 

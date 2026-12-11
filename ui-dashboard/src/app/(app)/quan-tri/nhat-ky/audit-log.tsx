@@ -10,6 +10,7 @@ import { PageBody, PageHeader, Panel, Field } from "@/components/common/page";
 import { Pill, type Tone } from "@/components/common/status";
 import { AUDIT_ACTION, AUDIT_FIELD, AUDIT_LOG, ROLES, auditValue, type AuditEntry } from "@/lib/mock-data";
 import { formatDateTime } from "@/lib/dates";
+import { EmptyRow } from "@/components/common/empty-row";
 
 const ACTION_TONE: Record<AuditEntry["action"], Tone> = { THEM: "success", SUA: "info", DOI_TRANG_THAI: "warning", OVERRIDE: "danger", DANG_NHAP: "neutral" };
 const ACTIONS = Object.keys(AUDIT_ACTION) as AuditEntry["action"][];
@@ -37,9 +38,9 @@ export function AuditLog() {
         <Panel>
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
             <div className="flex flex-wrap gap-1.5">
-              <Button size="sm" variant={action === "ALL" ? "default" : "outline"} className="h-8 rounded-full px-3" onClick={() => setAction("ALL")}>Tất cả</Button>
+              <Button size="sm" variant={action === "ALL" ? "secondary" : "ghost"} className="h-8 rounded-full px-3" onClick={() => setAction("ALL")}>Tất cả</Button>
               {ACTIONS.map((a) => (
-                <Button key={a} size="sm" variant={action === a ? "default" : "outline"} className="h-8 rounded-full px-3" onClick={() => setAction(a)}>{AUDIT_ACTION[a]}</Button>
+                <Button key={a} size="sm" variant={action === a ? "secondary" : "ghost"} className="h-8 rounded-full px-3" onClick={() => setAction(a)}>{AUDIT_ACTION[a]}</Button>
               ))}
             </div>
             <InputGroup className="w-full rounded-xl sm:w-72">
@@ -57,11 +58,11 @@ export function AuditLog() {
                   <TableHead>Hành vi</TableHead>
                   <TableHead>Đối tượng</TableHead>
                   <TableHead>IP · Thiết bị</TableHead>
-                  <TableHead className="pr-4 text-right">Diff</TableHead>
+                  <TableHead className="pr-4 text-right">Thay đổi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.length === 0 && <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">Không có bản ghi phù hợp.</TableCell></TableRow>}
+                {rows.length === 0 && <EmptyRow colSpan={7} title="Không có bản ghi phù hợp" hint="Thử chọn khoảng thời gian khác hoặc bỏ bớt bộ lọc." />}
                 {rows.map((a) => (
                   <TableRow key={a.id}>
                     <TableCell className="pl-4 text-muted-foreground tabular-nums">{a.id}</TableCell>
@@ -78,7 +79,7 @@ export function AuditLog() {
                     </TableCell>
                     <TableCell className="pr-4 text-right">
                       {a.diff.length ? (
-                        <Button variant="outline" size="sm" className="rounded-lg" onClick={() => setOpen(a)}><FileClock /> Xem diff</Button>
+                        <Button variant="secondary" size="sm" onClick={() => setOpen(a)}><FileClock /> Xem thay đổi</Button>
                       ) : (
                         <span className="text-xs text-muted-foreground">—</span>
                       )}

@@ -33,7 +33,7 @@ export const NAV: NavSection[] = [
   {
     label: "Nhập hàng",
     items: [
-      { title: "Kiểm hàng cảng (AI OCR)", href: "/nhap-hang/kiem-cang", icon: ScanText, wbs: "2.1–2.3" },
+      { title: "Kiểm hàng cảng", href: "/nhap-hang/kiem-cang", icon: ScanText, wbs: "2.1–2.3" },
       { title: "Xác nhận nhập kho", href: "/nhap-hang/xac-nhan", icon: ClipboardCheck, wbs: "2.4", badge: "2" },
     ],
   },
@@ -51,7 +51,7 @@ export const NAV: NavSection[] = [
   {
     label: "Sản xuất",
     items: [
-      { title: "Lệnh sản xuất & BOM", href: "/san-xuat/lenh", icon: Factory, wbs: "4.1" },
+      { title: "Lệnh sản xuất & định mức", href: "/san-xuat/lenh", icon: Factory, wbs: "4.1" },
       { title: "Cân bóc tách lẻ", href: "/san-xuat/can", icon: Scale, wbs: "4.2–4.3" },
       { title: "Khâu phụ & Đóng gói", href: "/san-xuat/dong-goi", icon: PackageCheck, wbs: "4.4" },
     ],

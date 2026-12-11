@@ -46,7 +46,7 @@ export function UsersAdmin() {
     <PageBody>
       <PageHeader
         title="Người dùng, vai trò & phiên làm việc"
-        actions={<Button className="rounded-xl" onClick={() => setAddOpen(true)}><UserPlus /> Thêm người dùng</Button>}
+        actions={<Button onClick={() => setAddOpen(true)}><UserPlus /> Thêm người dùng</Button>}
       />
       <div className="col-span-12 sm:col-span-4">
         <StatCard title="Phiên đang hoạt động" value={users.filter((u) => u.session === "ACTIVE").length} unit={`/ ${users.length}`} icon={MonitorSmartphone} tone="success" />
@@ -100,7 +100,7 @@ export function UsersAdmin() {
                       <TableCell className="tabular-nums">{formatDateTime(u.lastActive)}</TableCell>
                       <TableCell className="pr-4 text-right">
                         {u.session !== "OFFLINE" ? (
-                          <Button variant="outline" size="sm" className="rounded-lg" onClick={() => kick(u)}><LogOut /> Thu hồi phiên</Button>
+                          <Button variant="danger" size="sm" onClick={() => kick(u)}><LogOut /> Thu hồi phiên</Button>
                         ) : (
                           <span className="text-xs text-muted-foreground">—</span>
                         )}
@@ -190,7 +190,7 @@ export function UsersAdmin() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setAddOpen(false)}>Hủy</Button>
+            <Button variant="ghost" onClick={() => setAddOpen(false)}>Hủy</Button>
             <Button disabled={!form.name.trim() || !form.username.trim()} onClick={add}>Tạo tài khoản</Button>
           </DialogFooter>
         </DialogContent>

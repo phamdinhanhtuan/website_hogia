@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Check, FileImage, Loader2, Lock, QrCode, ScanText } from "lucide-react";
+import { Check, FileImage, Lock, QrCode, ScanText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +14,8 @@ import { DEMO_TODAY, formatDate, formatDateTime } from "@/lib/dates";
 import { MAX_EDGE } from "@/lib/image-compress";
 import { PhotoCaptureGroup, type CapturedPhoto } from "@/components/common/photo-capture";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
+import { ActionBar } from "@/components/common/action-bar";
 
 type PhotoKind = "van-don" | "packing-list" | "tem-nhan" | "hien-trang";
 const PHOTO_KINDS: { key: PhotoKind; label: string; hint: string }[] = [
@@ -105,7 +107,7 @@ export function PortInspection() {
       <ol className="col-span-12 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {STEPS.map((s, i) => (
           <li key={s} className={cn("flex items-center gap-2.5 rounded-xl border bg-background px-3 py-2.5 text-sm", i === step && "border-foreground", i < step && "text-muted-foreground")}>
-            <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold", i < step ? "bg-success text-background" : i === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+            <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold", i < step ? "bg-success text-primary-foreground" : i === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
               {i < step ? <Check className="size-3.5" /> : i + 1}
             </span>
             <span className="truncate">{s}</span>
@@ -121,7 +123,7 @@ export function PortInspection() {
             description={`Ảnh tự nén (cạnh dài tối đa ${MAX_EDGE}px) trước khi tải lên.`}
             action={
               !photos.length && (
-                <Button variant="outline" className="rounded-xl" onClick={() => setPhotos(SAMPLE_PHOTOS)}>
+                <Button variant="secondary" onClick={() => setPhotos(SAMPLE_PHOTOS)}>
                   <FileImage /> Dùng bộ ảnh mẫu
                 </Button>
               )
@@ -150,14 +152,12 @@ export function PortInspection() {
             title="Đối soát kết quả AI"
             description={`Ô tô vàng hoặc đỏ có độ tin cậy dưới ${CONFIDENCE_THRESHOLD.toLocaleString("vi-VN")}, cần người kiểm xác nhận hoặc sửa.`}
             action={
-              <div className="flex flex-wrap gap-2">
-                <Button variant="outline" className="rounded-xl" disabled={!fields || locked} onClick={() => setScanOpen(true)}>
-                  <QrCode /> Quét QR NCC
+              fields &&
+              !locked && (
+                <Button variant="secondary" disabled={extracting} onClick={extract}>
+                  {extracting ? <Spinner /> : <ScanText />} Trích xuất lại
                 </Button>
-                <Button className="rounded-xl" disabled={!photos.length || extracting || locked} onClick={extract}>
-                  {extracting ? <Loader2 className="animate-spin" /> : <ScanText />} {fields ? "Trích xuất lại" : "Trích xuất bằng AI"}
-                </Button>
-              </div>
+              )
             }
           />
           {!fields ? (
@@ -196,7 +196,7 @@ export function PortInspection() {
                         className={cn("h-11 rounded-lg text-base", low && !f.confirmed && (veryLow ? "border-danger bg-danger/8" : "border-warning bg-warning/12"))}
                       />
                       {low && !f.confirmed && !locked && (
-                        <Button variant="outline" className="h-11 rounded-lg" onClick={() => confirm(f.key)} aria-label={`Xác nhận ${f.label} đúng`}>
+                        <Button variant="secondary" className="h-11" onClick={() => confirm(f.key)} aria-label={`Xác nhận ${f.label} đúng`}>
                           <Check /> Đúng
                         </Button>
                       )}
@@ -205,22 +205,6 @@ export function PortInspection() {
                   </div>
                 );
               })}
-            </div>
-          )}
-          {fields && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4 sm:px-6">
-              <p className="text-sm text-muted-foreground">
-                {locked
-                  ? "Thông tin gốc đã khóa. Thủ kho xác nhận lớp 2 tại kho nhà máy."
-                  : pending
-                    ? `Còn ${pending} ô cần xác nhận.`
-                    : Object.keys(errors).length
-                      ? "Sửa các lỗi kiểm tra trước khi chốt."
-                      : "Dữ liệu hợp lệ, có thể chốt phiên."}
-              </p>
-              <Button size="lg" className="h-11 rounded-xl px-5" disabled={!canLock} onClick={() => setConfirmOpen(true)}>
-                <Lock /> Chốt phiên lớp 1
-              </Button>
             </div>
           )}
         </Panel>
@@ -256,16 +240,52 @@ export function PortInspection() {
         </Panel>
       </div>
 
+      {/* Thanh hành động (05-screens-tablet T1): Quét QR NCC trái; Trích xuất (P) rồi Chốt phiên (C) ở cực phải */}
+      <ActionBar
+        secondary={
+          fields &&
+          !locked && (
+            <Button variant="secondary" onClick={() => setScanOpen(true)}>
+              <QrCode /> Quét QR NCC
+            </Button>
+          )
+        }
+        note={
+          locked
+            ? "Thông tin gốc đã khóa. Thủ kho xác nhận lớp 2 tại kho nhà máy."
+            : !fields
+              ? photos.length
+                ? `Đã có ${photos.length} ảnh. Bấm trích xuất để AI đọc chứng từ.`
+                : "Chụp ảnh chứng từ trước khi trích xuất."
+              : pending
+                ? `Còn ${pending} ô cần xác nhận.`
+                : Object.keys(errors).length
+                  ? "Sửa các lỗi kiểm tra trước khi chốt."
+                  : "Dữ liệu hợp lệ, có thể chốt phiên."
+        }
+        primary={
+          !fields ? (
+            <Button size="lg" disabled={!photos.length || extracting} onClick={extract}>
+              {extracting ? <Spinner /> : <ScanText />} Trích xuất bằng AI
+            </Button>
+          ) : (
+            <Button size="lg" variant="confirm" disabled={!canLock} onClick={() => setConfirmOpen(true)}>
+              <Lock /> Chốt phiên kiểm hàng
+            </Button>
+          )
+        }
+      />
+
       {/* Quét QR nhà cung cấp */}
       <Dialog open={scanOpen} onOpenChange={setScanOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Quét QR nhà cung cấp</DialogTitle>
-            <DialogDescription>Camera Tablet qua thư viện html5-qrcode / @zxing (HTTPS). Không có QR thì nhập tay.</DialogDescription>
+            <DialogDescription>Đưa mã QR trên chứng từ nhà cung cấp vào khung. Không có mã thì nhập tay.</DialogDescription>
           </DialogHeader>
           <div className="relative grid aspect-video place-items-center overflow-hidden rounded-xl bg-foreground text-background">
             <div className="size-36 rounded-2xl border-2 border-background/80" />
-            <span className="absolute inset-x-8 top-1/2 h-0.5 animate-pulse bg-danger" />
+            <span className="absolute inset-x-8 top-1/2 h-0.5 bg-danger" />
             <span className="absolute bottom-2 text-xs text-background/70">Khung camera (bản demo)</span>
           </div>
           <div className="grid gap-1.5">
@@ -273,7 +293,7 @@ export function PortInspection() {
             <Input id="qr-manual" className="h-11" placeholder="vd: AP-241128|PARA|40" value={scanText} onChange={(e) => setScanText(e.target.value)} />
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setScanText("AP-241120|PARA|40")}>Mô phỏng quét</Button>
+            <Button variant="secondary" onClick={() => setScanText("AP-241120|PARA|40")}>Mô phỏng quét</Button>
             <Button onClick={applyScan} disabled={!scanText.trim()}>Điền vào form</Button>
           </DialogFooter>
         </DialogContent>
@@ -295,15 +315,16 @@ export function PortInspection() {
             <Field label="HSD">{get("exp") && formatDate(get("exp"))}</Field>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmOpen(false)}>Kiểm tra lại</Button>
+            <Button variant="ghost" onClick={() => setConfirmOpen(false)}>Kiểm tra lại</Button>
             <Button
+              variant="confirm"
               onClick={() => {
                 setLocked(true);
                 setConfirmOpen(false);
                 toast.success("Đã chốt phiên KC-2612-005. Chuyển Thủ kho xác nhận lớp 2.");
               }}
             >
-              <Lock /> Chốt & khóa
+              <Lock /> Chốt phiên kiểm hàng
             </Button>
           </DialogFooter>
         </DialogContent>
