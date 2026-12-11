@@ -52,6 +52,7 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
   - Gỡ 3 nút bị khóa đang chờ quyết định: Xuất Excel (Q-UI-11), Từ chối duyệt biệt trữ (chưa có quy tắc), Thêm người dùng (chưa có API). Không còn nút trưng bày nào không bấm được.
   - `/dev/components` chỉ còn ở bản dev; bản khách hàng trả 404.
   - Nhãn "Dữ liệu demo" vẫn giữ trên mọi màn, vì số liệu là dữ liệu mẫu.
+  - Sửa tràn ngang ở Tablet dọc 768px mà lần đo trước bỏ sót, vì khi đó chỉ đo màn danh sách. Màn Kiểm đếm: cụm [−][số][+] không vừa nửa cột, nay 2 khối xếp chồng khi màn dưới 900px. Màn chi tiết lô ở Duyệt biệt trữ: lưới bao cố định 4 cột, nay 2/3/4 cột theo khổ màn.
 
 ## 4. Phát triển
 
@@ -91,8 +92,9 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
 | Build | `npm run build` (api + web), thêm bản `NEXT_PUBLIC_DATA_MODE=demo` | PASS |
 | Bảo mật phụ thuộc | `npm audit --omit=dev` | 0 lỗ hổng |
 | Accessibility | axe-core (WCAG 2.0/2.1/2.2 A–AA + best-practice) trên mọi màn của 6 vai trò, cả khi mở dialog/sheet; quét lại khung PC ở 375/768/1440px | 0 vi phạm |
-| Responsive | Đo `scrollWidth` từng màn: PC ở 375/768/1024/1440px; 9 màn Tablet ở 768×1024 và 1024×768 | Không tràn ngang |
+| Responsive | Đo `scrollWidth` từng màn: PC ở 375/768/1024/1440px; 9 màn Tablet ở 768×1024 và 1024×768, gồm cả màn chi tiết mở ra sau mỗi lượt bấm | Không tràn ngang (sau khi sửa 2 màn, xem dưới) |
 | Chức năng (trình duyệt) | Đăng nhập 6 vai trò; luồng xuất kho FEFO, quét QR nhập tay, khóa phiên, đăng xuất; bản build production với CSP chặt | PASS, console không lỗi |
+| Bấm thật toàn web | Bấm lần lượt mọi nút, link, tab trên các màn của 6 vai trò (355 lượt bấm, 43 trạng thái màn; mỗi lượt tải lại trang) và so trạng thái trước/sau | 0 nút chết. 17 lượt "không đổi" đã kiểm tay, đều đúng hành vi: tab kích hoạt khi nhấn chuột thật, cột đã sắp sẵn (lần 2 mới đảo), lựa chọn đang được chọn, "Áp dụng" khi chưa đổi bộ lọc |
 | Production (Vercel) | curl 24 route và header; trình duyệt: đăng nhập Trưởng kho (PC) và Thủ kho 1 (Tablet), đăng xuất, màn Xuất kho FEFO ở 768px, khung PC ở 642px và 1440px | PASS: 22 route 200, `/` → `/login`, route lạ 404; console không lỗi; không request nào ra ngoài tên miền |
 
 **Lỗi phát hiện và đã sửa trong lần kiểm này.**

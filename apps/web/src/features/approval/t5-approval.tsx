@@ -169,9 +169,10 @@ function LotDetail({ lot, onBack }: { lot: Lot; onBack: () => void }) {
           />
         </Panel>
         <Panel title={`Bao (${r.bags.length})`}>
-          <ul className="grid grid-cols-4 gap-2">
+          {/* Nhãn trạng thái bao rộng ~150px: Tablet dọc 2 cột, ngang 3 cột, PC 4 cột */}
+          <ul className="grid grid-cols-2 gap-2 min-[900px]:grid-cols-3 desktop:grid-cols-4">
             {r.bags.map((b) => (
-              <li key={b.id} className="flex items-center justify-between gap-2 rounded-sm border border-border px-3 py-2">
+              <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-border px-3 py-2">
                 <span className="text-label tabular">{bagSeqLabel(b.seq, b.total)}</span>
                 <BagStatusBadge status={b.status} />
               </li>

@@ -135,7 +135,8 @@ function CountScreen({ receipt, onBack }: { receipt: Receipt; onBack: () => void
             ]}
           />
         </Panel>
-        <div className="grid grid-cols-2 gap-5">
+        {/* Tablet dọc (768px) không đủ chỗ cho cụm [−][số][+] ở nửa cột → xếp chồng 2 khối */}
+        <div className="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
           <Panel title="Dự kiến (từ cảng)">
             <p className="text-display tabular">{expected} <span className="text-h2 text-text-muted">bao</span></p>
             <p className="mt-1 text-body text-text-muted">≈ {formatWeight(expected * receipt.bagWeightG)}</p>
