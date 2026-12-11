@@ -43,7 +43,7 @@ Backend nghiệp vụ (WBS nhóm 2–5) chưa làm vì vướng 3 việc: file `
 | Môi trường | Thành phần | Cách chạy |
 |-----------|-----------|-----------|
 | Local | Web :3001, API :3000, Postgres 16 + MinIO | `README.md` gốc (`docker compose up -d`) |
-| Trình diễn (Vercel) | Chỉ `apps/web`, `NEXT_PUBLIC_DATA_MODE=demo` | Project Vercel `website-hogia`, Root Directory `apps/web`, Node 22.x. Không có Backend; dữ liệu nằm trong trình duyệt người xem |
+| Trình diễn (Vercel) | Chỉ `apps/web`, `NEXT_PUBLIC_DATA_MODE=demo` | Project Vercel `website-hogia`, Root Directory `apps/web`, Node 22.x, biến `NEXT_PUBLIC_DATA_MODE=demo` cho Production + Preview. Mỗi lần push tạo bản Preview; bản Production hiện được deploy thủ công từ `develop` vì `main` còn khung khởi tạo cũ. Không có Backend; dữ liệu nằm trong trình duyệt người xem |
 | Staging / Production | Web (`NEXT_PUBLIC_DATA_MODE=api`) + API + Postgres + S3 | Chưa dựng. API cần máy chủ Node chạy lâu dài (WebSocket, cron 00:00) và Postgres có backup, nên không đặt trên Vercel Functions |
 
 Kiểu bản dựng web (`mock`/`api`/`demo`): [ui-ux/FRONTEND.md §2](ui-ux/FRONTEND.md).
