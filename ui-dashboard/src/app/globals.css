@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Nguồn thật của màu/kích thước: docs/design-system/tokens.css (AGENTS.md §4). Không khai báo mã màu ở file này. */
+@import "../../../docs/design-system/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-inter);
+  /* Màu trạng thái nghiệp vụ (cảnh báo 3 mức, tem QC) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-caution: var(--caution);
+  --color-caution-ink: var(--caution-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  /* Tem QC (bất biến) */
+  --color-tag-vang: var(--tag-vang);
+  --color-tag-vang-foreground: var(--tag-vang-fg);
+  --color-tag-xanh: var(--tag-xanh);
+  --color-tag-xanh-foreground: var(--tag-xanh-fg);
+  --color-tag-do: var(--tag-do);
+  --color-tag-do-foreground: var(--tag-do-fg);
+  /* 6 loại nút (docs/design-system/03-buttons.md) */
+  --color-btn-primary-hover: var(--btn-primary-hover);
+  --color-btn-confirm: var(--btn-confirm);
+  --color-btn-confirm-hover: var(--btn-confirm-hover);
+  --color-btn-danger: var(--btn-danger);
+  --color-btn-danger-hover: var(--btn-danger-hover);
+  --color-btn-warning: var(--btn-warning);
+  --color-btn-warning-hover: var(--btn-warning-hover);
+  --color-btn-secondary-foreground: var(--btn-secondary-fg);
+  --color-btn-ghost: var(--btn-ghost);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-fg);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Ánh xạ tên biến shadcn → token HoGia. Mọi giá trị lấy từ tokens.css. */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-primary-600);
+  --primary-foreground: var(--color-text-inverse);
+  --secondary: var(--color-surface-muted);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface-muted);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-primary-50);
+  --accent-foreground: var(--color-primary-700);
+  --destructive: var(--color-danger);
+  --border: var(--color-border);
+  --input: var(--color-border-strong);
+  --ring: var(--color-primary-500);
+  --radius: var(--radius-md);
+  --chart-1: var(--color-primary-600);
+  --chart-2: var(--color-border-strong);
+  --chart-3: var(--color-info);
+  --chart-4: var(--color-success);
+  --chart-5: var(--alert-orange);
+
+  /* Trạng thái: cảnh báo 3 mức Đỏ/Cam/Vàng (01-colors §5) + ngữ nghĩa (§3) */
+  --danger: var(--alert-red);
+  --danger-ink: var(--color-danger-soft-fg);
+  --caution: var(--alert-orange);
+  --caution-ink: color-mix(in srgb, var(--alert-orange) 70%, var(--color-text));
+  --warning: var(--alert-yellow);
+  --warning-ink: var(--color-warning-soft-fg);
+  --success: var(--color-success);
+  --success-ink: var(--color-success-soft-fg);
+  --info: var(--color-info);
+  --info-ink: var(--color-info-soft-fg);
+
+  /* Nút */
+  --btn-primary-hover: var(--color-primary-700);
+  --btn-confirm: var(--color-success);
+  --btn-confirm-hover: var(--color-success-hover);
+  --btn-danger: var(--color-danger);
+  --btn-danger-hover: var(--color-danger-hover);
+  --btn-warning: var(--color-warning);
+  --btn-warning-hover: var(--color-warning-hover);
+  --btn-secondary-fg: var(--color-primary-700);
+  --btn-ghost: var(--btn-ghost-bg);
+  --disabled: var(--color-disabled-bg);
+  --disabled-fg: var(--color-disabled-text);
+
+  /* Nhận diện: logo + màn đăng nhập */
+  --brand: var(--color-primary-600);
+  --brand-foreground: var(--color-text-inverse);
+  --hero: var(--color-primary-900);
+  --hero-foreground: var(--color-text-inverse);
+
+  /* Sidebar PC: nền primary-900 (đen), mục đang chọn nền trắng mờ 16%, chữ trắng (06-screens-pc) */
+  --sidebar: var(--color-primary-900);
+  --sidebar-foreground: var(--color-text-inverse);
+  --sidebar-primary: color-mix(in srgb, var(--color-text-inverse) 16%, transparent);
+  --sidebar-primary-foreground: var(--color-text-inverse);
+  --sidebar-accent: color-mix(in srgb, var(--color-text-inverse) 8%, transparent);
+  --sidebar-accent-foreground: var(--color-text-inverse);
+  --sidebar-border: color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
+  --sidebar-ring: var(--color-primary-500);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Tablet (thiết bị cảm ứng → <html data-density="touch">): kích thước lấy từ tokens.css (02-typography-spacing.md).
+   Nút thường 56px, nút lớn 64px, nút nhỏ trong bảng 48px, ô nhập 56px, vùng chạm tối thiểu 48px. */
+[data-density="touch"] [data-slot="button"] {
+  min-height: var(--btn-h-md);
+}
+[data-density="touch"] [data-slot="button"][data-size="lg"] {
+  min-height: var(--btn-h-lg);
+}
+[data-density="touch"] [data-slot="button"]:is([data-size="sm"], [data-size="xs"]) {
+  min-height: var(--btn-h-sm);
+  font-size: var(--font-label);
+}
+[data-density="touch"] [data-slot="button"][data-size^="icon"] {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
+[data-density="touch"] :is([data-slot="input"], [data-slot="input-group"], [data-slot="select-trigger"]) {
+  min-height: var(--input-h);
+}
+[data-density="touch"] [data-slot="tabs-trigger"] {
+  min-height: var(--touch-min);
+}
+/* Chữ Tablet (02-typography-spacing §1): nội dung 18px, nhỏ nhất 14px. Trỏ cỡ chữ Tailwind về token mật độ,
+   nên các lớp text-xs / text-sm / text-base tự lớn lên trên Tablet mà không phải sửa từng màn. */
+[data-density="touch"] {
+  --text-xs: var(--font-caption);
+  --text-sm: var(--font-body);
+  --text-base: var(--font-body);
+}
+/* Menu bên trái là điều hướng, dùng cỡ nhãn 16px để tên mục không bị cắt trong khung 272px. */
+[data-density="touch"] [data-slot="sidebar"] {
+  --text-sm: var(--font-label);
+}
+
+/* In tem nhiệt hàng loạt (WBS 3.2): khổ tem 50×30mm, mỗi tem 1 trang */
+@media print {
+  @page {
+    size: 50mm 30mm;
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+  }
+  .print-label {
+    width: 50mm;
+    height: 30mm;
+    break-after: page;
+  }
+}

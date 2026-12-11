@@ -1,94 +1,59 @@
-# HOGIA GSP/GMP WMS
+# HOGIA WMS — Quản lý Kho Nguyên liệu & Sản xuất Dược phẩm (GSP/GMP)
 
-Monorepo foundation for the HOGIA warehouse and production management system.
+Monorepo (npm workspaces): **`apps/api`** NestJS + PostgreSQL · **`apps/web`** Next.js PWA cho PC + Tablet.
+Đọc [`docs/README.md`](docs/README.md) trước khi code.
 
-> **Project status: foundation / requirements pending validation.** This repository is not a production-ready or regulatory-validated GSP/GMP system. Existing scaffold code and provisional database fields must be reviewed against the approved WBS, SOPs, database schema, state machine, validation logic, and UX wireframes before being treated as requirements.
-
-## Technology
-
-- API: NestJS + TypeScript
-- Web: Next.js App Router + React + TypeScript
-- Database: PostgreSQL + Prisma
-- Package manager: npm workspaces
-
-Versions and integrations are recorded in the respective workspace manifests. Object storage, OCR/AI Vision, QR/barcode, realtime, PWA, CI/CD, and deployment are integration targets; they must be implemented only to the extent confirmed by project documents.
-
-## Repository layout
-
-```text
-apps/
-  api/                 NestJS API and Prisma schema
-  web/                 Next.js web application
-packages/
-  shared-types/        Cross-app contracts (only confirmed contracts)
-  validation/          Shared validation (only confirmed rules)
-infrastructure/
-  docker/              Container configuration
-  scripts/             Local and operational scripts
-docs/
-  requirements/        WBS, traceability, open questions
-  architecture/        Architecture decisions and diagrams
-  database/            Data model and migration notes
-  api/                 API contracts
-  workflows/           State machines and SOP mappings
-  testing/             Test strategy and evidence
-.github/workflows/     CI workflows
-```
-
-## Requirements
-
-- Node.js 20 or newer
-- npm 10 or newer
-- PostgreSQL version to be confirmed against the deployment environment
-
-## Install
-
+## Chạy giao diện (không cần Backend — chế độ "Dữ liệu demo")
 ```bash
 npm install
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env.local
+npm run dev:web                   # http://localhost:3001
 ```
+Màn đăng nhập chọn **Dữ liệu demo** → chạm 1 tài khoản trong bảng "Tài khoản demo theo vai trò" (mật khẩu chung hiện ngay trên màn).
+Dữ liệu demo lưu trong `localStorage` của trình duyệt, đồng bộ realtime giữa các tab. Không phải dữ liệu thật — mọi màn có nhãn **Dữ liệu demo**.
+Chi tiết: [docs/ui-ux/FRONTEND.md](docs/ui-ux/FRONTEND.md).
 
-Configure secrets locally. Never commit real credentials.
-
-## Run locally
-
+## Chạy Backend
 ```bash
-# Generate Prisma Client (after configuring DATABASE_URL)
-npm run prisma:generate --workspace @hogia/api
-
-# Start API
-npm run dev:api
-
-# Start web app in another terminal
-npm run dev:web
+cp apps/api/.env.example apps/api/.env   # sửa JWT_SECRET, QR_HASH_SECRET...
+docker compose up -d              # Postgres 16 + MinIO
+npm run migration:generate -w @hogia/api -- src/database/migrations/Init   # lần đầu: sinh migration từ entity
+npm run migration:run -w @hogia/api
+npm run seed:admin -w @hogia/api  # tạo ADMIN đầu tiên
+npm run dev:api                   # http://localhost:3000/api/v1  |  Swagger: /api/docs
 ```
 
-Database migration commands must be run only after the schema and migration plan have been reviewed. Do not create a production migration from provisional fields.
+## Lệnh thường dùng
+| Lệnh (ở thư mục gốc) | Việc |
+|------|------|
+| `npm run lint` | ESLint api + web |
+| `npm run typecheck` | TypeScript api + web |
+| `npm test` | Jest api (quy tắc nghiệp vụ) + web (đối chiếu thuật toán với Backend, "server" demo, phiên, CSV) |
+| `npm run build` | Build api + web |
+| `npm run <lệnh> -w @hogia/api` | Lệnh riêng Backend: `lint:fix`, `format`, `test:cov`, `migration:generate/run/revert` |
 
-## Quality commands
+## Tài liệu
+| Cần biết | Xem |
+|----------|-----|
+| Kiến trúc & quyết định kỹ thuật | [docs/01-architecture.md](docs/01-architecture.md) |
+| Cấu trúc thư mục | [docs/02-project-structure.md](docs/02-project-structure.md) |
+| Database & state machine | [docs/03-database.md](docs/03-database.md) |
+| **Rule code** | [docs/04-coding-rules.md](docs/04-coding-rules.md) |
+| Quy ước API | [docs/05-api-conventions.md](docs/05-api-conventions.md) |
+| Quy tắc nghiệp vụ (BR-xxx) | [docs/06-business-rules.md](docs/06-business-rules.md) |
+| Git workflow | [docs/07-git-workflow.md](docs/07-git-workflow.md) |
+| WBS → module → thanh toán | [docs/08-wbs-mapping.md](docs/08-wbs-mapping.md) |
+| **Design system (màu, nút, vị trí nút)** | [docs/design-system/](docs/design-system/README.md) |
+| **Frontend: kiến trúc, demo, mapping màn ↔ UC/BR, câu hỏi mở** | [docs/ui-ux/](docs/ui-ux/README.md) |
 
-```bash
-npm run typecheck:api
-npm run typecheck:web
-npm run build:api
-npm run build:web
-npm run test:api
-```
-
-The commands are configured as workspace scripts; successful execution has not yet been established for this foundation snapshot.
-
-## Source-of-truth policy
-
-Every business requirement must map to an approved source document and a test or acceptance criterion. See:
-
-- `docs/requirements/requirement-traceability.md`
-- `docs/requirements/open-questions.md`
-- `docs/architecture/architecture-overview.md`
-- `docs/workflows/workflow-specification-template.md`
-
-Use `CONFIRMED`, `DERIVED`, `PENDING`, and `OUT_OF_SCOPE` labels. Never promote a pending assumption into production logic without approval.
-
-## Security and regulated-workflow warning
-
-Before production use, the project requires documented access control, audit integrity, electronic-signature and approval requirements (if applicable), retention rules, backup/restore verification, security review, operational SOP mapping, validation evidence, and user acceptance. This README does not claim regulatory compliance.
+## Trạng thái khung
+| Hạng mục | Trạng thái |
+|----------|-----------|
+| Config + validate env, DB (TypeORM), naming snake_case | ✅ |
+| `common/`: AppException, ErrorCode, filter, response interceptor, request-context, state machine, weight/qr util | ✅ + test |
+| Auth: login, 1 phiên ACTIVE, khóa 15 phút, RBAC guard | ✅ khung |
+| Audit: subscriber tự ghi Thêm/Sửa/Đổi trạng thái/Xóa mềm | ✅ khung |
+| Entity: users, work_sessions, audit_logs, materials, stock_lots, stock_bags | ✅ |
+| Rule thuần + test: FEFO 3 tầng, bag state machine, NSX/HSD, OCR confidence, ngoại lệ ≥20 ký tự, cân gộp | ✅ + test |
+| Public API (API Key), receiving/OCR, QR/in tem, QC, production, tracing, dashboard, cron, realtime | ⬜ thư mục sẵn, chưa code |
+| Migration đầu tiên | ⬜ sinh khi có Postgres (`migration:generate`) |
+| Frontend `apps/web`: T0–T9 (Tablet), P1–P5 (PC), `/dev/components` | ✅ chạy bằng **dữ liệu demo**; chế độ API thật mới nối đăng nhập/đăng xuất/heartbeat — màn khác liệt kê endpoint còn thiếu |

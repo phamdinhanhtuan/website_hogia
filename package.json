@@ -1,24 +1,26 @@
 {
-  "name": "hogia-gsp-gmp-wms",
+  "name": "hogia-wms-monorepo",
   "version": "0.1.0",
+  "description": "HOGIA WMS — Quản lý Kho Nguyên liệu & Sản xuất Dược phẩm (GSP/GMP). Monorepo: apps/api (NestJS) + apps/web (Next.js PWA).",
   "private": true,
+  "license": "UNLICENSED",
   "workspaces": [
-    "apps/api",
-    "apps/web",
-    "packages/*"
+    "apps/*"
   ],
-  "scripts": {
-    "dev:api": "npm run start:dev --workspace @hogia/api",
-    "dev:web": "npm run dev --workspace @hogia/web",
-    "build:api": "npm run build --workspace @hogia/api",
-    "build:web": "npm run build --workspace @hogia/web",
-    "typecheck:api": "npm run typecheck --workspace @hogia/api",
-    "typecheck:web": "npm run typecheck --workspace @hogia/web",
-    "test:api": "npm test --workspace @hogia/api",
-    "lint:api": "npm run lint --workspace @hogia/api"
-  },
   "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev:api": "npm run start:dev -w @hogia/api",
+    "dev:web": "npm run dev -w @hogia/web",
+    "build": "npm run build -w @hogia/api && npm run build -w @hogia/web",
+    "lint": "npm run lint -w @hogia/api && npm run lint -w @hogia/web",
+    "typecheck": "npm run typecheck -w @hogia/api && npm run typecheck -w @hogia/web",
+    "test": "npm test -w @hogia/api && npm test -w @hogia/web"
+  },
+  "overrides": {
+    "typeorm": {
+      "glob": "^14.0.6"
+    }
   }
 }
