@@ -12,7 +12,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <header className="sticky top-0 z-40 flex h-16 items-center border-b bg-background/95 px-4 backdrop-blur sm:px-6">
             <SiteHeader />
           </header>
-          <main className="flex-1">{children}</main>
+          {/* SidebarInset đã là <main>; tránh lồng 2 thẻ main */}
+          <div className="flex-1">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </LockProvider>

@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import type { LucideIcon } from "lucide-react";
+import { SectionChip } from "@/components/common/section-chip";
 
 /** Vùng nội dung: lưới 12 cột, p-6, max-w-7xl — giữ đúng nhịp của dashboard-shell-01. */
 export function PageBody({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -18,11 +19,10 @@ export function PageHeader({
 }) {
   return (
     <div className="col-span-12 flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        <div className="flex items-center gap-2">
-          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
-        </div>
-        {description && <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{description}</p>}
+      <div className="flex min-w-0 flex-col gap-2">
+        <SectionChip />
+        <h1 className="text-2xl font-medium tracking-[-0.03em] text-balance sm:text-3xl">{title}</h1>
+        {description && <p className="max-w-3xl text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -74,7 +74,7 @@ export function StatCard({
             ? "bg-success/12 text-success-ink"
             : tone === "info"
               ? "bg-info/12 text-info-ink"
-              : "outline outline-border";
+              : "bg-brand text-brand-foreground";
   return (
     <Panel className="h-full">
       <CardContent className="flex h-full flex-col justify-between gap-3 p-5">
@@ -86,7 +86,7 @@ export function StatCard({
               {unit && <span className="ml-1 text-base font-medium text-muted-foreground">{unit}</span>}
             </p>
           </div>
-          <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", ring)}>
+          <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", ring)}>
             <Icon className="size-4.5" />
           </span>
         </div>

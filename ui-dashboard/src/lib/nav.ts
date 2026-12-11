@@ -71,3 +71,8 @@ export const ALL_LEAVES = NAV.flatMap((s) => s.items);
 export function isActive(pathname: string, href: string): boolean {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
+
+/** Nhóm menu chứa màn hình hiện tại, dùng làm nhãn nhỏ phía trên tiêu đề trang. */
+export function sectionOf(pathname: string): NavSection | undefined {
+  return NAV.find((s) => s.items.some((l) => isActive(pathname, l.href)));
+}

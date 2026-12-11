@@ -11,6 +11,10 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-inter);
   /* Màu trạng thái nghiệp vụ (cảnh báo 3 mức, tem QC) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
   --color-success: var(--success);
   --color-success-ink: var(--success-ink);
   --color-warning: var(--warning);
@@ -84,6 +88,11 @@
   --chart-4: oklch(0.65 0.15 155);
   --chart-5: oklch(0.72 0.17 50);
   --radius: 0.625rem;
+  /* Nhận diện Muro: vàng nhấn (yellow-300) + nền tối gray-950 cho khối hero */
+  --brand: oklch(0.905 0.182 98.111);
+  --brand-foreground: oklch(0.145 0 0);
+  --hero: oklch(0.13 0.028 261.692);
+  --hero-foreground: oklch(0.985 0 0);
   --success: oklch(0.65 0.15 155);
   --success-ink: oklch(0.45 0.12 155);
   --warning: oklch(0.83 0.16 88);
@@ -128,6 +137,10 @@
   --chart-3: oklch(0.66 0.15 255);
   --chart-4: oklch(0.7 0.15 155);
   --chart-5: oklch(0.74 0.17 50);
+  --brand: oklch(0.905 0.182 98.111);
+  --brand-foreground: oklch(0.145 0 0);
+  --hero: oklch(0.205 0 0);
+  --hero-foreground: oklch(0.985 0 0);
   --success: oklch(0.7 0.15 155);
   --success-ink: oklch(0.8 0.13 155);
   --warning: oklch(0.83 0.16 88);

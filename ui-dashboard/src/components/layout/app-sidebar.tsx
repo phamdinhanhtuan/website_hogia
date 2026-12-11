@@ -25,6 +25,7 @@ import { NAV, isActive } from "@/lib/nav";
  * - Bỏ simplebar-react + chiều cao "magic number" → dùng cuộn sẵn của SidebarContent.
  * - Bỏ thẻ quảng cáo "Grab Pro" và ảnh tải từ CDN bên ngoài.
  * - Active theo tiền tố đường dẫn, màu lấy từ token (không hard-code text-white / blue-500).
+ * - Phong cách Muro: mục đang mở là viên tối, icon vàng thương hiệu.
  */
 export function AppSidebar() {
   const pathname = usePathname();
@@ -39,6 +40,7 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="gap-0 px-2 pb-4">
+        <nav aria-label="Menu chính">
         {NAV.map((section) => (
           <SidebarGroup key={section.label} className="py-1.5">
             <SidebarGroupLabel className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -53,7 +55,7 @@ export function AppSidebar() {
                       isActive={active}
                       tooltip={item.title}
                       onClick={() => setOpenMobile(false)}
-                      className="h-9 rounded-lg px-3 data-active:bg-primary data-active:font-medium data-active:text-primary-foreground data-active:hover:bg-primary data-active:hover:text-primary-foreground"
+                      className="h-9 rounded-lg px-3 data-active:bg-primary data-active:font-medium data-active:text-primary-foreground data-active:hover:bg-primary data-active:hover:text-primary-foreground data-active:[&>svg]:text-brand"
                       render={<Link href={item.href} />}
                     >
                       <item.icon />
@@ -70,6 +72,7 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroup>
         ))}
+        </nav>
       </SidebarContent>
 
       <SidebarFooter className="border-t p-4 group-data-[collapsible=icon]:hidden">

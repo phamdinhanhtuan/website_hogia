@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: { default: "HOGIA WMS", template: "%s · HOGIA WMS" },
   description: "Quản lý Kho Nguyên liệu & Sản xuất Dược phẩm (GSP/GMP), bản giao diện demo",
   applicationName: "HOGIA WMS",
+  // Ứng dụng nội bộ sau đăng nhập: không cho máy tìm kiếm lập chỉ mục.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

@@ -54,25 +54,28 @@ export default function DashboardPage() {
 
       {/* Hàng thống kê: thẻ lớn + 3 mức cảnh báo */}
       <div className="col-span-12 xl:col-span-6">
-        <Panel className="relative h-full overflow-hidden">
-          <div className="flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
+        {/* Khối nền tối + số lớn chữ mảnh: kiểu hero của Muro */}
+        <Panel className="relative h-full overflow-hidden border-transparent bg-hero text-hero-foreground">
+          <div className="flex h-full flex-col justify-between gap-8 p-5 sm:p-6">
             <div>
-              <p className="text-lg font-semibold">Tồn kho vật lý</p>
-              <p className="text-xs text-muted-foreground">{LOTS.length} lô · {bagsLeft} bao còn hàng · 6 nguyên liệu</p>
+              <p className="text-lg font-medium">Tồn kho vật lý</p>
+              <p className="text-xs text-hero-foreground/60">{LOTS.length} lô · {bagsLeft} bao còn hàng · 6 nguyên liệu</p>
             </div>
-            <div className="flex flex-wrap items-end gap-6">
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
               <div>
-                <p className="text-xs text-muted-foreground">Tổng khối lượng</p>
-                <p className="text-3xl font-semibold tabular-nums">{formatWeight(totalG)}</p>
+                <p className="text-xs text-hero-foreground/60">Tổng khối lượng</p>
+                <p className="text-4xl font-normal tracking-[-0.04em] tabular-nums sm:text-5xl xl:text-4xl 2xl:text-5xl">{formatWeight(totalG)}</p>
               </div>
-              <Separator orientation="vertical" className="hidden h-12 sm:block" />
+              <Separator orientation="vertical" className="hidden h-14 bg-hero-foreground/15 sm:block" />
               <div>
-                <p className="text-xs text-muted-foreground">Sẵn sàng xuất (Tem Xanh)</p>
-                <p className="text-3xl font-semibold tabular-nums">{formatWeight(usableG)}</p>
+                <p className="flex items-center gap-1.5 text-xs text-hero-foreground/60">
+                  <span aria-hidden className="size-1.5 rounded-full bg-success" /> Sẵn sàng xuất (Tem Xanh)
+                </p>
+                <p className="text-4xl font-normal tracking-[-0.04em] tabular-nums sm:text-5xl xl:text-4xl 2xl:text-5xl">{formatWeight(usableG)}</p>
               </div>
             </div>
           </div>
-          <Warehouse aria-hidden className="pointer-events-none absolute -right-6 -bottom-8 hidden size-44 text-muted-foreground/10 sm:block" strokeWidth={1} />
+          <Warehouse aria-hidden className="pointer-events-none absolute -right-6 -bottom-8 hidden size-44 text-hero-foreground/[0.06] sm:block" strokeWidth={1} />
         </Panel>
       </div>
       <div className="col-span-12 sm:col-span-4 xl:col-span-2">
@@ -184,7 +187,7 @@ export default function DashboardPage() {
           <ol className="grid gap-4 px-5 pb-5 sm:px-6">
             {AUDIT_LOG.slice(0, 5).map((a) => (
               <li key={a.id} className="relative grid gap-0.5 border-l pl-4">
-                <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-foreground" />
+                <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-brand ring-2 ring-card" />
                 <p className="text-sm"><span className="font-medium">{a.user}</span> · {AUDIT_ACTION[a.action].toLowerCase()} {a.entity}</p>
                 <p className="text-xs text-muted-foreground tabular-nums">{formatDateTime(a.at)}</p>
               </li>

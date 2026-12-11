@@ -135,7 +135,7 @@ export function SiteHeader() {
             render={
               <button type="button" className="flex items-center gap-2 rounded-full p-0.5 pr-0.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:pr-3 md:hover:bg-muted" aria-label="Tài khoản">
                 <Avatar className="size-8">
-                  <AvatarFallback className="bg-primary text-xs text-primary-foreground">{initials(CURRENT_USER.name)}</AvatarFallback>
+                  <AvatarFallback className="bg-brand text-xs font-semibold text-brand-foreground">{initials(CURRENT_USER.name)}</AvatarFallback>
                 </Avatar>
                 <span className="hidden text-left leading-tight md:block">
                   <span className="block text-sm font-medium">{CURRENT_USER.name}</span>
