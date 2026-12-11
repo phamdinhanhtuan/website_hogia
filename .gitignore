@@ -15,3 +15,6 @@ out/
 
 # Cấu hình công cụ cá nhân (Claude Code, launch.json) — không thuộc mã nguồn dự án
 .claude/
+
+# Rule cho AI, chỉ giữ ở máy
+AGENTS.md
