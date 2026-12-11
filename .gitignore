@@ -1,29 +1,17 @@
-# Dependencies
 node_modules/
-.pnp.*
-
-# Build output
 dist/
-.next/
-out/
 coverage/
-build/
-
-# Environment and secrets
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-
-# Local data and logs
 *.log
 .DS_Store
-apps/api/prisma/dev.db
-
-# IDE
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
 .idea/
-.git-incomplete-backup-*/
+.vscode/*
+!.vscode/extensions.json
+.next/
+out/
+*.tsbuildinfo
+
+# Cấu hình công cụ cá nhân (Claude Code, launch.json) — không thuộc mã nguồn dự án
+.claude/
