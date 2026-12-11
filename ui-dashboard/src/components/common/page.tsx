@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import type { LucideIcon } from "lucide-react";
-import { SectionChip } from "@/components/common/section-chip";
 
 /** Vùng nội dung: lưới 12 cột, p-6, max-w-7xl — giữ đúng nhịp của dashboard-shell-01. */
 export function PageBody({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -19,8 +18,7 @@ export function PageHeader({
 }) {
   return (
     <div className="col-span-12 flex flex-wrap items-end justify-between gap-3">
-      <div className="flex min-w-0 flex-col gap-2">
-        <SectionChip />
+      <div className="flex min-w-0 flex-col gap-1">
         <h1 className="text-2xl font-medium tracking-[-0.03em] text-balance sm:text-3xl">{title}</h1>
         {description && <p className="max-w-3xl text-sm text-muted-foreground">{description}</p>}
       </div>

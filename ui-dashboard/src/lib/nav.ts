@@ -72,7 +72,7 @@ export function isActive(pathname: string, href: string): boolean {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Nhóm menu chứa màn hình hiện tại, dùng làm nhãn nhỏ phía trên tiêu đề trang. */
+/** Nhóm menu chứa màn hình hiện tại, dùng cho đường dẫn ở thanh trên cùng. */
 export function sectionOf(pathname: string): NavSection | undefined {
   return NAV.find((s) => s.items.some((l) => isActive(pathname, l.href)));
 }

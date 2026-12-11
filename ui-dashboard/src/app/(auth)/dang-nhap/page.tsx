@@ -8,10 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/layout/logo";
 
-/** 5 khâu chính theo các nhóm WBS 2–4, hiển thị như dải tiến độ ở hero của Muro. */
-const STAGES = ["Kiểm hàng cảng", "Nhập kho 2 lớp", "Biệt trữ QC", "Xuất kho FEFO", "Sản xuất & đóng gói"];
-
-/** Bố cục chia đôi theo hero của Muro: khối tối giới thiệu bên trái (từ màn lg), form bên phải. */
+/** Bố cục chia đôi: khối nền tối mang tên hệ thống bên trái (từ màn lg), form bên phải. */
 export default function LoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
@@ -30,33 +27,14 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <aside className="relative hidden flex-col justify-between gap-12 overflow-hidden bg-hero p-10 text-hero-foreground lg:flex xl:p-14">
+      <aside className="hidden flex-col justify-between gap-12 bg-hero p-10 text-hero-foreground lg:flex xl:p-14">
         <Logo inverted />
-
-        <div className="grid gap-5">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-hero-foreground/10 px-2.5 py-0.5 text-xs font-medium">
-            <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-            Chuẩn GSP/GMP
-          </span>
-          <p className="max-w-xl text-5xl leading-[1.05] font-normal tracking-[-0.05em] xl:text-6xl">
-            Kho nguyên liệu &amp; sản xuất <span className="text-brand">dược phẩm</span>.
+        <div className="grid gap-3">
+          <p className="max-w-lg text-3xl leading-tight font-medium tracking-tight xl:text-4xl">
+            Hệ thống quản lý kho nguyên liệu &amp; sản xuất dược phẩm
           </p>
+          <p className="text-sm text-hero-foreground/60">Công ty TNHH Công nghệ và Thương mại Hồ Gia</p>
         </div>
-
-        <ol className="grid grid-cols-5 gap-3">
-          {STAGES.map((stage, i) => (
-            <li key={stage} className="relative grid gap-3 pt-1">
-              {i < STAGES.length - 1 && (
-                <span aria-hidden className="absolute top-2.5 left-3 -right-3 h-px bg-hero-foreground/20" />
-              )}
-              <span aria-hidden className="relative size-3.5 rounded-full border-2 border-brand bg-hero" />
-              <span className="grid gap-0.5">
-                <span className="text-[11px] text-hero-foreground/50 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-sm leading-snug">{stage}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
       </aside>
 
       <main className="grid place-items-center p-6 sm:p-10">

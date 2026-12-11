@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
-import { ALL_LEAVES, isActive } from "@/lib/nav";
+import { ALL_LEAVES, isActive, sectionOf } from "@/lib/nav";
 import { CURRENT_USER, NOTIFICATIONS, ROLES } from "@/lib/mock-data";
 import { initials } from "@/lib/utils";
 import { useLock } from "@/components/layout/lock-screen";
@@ -35,6 +35,7 @@ export function SiteHeader() {
   const [focused, setFocused] = useState(false);
 
   const current = ALL_LEAVES.find((l) => isActive(pathname, l.href));
+  const section = sectionOf(pathname);
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
     if (!term) return [];
@@ -52,7 +53,17 @@ export function SiteHeader() {
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mx-1 h-5" />
-        <p className="hidden truncate text-sm font-medium md:block">{current?.title ?? "HOGIA WMS"}</p>
+        <nav aria-label="Vị trí" className="hidden min-w-0 md:block">
+          <ol className="flex items-center gap-1.5 text-sm">
+            {section && (
+              <>
+                <li className="text-muted-foreground">{section.label}</li>
+                <li aria-hidden className="text-muted-foreground/60">/</li>
+              </>
+            )}
+            <li className="truncate font-medium" aria-current="page">{current?.title ?? "HOGIA WMS"}</li>
+          </ol>
+        </nav>
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2">
