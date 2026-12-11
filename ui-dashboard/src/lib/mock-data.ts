@@ -470,8 +470,8 @@ export const PENDING_APPROVAL: PendingApproval[] = [
   {
     lot: "L2612-LAC-02", material: "LAC", bags: 24, spec: 25_000, exp: "2028-10-19", port: "KC-2612-002",
     checks: [
-      { label: "Lớp 1 — Kiểm cảng chốt", ok: true, detail: "08/12 10:02 · 8 ảnh" },
-      { label: "Lớp 2 — Kho kiểm đếm", ok: true, detail: "24/24 bao khớp" },
+      { label: "Lớp 1: Kiểm cảng chốt", ok: true, detail: "08/12 10:02 · 8 ảnh" },
+      { label: "Lớp 2: Kho kiểm đếm", ok: true, detail: "24/24 bao khớp" },
       { label: "Thủ kho 1 dán tem", ok: true, detail: "3 pallet · 3 ảnh" },
       { label: "Thủ kho 2 quét QR", ok: true, detail: "24/24 mã hợp lệ" },
     ],
@@ -479,8 +479,8 @@ export const PENDING_APPROVAL: PendingApproval[] = [
   {
     lot: "L2612-PARA-03", material: "PARA", bags: 40, spec: 25_000, exp: "2029-11-19", port: "KC-2612-004",
     checks: [
-      { label: "Lớp 1 — Kiểm cảng chốt", ok: true, detail: "11/12 07:55 · 9 ảnh" },
-      { label: "Lớp 2 — Kho kiểm đếm", ok: true, detail: "40/40 bao khớp" },
+      { label: "Lớp 1: Kiểm cảng chốt", ok: true, detail: "11/12 07:55 · 9 ảnh" },
+      { label: "Lớp 2: Kho kiểm đếm", ok: true, detail: "40/40 bao khớp" },
       { label: "Thủ kho 1 dán tem", ok: true, detail: "4 pallet · 4 ảnh" },
       { label: "Thủ kho 2 quét QR", ok: false, detail: "Đang quét 31/40" },
     ],

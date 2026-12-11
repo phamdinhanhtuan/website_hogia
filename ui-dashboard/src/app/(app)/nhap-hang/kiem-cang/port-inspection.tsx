@@ -211,7 +211,7 @@ export function PortInspection() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4 sm:px-6">
               <p className="text-sm text-muted-foreground">
                 {locked
-                  ? "Thông tin gốc đã đóng băng. Thủ kho xác nhận lớp 2 tại kho nhà máy."
+                  ? "Thông tin gốc đã khóa. Thủ kho xác nhận lớp 2 tại kho nhà máy."
                   : pending
                     ? `Còn ${pending} ô cần xác nhận.`
                     : Object.keys(errors).length
@@ -284,7 +284,7 @@ export function PortInspection() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Chốt phiên lớp 1?</DialogTitle>
-            <DialogDescription>Sau khi chốt, thông tin gốc bị khóa đóng băng. Mọi sai lệch về sau được xử lý bằng biên bản tại kho.</DialogDescription>
+            <DialogDescription>Sau khi chốt, thông tin gốc bị khóa, không sửa được nữa. Mọi sai lệch về sau được xử lý bằng biên bản tại kho.</DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted/60 p-4">
             <Field label="Nguyên liệu">{get("material")}</Field>
