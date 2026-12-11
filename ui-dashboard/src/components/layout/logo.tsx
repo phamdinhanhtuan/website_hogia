@@ -1,11 +1,11 @@
 import { Pill } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Ô vuông màu chính + chữ đậm. `inverted` dùng trên nền xanh đậm (màn đăng nhập). */
+/** Ô vuông màu chính + chữ đậm. `inverted` dùng trên nền đen (sidebar): ô logo đảo thành nền trắng, icon đen. */
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-brand-foreground">
+      <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", inverted ? "bg-hero-foreground text-hero" : "bg-brand text-brand-foreground")}>
         <Pill className="size-4.5" />
       </span>
       <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">

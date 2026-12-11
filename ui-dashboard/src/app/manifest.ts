@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     orientation: "any",
     // Manifest không đọc được biến CSS: 2 giá trị dưới phải trùng tokens.css (--color-bg, --color-primary-900).
-    background_color: "#F8FAFC",
-    theme_color: "#1E3A8A",
+    background_color: "#FAFAFA",
+    theme_color: "#0A0A0A",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

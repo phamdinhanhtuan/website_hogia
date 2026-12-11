@@ -3,7 +3,7 @@
 Thư viện UI: **shadcn/ui** (mặc định) hoặc Ant Design — chọn **một** và dùng thống nhất. Theme lấy từ `tokens.css`.
 
 ## Layout chung
-- Sidebar trái 240px (thu gọn 72px), nền `primary-900`, chữ trắng; mục đang chọn nền `primary-600`.
+- Sidebar trái 240px (thu gọn 72px), nền `primary-900` (đen), chữ trắng; mục đang chọn nền trắng mờ 16%.
 - Menu hiển thị theo role (RBAC); mục không có quyền **ẩn**, không chỉ disabled.
 - Header: breadcrumb trái; chuông thông báo + user menu phải.
 - Nội dung tối đa 1440px, padding 24px.

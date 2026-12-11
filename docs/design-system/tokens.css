@@ -3,34 +3,35 @@
  * Đổi giá trị ở đây + cập nhật 01-colors.md. Cấm hard-code hex trong UI.
  * ===================================================================== */
 :root {
-  /* ---- Brand / Primary ---- */
-  --color-primary-50:  #EFF6FF;
-  --color-primary-100: #DBEAFE;
-  --color-primary-500: #2563EB;
-  --color-primary-600: #1D4ED8; /* nút Primary */
-  --color-primary-700: #1E40AF; /* hover/pressed */
-  --color-primary-900: #1E3A8A;
+  /* ---- Brand / Primary: đen trắng (12/2026, theo yêu cầu Bên đặt hàng) ---- */
+  --color-primary-50:  #F5F5F5;
+  --color-primary-100: #E5E5E5;
+  --color-primary-500: #525252; /* viền focus */
+  --color-primary-600: #171717; /* nút Primary, mục menu đang chọn */
+  --color-primary-700: #262626; /* hover/pressed */
+  --color-primary-900: #0A0A0A; /* sidebar PC */
 
   /* ---- Neutral ---- */
-  --color-bg:             #F8FAFC;
+  --color-bg:             #FAFAFA;
   --color-surface:        #FFFFFF;
-  --color-surface-muted:  #F1F5F9;
-  --color-border:         #CBD5E1;
-  --color-border-strong:  #94A3B8;
-  --color-text:           #0F172A;
-  --color-text-muted:     #64748B;
+  --color-surface-muted:  #F5F5F5;
+  --color-border:         #D4D4D4;
+  --color-border-strong:  #A3A3A3;
+  --color-text:           #0A0A0A;
+  --color-text-muted:     #525252;
   --color-text-inverse:   #FFFFFF;
-  --color-disabled-bg:    #E2E8F0;
-  --color-disabled-text:  #94A3B8;
+  --color-disabled-bg:    #E5E5E5;
+  --color-disabled-text:  #A3A3A3;
 
   /* ---- Semantic: solid (nút/badge đặc) ---- */
-  --color-success:        #15803D;
-  --color-success-hover:  #166534;
-  --color-danger:         #B91C1C;
-  --color-danger-hover:   #991B1B;
-  --color-warning:        #B45309;
-  --color-warning-hover:  #92400E;
-  --color-info:           #0369A1;
+  /* Trầm hơn 1 bậc để hợp nền đen trắng */
+  --color-success:        #166534;
+  --color-success-hover:  #14532D;
+  --color-danger:         #991B1B;
+  --color-danger-hover:   #7F1D1D;
+  --color-warning:        #92400E;
+  --color-warning-hover:  #78350F;
+  --color-info:           #075985;
 
   /* ---- Semantic: soft (alert/nền nhạt) + chữ ---- */
   --color-success-soft:   #DCFCE7;  --color-success-soft-fg: #14532D;
@@ -44,9 +45,9 @@
   --tag-do:      #DC2626;  --tag-do-fg:   #FFFFFF;  /* Không đạt */
 
   /* ---- Thang cảnh báo dashboard ---- */
-  --alert-red:    #DC2626;
-  --alert-orange: #EA580C;
-  --alert-yellow: #CA8A04;
+  --alert-red:    #B91C1C;
+  --alert-orange: #C2410C;
+  --alert-yellow: #A16207;
 
   /* ---- Typography ---- */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -56,8 +57,8 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
-  --shadow-card:   0 1px 3px rgba(15, 23, 42, 0.10);
-  --shadow-dialog: 0 10px 30px rgba(15, 23, 42, 0.20);
+  --shadow-card:   0 1px 3px rgba(10, 10, 10, 0.08);
+  --shadow-dialog: 0 10px 30px rgba(10, 10, 10, 0.18);
   --focus-ring:    0 0 0 3px var(--color-primary-500);
 
   /* ---- Kích thước chạm (mặc định = Tablet) ---- */

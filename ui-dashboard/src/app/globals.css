@@ -142,12 +142,12 @@
   --hero: var(--color-primary-900);
   --hero-foreground: var(--color-text-inverse);
 
-  /* Sidebar PC: nền primary-900, mục đang chọn primary-600 (06-screens-pc) */
+  /* Sidebar PC: nền primary-900 (đen), mục đang chọn nền trắng mờ 16%, chữ trắng (06-screens-pc) */
   --sidebar: var(--color-primary-900);
   --sidebar-foreground: var(--color-text-inverse);
-  --sidebar-primary: var(--color-primary-600);
+  --sidebar-primary: color-mix(in srgb, var(--color-text-inverse) 16%, transparent);
   --sidebar-primary-foreground: var(--color-text-inverse);
-  --sidebar-accent: color-mix(in srgb, var(--color-text-inverse) 10%, transparent);
+  --sidebar-accent: color-mix(in srgb, var(--color-text-inverse) 8%, transparent);
   --sidebar-accent-foreground: var(--color-text-inverse);
   --sidebar-border: color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
   --sidebar-ring: var(--color-primary-500);

@@ -4,10 +4,10 @@
 
 | Loại | Màu nền | Chữ | Viền | Dùng khi | Ví dụ |
 |------|---------|-----|------|----------|-------|
-| **Primary** | `primary-600 #1D4ED8` | Trắng | — | Hành động chính/tiếp tục của màn hình | "Tiếp tục", "Lưu nháp", "Chụp ảnh" |
-| **Confirm** (Success) | `success #15803D` | Trắng | — | **Chốt / xác nhận có hiệu lực nghiệp vụ** | "Chốt phiên", "Xác nhận lần 2", "QC Đạt", "Xác nhận cân" |
-| **Danger** | `danger #B91C1C` | Trắng | — | Hủy bỏ không hoàn tác, từ chối, không đạt | "QC Không đạt", "Từ chối", "Báo sai lệch" |
-| **Warning** | `warning #B45309` | Trắng | — | Hành động ngoại lệ/rủi ro, cần cân nhắc | "Xin duyệt ngoại lệ", "Đánh dấu bao hỏng" |
+| **Primary** | `primary-600 #171717` (đen) | Trắng | — | Hành động chính/tiếp tục của màn hình | "Tiếp tục", "Lưu nháp", "Chụp ảnh" |
+| **Confirm** (Success) | `success #166534` | Trắng | — | **Chốt / xác nhận có hiệu lực nghiệp vụ** | "Chốt phiên", "Xác nhận lần 2", "QC Đạt", "Xác nhận cân" |
+| **Danger** | `danger #991B1B` | Trắng | — | Hủy bỏ không hoàn tác, từ chối, không đạt | "QC Không đạt", "Từ chối", "Báo sai lệch" |
+| **Warning** | `warning #92400E` | Trắng | — | Hành động ngoại lệ/rủi ro, cần cân nhắc | "Xin duyệt ngoại lệ", "Đánh dấu bao hỏng" |
 | **Secondary** | Trắng | `primary-700` | 2px `primary-600` | Hành động phụ | "Nhập tay", "Chụp thêm ảnh", "In lại tem" |
 | **Ghost / Neutral** | Trong suốt (Tablet: `#E2E8F0`) | `text` | — | Quay lại / Hủy thao tác (không mất dữ liệu) | "Quay lại", "Hủy", "Đóng" |
 
@@ -27,7 +27,7 @@ Nút có **icon 24px** bên trái nhãn (Tablet). Nút chỉ-icon phải có `ar
 | Trạng thái | Hiển thị |
 |-----------|----------|
 | Default | Như bảng mục 1 |
-| Hover (PC) | Đậm hơn 1 bậc (`primary-700`, `success`→`#166534`, …) |
+| Hover (PC) | Đậm hơn 1 bậc (`primary-700`, `success`→`#14532D`, …) |
 | Pressed (Tablet) | Đậm hơn 1 bậc + thu nhỏ 98% |
 | Focus | Viền 3px `primary-500` + offset 2px |
 | Disabled | Nền `#E2E8F0`, chữ `#94A3B8`, không bấm được; **phải có tooltip/dòng lý do** vì sao bị khóa |

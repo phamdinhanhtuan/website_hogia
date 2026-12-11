@@ -31,7 +31,7 @@
 
 ## 5 nguyên tắc cốt lõi
 1. **Một hành động chính mỗi màn hình** (Primary), luôn ở **góc dưới bên phải** (Tablet) / **cuối cụm hành động bên phải** (PC).
-2. **Màu = ý nghĩa.** Xanh dương = hành động chính; Xanh lá = xác nhận/đạt; Đỏ = nguy hiểm/không đạt; Cam/Vàng = cảnh báo. Không đổi nghĩa theo màn hình.
+2. **Màu = ý nghĩa.** Đen = hành động chính; Xanh lá = xác nhận/đạt; Đỏ = nguy hiểm/không đạt; Cam/Vàng = cảnh báo. Không đổi nghĩa theo màn hình.
 3. **Không chỉ dựa vào màu**: luôn kèm icon + nhãn chữ (hỗ trợ người mù màu, ánh sáng kém).
 4. **Cùng một việc → cùng một nút → cùng một chỗ.** Mọi nút "Hủy/Quay lại" ở trái; "Xác nhận/Tiếp tục" ở phải.
 5. **Token trước, hex sau.** Code UI chỉ dùng token (`--color-primary`, `bg-primary`), cấm hard-code mã màu.
@@ -60,7 +60,7 @@ Khi đổi màu/kích thước: **sửa duy nhất `tokens.css`** + cập nhật
 - `ui-dashboard/src/app/globals.css` nạp trực tiếp `docs/design-system/tokens.css`; tên màu shadcn (`primary`, `muted`, `border`, `sidebar`…) chỉ trỏ về token, **không có mã màu** trong file này. Không có chế độ tối (tokens chưa định nghĩa).
 - 6 loại nút là `variant` của `components/ui/button.tsx`: `default` (Primary), `confirm`, `danger`, `warning`, `secondary`, `ghost`. TypeScript chặn mọi `variant` khác.
 - Mật độ: script đầu trang gắn `<html data-density="touch">` trên thiết bị cảm ứng, `"compact"` trên PC; kích thước nút/ô nhập lấy từ biến `--btn-h-*`, `--input-h`, `--touch-min` của `tokens.css`.
-- Sidebar PC nền `primary-900`, mục đang chọn `primary-600` (06-screens-pc).
+- Sidebar PC nền `primary-900` (đen), mục đang chọn nền trắng mờ 16% (06-screens-pc).
 - `manifest.ts` không đọc được biến CSS nên ghi lại 2 mã `--color-bg`, `--color-primary-900`; đổi token thì đổi cả ở đây.
 - Thanh hành động dính đáy (04-button-placement §1.2) là `components/common/action-bar.tsx`: `back` (Ghost) và `secondary` bên trái, `risk` (Warning/Danger, cách ≥ 24px) và đúng 1 `primary` (Primary/Confirm, `size="lg"`) ở cực phải, `note` ghi lý do khi nút bị khóa. Đang dùng ở T1, T2, T3, T4, T7, T8.
 - Chữ Tablet: trong `[data-density="touch"]`, biến `--text-xs / --text-sm / --text-base` của Tailwind trỏ về `--font-caption / --font-body` (14px / 18px); menu trái dùng `--font-label` (16px).

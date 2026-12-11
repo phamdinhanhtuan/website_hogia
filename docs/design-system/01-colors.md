@@ -1,37 +1,37 @@
 # 01 — Bảng màu chuẩn
 
-Phong cách: **y tế – công nghiệp, sạch, tin cậy**. Nền sáng, tương phản cao, màu bão hòa vừa phải (đọc rõ trong kho nhiều ánh sáng). Tất cả cặp chữ/nền đạt **WCAG AA (≥ 4.5:1)**; chữ trên nút đạt ≥ 4.5:1.
+Phong cách: **đen trắng, sạch, tin cậy** (đổi 12/2026 theo yêu cầu Bên đặt hàng). Nền trắng, chữ và nút chính màu đen, màu ngữ nghĩa trầm (đọc rõ trong kho nhiều ánh sáng). Tất cả cặp chữ/nền đạt **WCAG AA (≥ 4.5:1)**; chữ trên nút đạt ≥ 4.5:1.
 
-## 1. Màu thương hiệu (Primary — Xanh dương y tế)
+## 1. Màu thương hiệu (Primary — Đen)
 | Token | Hex | Dùng cho |
 |-------|-----|----------|
-| `--color-primary-50` | `#EFF6FF` | Nền nhẹ, hàng được chọn |
-| `--color-primary-100` | `#DBEAFE` | Hover nền nhẹ |
-| `--color-primary-500` | `#2563EB` | Viền focus, link |
-| **`--color-primary-600`** | **`#1D4ED8`** | **Nút chính (Primary)** |
-| `--color-primary-700` | `#1E40AF` | Hover/pressed nút chính |
-| `--color-primary-900` | `#1E3A8A` | Header/sidebar đậm |
+| `--color-primary-50` | `#F5F5F5` | Nền nhẹ, hàng được chọn |
+| `--color-primary-100` | `#E5E5E5` | Hover nền nhẹ |
+| `--color-primary-500` | `#525252` | Viền focus, link |
+| **`--color-primary-600`** | **`#171717`** | **Nút chính (Primary)** |
+| `--color-primary-700` | `#262626` | Hover/pressed nút chính |
+| `--color-primary-900` | `#0A0A0A` | Sidebar PC (đen) |
 
-## 2. Màu trung tính (Neutral — Xám xanh)
+## 2. Màu trung tính (Neutral — Xám trung tính)
 | Token | Hex | Dùng cho |
 |-------|-----|----------|
-| `--color-bg` | `#F8FAFC` | Nền trang |
+| `--color-bg` | `#FAFAFA` | Nền trang |
 | `--color-surface` | `#FFFFFF` | Card, bảng, dialog |
-| `--color-border` | `#CBD5E1` | Viền |
-| `--color-border-strong` | `#94A3B8` | Viền input |
-| `--color-text-muted` | `#64748B` | Chữ phụ (≥ 16px) |
-| `--color-text` | `#0F172A` | Chữ chính |
+| `--color-border` | `#D4D4D4` | Viền |
+| `--color-border-strong` | `#A3A3A3` | Viền input |
+| `--color-text-muted` | `#525252` | Chữ phụ (≥ 16px) |
+| `--color-text` | `#0A0A0A` | Chữ chính |
 | `--color-text-inverse` | `#FFFFFF` | Chữ trên nền đậm |
-| `--color-disabled-bg` | `#E2E8F0` | Nền vô hiệu |
-| `--color-disabled-text` | `#94A3B8` | Chữ vô hiệu |
+| `--color-disabled-bg` | `#E5E5E5` | Nền vô hiệu |
+| `--color-disabled-text` | `#A3A3A3` | Chữ vô hiệu |
 
 ## 3. Màu ngữ nghĩa (Semantic)
 | Ý nghĩa | Token | Nền đậm (nút/badge đặc) | Nền nhạt (alert) | Chữ trên nền nhạt |
 |---------|-------|-------------------------|------------------|-------------------|
-| **Thành công / Xác nhận / Đạt** | `success` | `#15803D` | `#DCFCE7` | `#14532D` |
-| **Nguy hiểm / Lỗi / Không đạt** | `danger` | `#B91C1C` | `#FEE2E2` | `#7F1D1D` |
-| **Cảnh báo** | `warning` | `#B45309` | `#FEF3C7` | `#78350F` |
-| **Thông tin** | `info` | `#0369A1` | `#E0F2FE` | `#0C4A6E` |
+| **Thành công / Xác nhận / Đạt** | `success` | `#166534` | `#DCFCE7` | `#14532D` |
+| **Nguy hiểm / Lỗi / Không đạt** | `danger` | `#991B1B` | `#FEE2E2` | `#7F1D1D` |
+| **Cảnh báo** | `warning` | `#92400E` | `#FEF3C7` | `#78350F` |
+| **Thông tin** | `info` | `#075985` | `#E0F2FE` | `#0C4A6E` |
 
 ## 4. Màu TEM QC (ngữ nghĩa nghiệp vụ — BẤT BIẾN)
 Khớp với tem vật lý/trạng thái bao. **Chỉ dùng để biểu thị trạng thái QC**, không dùng làm màu trang trí.
@@ -47,9 +47,9 @@ Token: `--tag-vang`, `--tag-xanh`, `--tag-do` (+ `-fg`).
 ## 5. Thang cảnh báo Dashboard (3 mức)
 | Mức | Màu | Hex | Dùng khi |
 |-----|-----|-----|----------|
-| **Đỏ — Nghiêm trọng** | `alert-red` | `#DC2626` | Quá hạn (EXPIRED), không đạt QC, vượt dung sai |
-| **Cam — Cần xử lý sớm** | `alert-orange` | `#EA580C` | Cận hạn (< 90 ngày), chờ QC > 7 ngày |
-| **Vàng — Lưu ý** | `alert-yellow` | `#CA8A04` | Tồn thấp / cần theo dõi |
+| **Đỏ — Nghiêm trọng** | `alert-red` | `#B91C1C` | Quá hạn (EXPIRED), không đạt QC, vượt dung sai |
+| **Cam — Cần xử lý sớm** | `alert-orange` | `#C2410C` | Cận hạn (< 90 ngày), chờ QC > 7 ngày |
+| **Vàng — Lưu ý** | `alert-yellow` | `#A16207` | Tồn thấp / cần theo dõi |
 > Cam/Vàng của dashboard **khác** màu Tem Vàng (tem là màu vật lý). Luôn kèm icon + nhãn.
 
 ## 6. Màu cảnh báo OCR (confidence)
@@ -66,7 +66,7 @@ Token: `--tag-vang`, `--tag-xanh`, `--tag-do` (+ `-fg`).
 | CREATED / LABELED / CROSS_CHECKED | Xám (`neutral`) |
 | QUARANTINE | Tem Vàng |
 | AVAILABLE | Tem Xanh |
-| IN_USE (dùng dở) | Xanh dương nhạt (`primary-100`, chữ `primary-700`) |
+| IN_USE (dùng dở) | Xanh dương nhạt (`info` nhạt) |
 | CONSUMED | Xám đậm |
 | EXPIRED | Đỏ đặc |
 | REJECTED | Tem Đỏ |
