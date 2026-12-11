@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { FileSpreadsheet, FileText, PackageX } from 'lucide-react';
+import { FileText, PackageX } from 'lucide-react';
 import { DataTable, type Column } from '@/components/data/data-table';
 import { FilterBar } from '@/components/data/filter-bar';
 import { EmptyState } from '@/components/feedback/state-panels';
@@ -24,7 +24,6 @@ const STATUS_LABEL = LOT_STATUS_TEXT;
 /** Lô có bao hết hạn hiển thị "Hết hạn" thay cho trạng thái lô → bộ lọc trạng thái dùng đúng giá trị đang hiển thị. */
 const EXPIRED = 'expired';
 const shownStatus = (r: InventoryRow) => (r.expired ? EXPIRED : r.status);
-const EXCEL_REASON = 'Xuất .xlsx cần thư viện Excel — chưa cài, chờ duyệt (OPEN_QUESTIONS Q-UI-11). Dùng Xuất CSV.';
 
 interface Filters {
   material: string;
@@ -88,13 +87,9 @@ export function P1Inventory() {
     <>
       <PageHeader
         title="Tồn kho & cảnh báo"
-        description={`Tồn vật lý tại ngày ${formatDate(DEMO_TODAY)} · khối lượng lưu số nguyên gram, hiển thị quy đổi (BR-WGT-01/02)`}
-        actionsHint={EXCEL_REASON}
+        description={`Tồn vật lý tại ngày ${formatDate(DEMO_TODAY)}`}
         actions={
           <>
-            <Button variant="secondary" icon={FileSpreadsheet} disabled disabledReason={EXCEL_REASON}>
-              Xuất Excel
-            </Button>
             <Button variant="secondary" icon={FileText} onClick={exportCsv} disabled={rows.length === 0} disabledReason={rows.length === 0 ? 'Không có dòng để xuất' : undefined}>
               Xuất CSV
             </Button>
@@ -129,9 +124,6 @@ export function P1Inventory() {
         rowClassName={(r) => (r.level ? `border-l-4 ${ALERT_LEVEL[r.level].bar}` : 'border-l-4 border-l-transparent')}
         empty={<EmptyState icon={PackageX} title="Không có lô khớp bộ lọc" description="Thử nới điều kiện lọc hoặc bấm Xóa lọc." />}
       />
-      <p className="mt-3 text-caption text-text-muted">
-        Mức cảnh báo theo đề xuất DOCX §10 (Đỏ: hết hạn/QC Không đạt · Cam: HSD &lt; 30 ngày · Vàng: HSD &lt; 90 ngày hoặc chờ QC &gt; 7 ngày) — PROPOSED, chờ Bên đặt hàng chốt (OPEN_QUESTIONS Q-DSH-01).
-      </p>
     </>
   );
 }

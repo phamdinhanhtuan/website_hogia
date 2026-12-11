@@ -29,7 +29,7 @@ export function ResetDemoButton({ className, onDone }: { className?: string; onD
           onDone?.();
         }}
       >
-        Toàn bộ phiếu, lô, bao, lệnh sản xuất và audit <b>demo</b> trên trình duyệt này trở về bộ mẫu ban đầu (mọi tab cùng cập nhật). Không ảnh hưởng dữ liệu thật trên Backend.
+        Toàn bộ phiếu, lô, bao, lệnh sản xuất và audit <b>demo</b> trên trình duyệt này trở về bộ mẫu ban đầu (mọi tab cùng cập nhật).
       </ConfirmDialog>
     </>
   );

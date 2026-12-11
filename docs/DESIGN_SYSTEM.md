@@ -24,7 +24,7 @@
 | Form, bảng, badge, toast, dialog | Trạng thái hover/focus/disabled/loading/rỗng/lỗi | [07-components-states.md](design-system/07-components-states.md) |
 | Header, điều hướng, footer | Khung PC (sidebar + topbar), khung Tablet (thanh trên + thanh hành động dưới) | `apps/web/src/components/layout/` |
 
-Xem trực quan mọi thành phần ở cả hai mật độ: `/dev/components` (chỉ có ở bản dựng `mock`/`demo`).
+Xem trực quan mọi thành phần ở cả hai mật độ: `/dev/components` (chỉ có ở bản dựng `mock` chạy cho dev; bản `demo` cho khách hàng và bản `api` trả 404).
 
 ## 3. Thiết bị
 

@@ -100,6 +100,7 @@ function CountScreen({ receipt, onBack }: { receipt: Receipt; onBack: () => void
   return (
     <TabletScreen
       title={`Kiểm đếm ${receipt.code}`}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={<BackAction onClick={onBack} />}

@@ -141,6 +141,7 @@ function CaptureStep({ receipt, onBack, onNext }: { receipt: Receipt; onBack: ()
   return (
     <TabletScreen
       title={`Phiên ${receipt.code}`}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={
@@ -279,7 +280,7 @@ function ReconcileStep({ receipt, onBack }: { receipt: Receipt; onBack: () => vo
       : specInvalid
         ? 'Quy cách phải có dạng "25 kg/bao"'
         : dateErr.mfg || dateErr.exp
-          ? 'NSX/HSD không hợp lệ (BR-RCV-05)'
+          ? 'NSX/HSD không hợp lệ'
           : undefined;
 
   const set = (k: OcrField, v: string) => {
@@ -308,6 +309,7 @@ function ReconcileStep({ receipt, onBack }: { receipt: Receipt; onBack: () => vo
   return (
     <TabletScreen
       title={`Phiên ${receipt.code}`}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={
@@ -351,13 +353,13 @@ function ReconcileStep({ receipt, onBack }: { receipt: Receipt; onBack: () => vo
         </div>
         {frozen ? (
           <Alert tone="success" title="Đã chốt lớp 1 — chờ Thủ kho xác nhận">
-            {receipt.portConfirmedBy} chốt lúc {formatDateTime(receipt.portConfirmedAt!)}. Thông tin gốc đã đóng băng, chỉ xem (BR-RCV-06).
+            {receipt.portConfirmedBy} chốt lúc {formatDateTime(receipt.portConfirmedAt!)}. Thông tin gốc đã đóng băng, chỉ xem.
           </Alert>
         ) : manual ? (
           <Alert tone="info" title="Nhập tay">Nhập theo chứng từ gốc. Có thể quét QR nhà cung cấp cho mã lô nếu bao bì có QR.</Alert>
         ) : (
           <Alert tone="warning" title="Kết quả nhận dạng AI — dữ liệu mẫu (DEMO)">
-            Trường viền vàng/đỏ có độ tin cậy &lt; 85% (BR-RCV-03): đối chiếu với ảnh chứng từ rồi sửa nếu sai.
+            Trường viền vàng/đỏ có độ tin cậy &lt; 85%: đối chiếu với ảnh chứng từ rồi sửa nếu sai.
           </Alert>
         )}
         <Panel>
@@ -412,7 +414,7 @@ function ReconcileStep({ receipt, onBack }: { receipt: Receipt; onBack: () => vo
         open={qrOpen}
         onOpenChange={setQrOpen}
         title="Quét QR nhà cung cấp"
-        description="BR-RCV-04 — nội dung QR của NCC điền vào ô Mã lô; định dạng QR từng NCC chờ BA cung cấp"
+        description="Quét mã QR trên bao bì nhà cung cấp để điền ô Mã lô"
         manualHint="Nhập mã lô in trên bao bì NCC"
         onCode={(c) => {
           set('lotCode', c);

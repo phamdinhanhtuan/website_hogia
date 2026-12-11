@@ -28,6 +28,8 @@ export interface ScreenDef {
   /** Mã màn trong docs/design-system (T0–T9, P1–P5). */
   code: string;
   title: string;
+  /** Mô tả ngắn hiển thị trên thẻ chức năng Tablet. */
+  summary?: string;
   device: 'tablet' | 'pc';
   phase: Phase;
   wbs: string;
@@ -43,6 +45,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'kiem-hang-cang',
     code: 'T1',
     title: 'Phiên kiểm tra hàng tại cảng',
+    summary: 'Chụp chứng từ, đối soát AI, chốt phiên tại cảng',
     device: 'tablet',
     phase: 'GĐ3',
     wbs: 'WBS 2.1–2.4',
@@ -53,6 +56,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'nhap-kho',
     code: 'T2',
     title: 'Xác nhận nhập kho lớp 2',
+    summary: 'Kiểm đếm số bao thực nhận và xác nhận nhập kho',
     device: 'tablet',
     phase: 'GĐ3',
     wbs: 'WBS 2.4',
@@ -63,6 +67,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'boc-tach-in-tem',
     code: 'T3',
     title: 'Bóc tách lô & in tem QR',
+    summary: 'Tách lô thành từng bao, in và dán tem QR',
     device: 'tablet',
     phase: 'GĐ4',
     wbs: 'WBS 3.1–3.3',
@@ -73,6 +78,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'kiem-cheo',
     code: 'T4',
     title: 'Quét QR kiểm chéo',
+    summary: 'Quét từng bao để đối chiếu với số tem đã in',
     device: 'tablet',
     phase: 'GĐ4',
     wbs: 'WBS 3.3',
@@ -83,6 +89,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'duyet-biet-tru',
     code: 'T5',
     title: 'Duyệt đối soát & chuyển biệt trữ QC',
+    summary: 'Duyệt lô chuyển biệt trữ chờ kiểm nghiệm',
     device: 'tablet',
     phase: 'GĐ4',
     wbs: 'WBS 3.4–3.5',
@@ -93,6 +100,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'kiem-nghiem',
     code: 'T6',
     title: 'Kiểm nghiệm QC',
+    summary: 'Kết luận kiểm nghiệm: Đạt hoặc Không đạt',
     device: 'tablet',
     phase: 'GĐ4',
     wbs: 'WBS 3.4',
@@ -103,6 +111,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'xuat-kho',
     code: 'T7',
     title: 'Xuất kho theo FEFO',
+    summary: 'Lấy bao theo FEFO cho lệnh sản xuất',
     device: 'tablet',
     phase: 'GĐ4',
     wbs: 'WBS 3.5',
@@ -113,6 +122,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'can-pha-che',
     code: 'T8',
     title: 'Cân pha chế & đóng gói',
+    summary: 'Cân nguyên liệu theo định mức, đóng gói lô',
     device: 'tablet',
     phase: 'GĐ5',
     wbs: 'WBS 4.2–4.3',
@@ -123,6 +133,7 @@ export const TABLET_SCREENS: ScreenDef[] = [
     slug: 'truy-xuat-nhanh',
     code: 'T9',
     title: 'Truy xuất nhanh',
+    summary: 'Quét mã bao hoặc lô để xem nguồn gốc',
     device: 'tablet',
     phase: 'GĐ5',
     wbs: 'WBS 5.1',

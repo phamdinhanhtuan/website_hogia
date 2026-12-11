@@ -32,7 +32,7 @@ type Decision =
 const STATUS_TEXT = { PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Đã từ chối' } as const;
 const TABS = ['override', 'lot', 'history'] as const;
 /** docs/05 §Approval/Override: chỉ Trưởng kho duyệt lô (BR-QC-01) và quyết định ngoại lệ (BR-FEFO-03). */
-const DECIDER_ONLY = 'Chỉ Trưởng kho được quyết định (BR-QC-01, BR-FEFO-03)';
+const DECIDER_ONLY = 'Chỉ Trưởng kho được quyết định';
 type Tab = (typeof TABS)[number];
 
 /** P3 — Duyệt ngoại lệ & phê duyệt lô (Trưởng kho). Từ chối (D) trái — Duyệt (C) phải; ghi chú tùy chọn. */
@@ -152,9 +152,6 @@ export function P3Approvals() {
       headerClassName: 'w-1',
       cell: (l) => (
         <div className="flex items-center justify-end gap-6 whitespace-nowrap">
-          <Button size="sm" variant="danger" disabled disabledReason="Chưa có quy tắc từ chối duyệt biệt trữ trong docs/06 — chờ BA (OPEN_QUESTIONS)">
-            Từ chối<span className="sr-only"> lô {l.lotCode}</span>
-          </Button>
           <Button size="sm" variant="confirm" disabled={!canDecide} disabledReason={DECIDER_ONLY} onClick={() => openDecision({ kind: 'lot', item: l })}>
             Duyệt<span className="sr-only"> lô {l.lotCode}</span>
           </Button>
@@ -223,7 +220,7 @@ export function P3Approvals() {
         )}
         {decision?.kind === 'lot' && (
           <p>
-            {decision.item.lotCode} ({decision.item.bagCount} bao) chuyển <b>Biệt trữ QC — Tem Vàng</b>, khóa xuất cho tới khi QC kết luận (BR-QC-01).
+            {decision.item.lotCode} ({decision.item.bagCount} bao) chuyển <b>Biệt trữ QC — Tem Vàng</b>, khóa xuất cho tới khi QC kết luận.
           </p>
         )}
       </ConfirmDialog>

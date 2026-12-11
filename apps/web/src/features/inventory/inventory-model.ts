@@ -19,13 +19,13 @@ export interface InventoryRow extends MaterialLot {
  */
 export function classify(lot: MaterialLot, today = DEMO_TODAY): { level?: AlertLevel; reason?: string; daysLeft: number } {
   const daysLeft = daysBetween(today, lot.expDate);
-  if (lot.expired || daysLeft < 0) return { level: 'red', reason: `Quá hạn ${-daysLeft} ngày — đã khóa xuất (BR-JOB-01)`, daysLeft };
+  if (lot.expired || daysLeft < 0) return { level: 'red', reason: `Quá hạn ${-daysLeft} ngày — đã khóa xuất`, daysLeft };
   if (lot.status === LotStatus.REJECTED) return { level: 'red', reason: 'QC Không đạt — khóa vĩnh viễn', daysLeft };
   if (daysLeft < DSH_ORANGE_EXPIRY_DAYS) return { level: 'orange', reason: `Cận hạn — còn ${daysLeft} ngày (< ${DSH_ORANGE_EXPIRY_DAYS})`, daysLeft };
-  if (daysLeft < NEAR_EXPIRY_DAYS) return { level: 'yellow', reason: `Cận hạn — còn ${daysLeft} ngày (< ${NEAR_EXPIRY_DAYS}, BR-JOB-02)`, daysLeft };
+  if (daysLeft < NEAR_EXPIRY_DAYS) return { level: 'yellow', reason: `Cận hạn — còn ${daysLeft} ngày (< ${NEAR_EXPIRY_DAYS})`, daysLeft };
   if (lot.status === LotStatus.QUARANTINE && lot.quarantineSince) {
     const waited = daysBetween(lot.quarantineSince, today);
-    if (waited > QC_PENDING_WARNING_DAYS) return { level: 'yellow', reason: `Chờ QC ${waited} ngày (> ${QC_PENDING_WARNING_DAYS}, BR-JOB-03)`, daysLeft };
+    if (waited > QC_PENDING_WARNING_DAYS) return { level: 'yellow', reason: `Chờ QC ${waited} ngày (> ${QC_PENDING_WARNING_DAYS})`, daysLeft };
   }
   return { daysLeft };
 }

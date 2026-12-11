@@ -100,6 +100,7 @@ function ScanScreen({ lot, bags, onBack }: { lot: Lot; bags: Bag[]; onBack: () =
   return (
     <TabletScreen
       title={`Kiểm chéo ${lot.lotCode}`}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={

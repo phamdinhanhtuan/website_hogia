@@ -109,7 +109,7 @@ export function P5AuditLog() {
     <>
       <PageHeader
         title="Audit log"
-        description="Nhật ký chỉ đọc, chỉ thêm — không sửa, không xóa (BR-AUDIT-01/02). Bấm “Xem diff” (hoặc cả dòng) để xem giá trị cũ/mới."
+        description="Nhật ký chỉ đọc, chỉ thêm — không sửa, không xóa. Bấm “Xem diff” (hoặc cả dòng) để xem giá trị cũ/mới."
         actions={
           <Button
             variant="secondary"

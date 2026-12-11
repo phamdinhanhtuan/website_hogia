@@ -204,7 +204,7 @@ export function T7FefoIssue() {
         </div>
         {!done && issuedBags.length > 0 && (
           <Alert tone="info" title={`Đã xuất ${issuedBags.length} bao, chưa đủ định mức ${formatWeight(order.bom.find((b) => b.materialName === selected)?.standardG ?? 0)}`}>
-            {issuedBags.map((b) => `${b.lotCode} · ${bagSeqLabel(b.seq, b.total)} (còn ${formatWeight(b.remainingG)})`).join('; ')} — quét bao kế tiếp để cân bù (BR-SPL-01).
+            {issuedBags.map((b) => `${b.lotCode} · ${bagSeqLabel(b.seq, b.total)} (còn ${formatWeight(b.remainingG)})`).join('; ')} — quét bao kế tiếp để cân bù.
           </Alert>
         )}
 
@@ -289,7 +289,7 @@ export function T7FefoIssue() {
               Bao quét: <b className="font-mono">{bagSeqLabel(violation.bag.seq, violation.bag.total)}</b> · Bao đúng: <b className="font-mono">{violation.expected ? bagSeqLabel(violation.expected.seq, violation.expected.total) : '—'}</b> — {FEFO_VIOLATION_TEXT[violation.violation]}.
             </p>
             <TextareaField label="Lý do" required minLength={OVERRIDE_REASON_MIN_LENGTH} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="VD: Bao 16/40 bị kẹt dưới pallet, không lấy ra được an toàn" />
-            <p className="flex items-center gap-2 text-caption text-text-muted"><Send aria-hidden className="size-4" />Gửi realtime tới Trưởng kho (BR-FEFO-03)</p>
+            <p className="flex items-center gap-2 text-caption text-text-muted"><Send aria-hidden className="size-4" />Gửi realtime tới Trưởng kho</p>
           </div>
         )}
       </ConfirmDialog>

@@ -20,7 +20,7 @@ export function RoleGate({ screen, children }: { screen: ScreenDef; children: Re
         <EmptyState
           icon={ShieldX}
           title="Vai trò của bạn không dùng chức năng này"
-          description={`${roleLabel(user.roles)} không có quyền "${screen.title}" theo ma trận phân quyền DOCX §8.`}
+          description={`${roleLabel(user.roles)} không có quyền dùng màn "${screen.title}".`}
         />
       </div>
     );

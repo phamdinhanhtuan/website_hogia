@@ -102,7 +102,7 @@ export function P5ApiKeys() {
     <>
       <PageHeader
         title="API Key"
-        description="Cho hệ thống ngoài đọc tồn kho qua Public API (GET /public/v1/…). Không có quyền ghi (BR-API-01)."
+        description="Cho hệ thống ngoài đọc tồn kho qua Public API (GET /public/v1/…). Không có quyền ghi."
         actions={
           <Button
             variant="primary"

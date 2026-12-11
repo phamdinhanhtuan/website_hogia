@@ -72,7 +72,7 @@ Nút "Khôi phục dữ liệu demo" đưa về bộ dữ liệu mẫu.
 
 - Tablet 1024×768: `data-density="touch"` — nút ≥ 56px, vùng chạm ≥ 48px, không dựa vào hover; thanh hành động dính đáy (nằm trong `<main>`).
 - PC 1440×900: `data-density="compact"` — sidebar, breadcrumb, bảng 40px/dòng, phân trang 20/50/100.
-- `/dev/components`: xem mọi thành phần ở 2 mật độ.
+- `/dev/components`: xem mọi thành phần ở 2 mật độ (chỉ bản `mock` khi chạy dev).
 
 ## 7. SEO, riêng tư & tiêu đề trang
 

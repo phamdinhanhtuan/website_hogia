@@ -4,6 +4,8 @@
 > Frontend KHÔNG tự chốt nghiệp vụ: chỗ nào phải chạy được để demo thì dùng giải pháp tạm, **ghi rõ ở đây** và đánh dấu trong code.
 > Trạng thái: `OPEN` (chờ BA/Bên đặt hàng) · `PROPOSED` (đang dùng tạm theo đề xuất có nguồn) · `CLOSED`.
 >
+> Từ 11/12/2026 giao diện không còn hiện nhãn PROPOSED, mã rule `BR-*`, "DOCX §…" hay mã WBS/GĐ: bản trình diễn cho khách hàng phải gọn như bản hoàn chỉnh. Trạng thái `OPEN`/`PROPOSED` của từng câu hỏi **vẫn giữ nguyên** trong bảng dưới. Câu nào chưa `CLOSED` thì hành vi tương ứng trên giao diện vẫn chỉ là cách hiểu tạm, chưa được xác nhận.
+>
 > Cập nhật: 10/12/2026 · Người lập: đội Frontend.
 
 ## A. Kế thừa từ docs/06 §G và DOCX §10 (chưa được trả lời)

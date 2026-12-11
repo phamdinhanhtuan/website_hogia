@@ -1,16 +1,13 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   CircleCheck,
   DatabaseZap,
-  LayoutGrid,
   LoaderCircle,
   LogIn,
   Monitor,
-  OctagonAlert,
   Pill,
   RefreshCw,
   Server,
@@ -215,7 +212,7 @@ export default function LoginPage() {
             {DEMO_ALLOWED && API_ALLOWED && <ModeSwitch mode={mode} />}
             {mode === 'mock' ? (
               <Alert tone="warning" title="Chế độ Dữ liệu demo">
-                Đăng nhập bằng tài khoản demo cục bộ, không gọi Backend. Mọi số liệu hiển thị là dữ liệu mẫu.
+                Đăng nhập bằng tài khoản demo theo vai trò. Mọi số liệu hiển thị là dữ liệu mẫu.
               </Alert>
             ) : (
               <ApiStatus key={healthKey} onRetry={() => setHealthKey((k) => k + 1)} />
@@ -264,7 +261,7 @@ export default function LoginPage() {
                   Mật khẩu chung: <code className="rounded-sm bg-surface-muted px-2 py-0.5 font-mono font-semibold text-text">{DEMO_PASSWORD}</code>
                 </p>
               </div>
-              <p className="mt-1 text-caption text-text-muted">6 vai trò theo DOCX §2 / BR-AUTH-01. Chạm một dòng để điền sẵn vào form.</p>
+              <p className="mt-1 text-caption text-text-muted">Chạm một tài khoản để điền sẵn vào form.</p>
               <ul className="mt-4 divide-y divide-border rounded-md border border-border">
                 {DEMO_ACCOUNTS.map((a) => {
                   const info = ROLE_INFO[a.roles[0]];
@@ -299,10 +296,6 @@ export default function LoginPage() {
                   );
                 })}
               </ul>
-              <p className="mt-3 flex items-start gap-2 text-caption text-text-muted">
-                <OctagonAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
-                Ma trận phân quyền DOCX §8 là đề xuất, đang chờ Bên đặt hàng xác nhận.
-              </p>
               <ResetDemoButton className="mt-3 min-h-touch rounded-md px-3 text-label text-primary-700 hover:bg-surface-muted" />
             </section>
           )}
@@ -310,13 +303,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface px-6 py-3 text-caption text-text-muted">
-        <span>© Công ty TNHH Công nghệ và Thương mại Hồ Gia · Bản dựng GĐ1</span>
-        {DEMO_ALLOWED && (
-          <Link href="/dev/components" className="inline-flex items-center gap-1.5 font-semibold text-primary-700 hover:underline">
-            <LayoutGrid aria-hidden className="size-4" />
-            Thư viện thành phần
-          </Link>
-        )}
+        <span>© Công ty TNHH Công nghệ và Thương mại Hồ Gia</span>
       </footer>
 
       <ConfirmDialog
@@ -328,7 +315,7 @@ export default function LoginPage() {
         onConfirm={() => void doLogin()}
         onCancel={() => setConfirmReplace(false)}
       >
-        Tài khoản <strong>{username.trim().toLowerCase()}</strong> đang đăng nhập ở thiết bị/tab khác. Tiếp tục sẽ đóng phiên đó (BR-AUTH-02);
+        Tài khoản <strong>{username.trim().toLowerCase()}</strong> đang đăng nhập ở thiết bị/tab khác. Tiếp tục sẽ đóng phiên đó;
         dữ liệu chưa lưu ở thiết bị kia có thể bị mất.
       </ConfirmDialog>
     </div>

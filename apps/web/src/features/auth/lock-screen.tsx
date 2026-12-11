@@ -129,7 +129,7 @@ export function LockScreen({ session }: { session: SessionSnapshot }) {
               <p className="mt-2 text-text-muted">
                 {session.lockReason === 'server-expired'
                   ? 'Máy chủ báo phiên đăng nhập đã hết hạn. Nhập lại mật khẩu để tiếp tục.'
-                  : `Không có thao tác trong ${minutes} phút (BR-AUTH-03).`}{' '}
+                  : `Không có thao tác trong ${minutes} phút.`}{' '}
                 Dữ liệu đang nhập dở vẫn được giữ nguyên.
               </p>
             </div>

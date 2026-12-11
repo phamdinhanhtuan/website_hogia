@@ -93,8 +93,8 @@ export default function PcHome() {
         title="Tổng quan tồn kho"
         description={
           state.status === 'success'
-            ? `Tồn vật lý tính tại ngày ${formatDate(state.data.asOfDate)} · cảnh báo 3 mức (BR-DSH-01)`
-            : 'Tồn vật lý và cảnh báo 3 mức (BR-DSH-01)'
+            ? `Tồn vật lý tính tại ngày ${formatDate(state.data.asOfDate)} · cảnh báo 3 mức`
+            : 'Tồn vật lý và cảnh báo 3 mức'
         }
         actions={
           <Link href="/pc/ton-kho" className={buttonClasses('secondary', 'md')}>
@@ -123,9 +123,9 @@ export default function PcHome() {
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-4">
             <Kpi label="Tổng tồn vật lý" value={formatWeight(state.data.totalRemainingG)} hint="Cộng theo số nguyên gram" icon={Weight} />
-            <Kpi label="Lô cận hạn" value={String(state.data.nearExpiryLots)} hint="HSD còn < 90 ngày (BR-JOB-02)" icon={CalendarClock} level="orange" />
-            <Kpi label="Lô quá hạn" value={String(state.data.expiredLots)} hint="Đã khóa xuất (BR-JOB-01)" icon={PackageX} level="red" />
-            <Kpi label="Chờ QC > 7 ngày" value={String(state.data.qcOverdueLots)} hint="Lô biệt trữ quá hạn chờ (BR-JOB-03)" icon={Clock} level="orange" />
+            <Kpi label="Lô cận hạn" value={String(state.data.nearExpiryLots)} hint="HSD còn < 90 ngày" icon={CalendarClock} level="orange" />
+            <Kpi label="Lô quá hạn" value={String(state.data.expiredLots)} hint="Đã khóa xuất" icon={PackageX} level="red" />
+            <Kpi label="Chờ QC > 7 ngày" value={String(state.data.qcOverdueLots)} hint="Lô biệt trữ quá hạn chờ" icon={Clock} level="orange" />
           </div>
 
           <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-card">
@@ -175,9 +175,6 @@ export default function PcHome() {
               </div>
             )}
           </section>
-          <p className="text-caption text-text-muted">
-            Mức cảnh báo theo đề xuất DOCX §10 (Đỏ: hết hạn/QC Không đạt · Cam: HSD &lt; 30 ngày · Vàng: HSD &lt; 90 ngày hoặc chờ QC &gt; 7 ngày) — PROPOSED, chờ Bên đặt hàng chốt (OPEN_QUESTIONS Q-DSH-01).
-          </p>
         </div>
       )}
     </>

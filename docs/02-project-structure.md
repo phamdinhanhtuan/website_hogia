@@ -109,7 +109,7 @@ app/                 # Route (App Router) — chỉ ghép layout + gọi compone
   (auth)/login       # T0
   (tablet)/tablet    # Khung Tablet + /tablet/[screen] (T1–T9)
   (desktop)/pc       # Khung PC + /pc/[screen] (P1–P5), /pc = Tổng quan
-  dev/components     # Thư viện thành phần — 404 khi build với NEXT_PUBLIC_DATA_MODE=api
+  dev/components     # Thư viện thành phần — chỉ bản mock (dev); 404 với NEXT_PUBLIC_DATA_MODE=api|demo
 components/
   ui/                # shadcn/ui (Radix) đã map màu sang token — KHÔNG sửa màu ở đây
   shared/ forms/ feedback/ layout/ data/ scan/ tables/   # thành phần dùng chung theo design-system

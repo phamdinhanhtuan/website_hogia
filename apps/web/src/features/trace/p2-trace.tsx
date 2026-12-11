@@ -51,7 +51,7 @@ export function P2Trace() {
     <>
       <PageHeader
         title="Truy xuất 2 chiều"
-        description="Ngược: mã lô thành phẩm → bao nguyên liệu → lô kho → phiếu nhập cảng. Xuôi: mã lô/bao nguyên liệu → các lô sản xuất → thành phẩm (BR-TRC-01)."
+        description="Ngược: mã lô thành phẩm → bao nguyên liệu → lô kho → phiếu nhập cảng. Xuôi: mã lô/bao nguyên liệu → các lô sản xuất → thành phẩm."
         actions={
           <Button
             variant="secondary"

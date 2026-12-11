@@ -47,7 +47,7 @@ export default function TabletHome() {
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{s.title}</span>
                       <span className="mt-1 block text-caption text-text-muted">
-                        {s.code} · {s.wbs} · {mode === 'mock' ? `demo chạy được · API thật ${s.phase}` : `triển khai ${s.phase}`}
+                        {s.summary}
                       </span>
                     </span>
                     <ChevronRight aria-hidden className="size-6 shrink-0 text-text-muted" />
@@ -66,7 +66,7 @@ export default function TabletHome() {
             <EmptyState
               icon={ServerOff}
               title="Chưa có API hàng việc"
-              description="Backend mới có đăng nhập/đăng xuất. Hàng việc theo vai trò sẽ nối API thật ở GĐ3–GĐ5."
+              description="Hàng việc theo vai trò sẽ hiển thị khi hệ thống kết nối dữ liệu nghiệp vụ."
             />
           ) : tasks.length === 0 ? (
             <EmptyState title="Không có việc đang chờ" description="Việc mới sẽ hiện ở đây khi có phiếu/lô cần xử lý." />

@@ -38,7 +38,7 @@ function ReplacedScreen({ username }: { username: string }) {
         <p className="mt-2 text-text-muted">
           {admin
             ? `Tài khoản quản trị "${admin}" đã đóng phiên của bạn. Dữ liệu chưa lưu trên màn hình này không được ghi nhận.`
-            : 'Mỗi tài khoản chỉ có 1 phiên hoạt động (BR-AUTH-02). Phiên trên thiết bị này đã bị đóng.'}
+            : 'Mỗi tài khoản chỉ có 1 phiên hoạt động. Phiên trên thiết bị này đã bị đóng.'}
         </p>
         <div className="mt-8 flex justify-end">
           <Button

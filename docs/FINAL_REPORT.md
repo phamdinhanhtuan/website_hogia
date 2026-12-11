@@ -38,7 +38,7 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
 
 - **Nền tảng giao diện:** shadcn/ui (Radix) + Tailwind 4 + token HoGia. Ant Design, Material UI và template admin bị loại, lý do ở [DESIGN_SYSTEM.md §1](DESIGN_SYSTEM.md).
 - **Design system:** [design-system/](design-system/README.md). Màu tem và cảnh báo cố định theo nghĩa, 6 loại nút, vị trí nút thống nhất, hai mật độ `touch`/`compact`.
-- **Màn đã hoàn thiện:** đăng nhập; 10 màn Tablet (T0–T9); 9 màn PC (P0–P5, phần quản trị gồm 4 màn); thư viện thành phần `/dev/components`.
+- **Màn đã hoàn thiện:** đăng nhập; 10 màn Tablet (T0–T9); 9 màn PC (P0–P5, phần quản trị gồm 4 màn); thư viện thành phần `/dev/components` (chỉ ở bản dev).
 - **Thay đổi trong đợt này:**
   - Chữ đạt tương phản WCAG AA; màu Tem Xanh đổi từ `#16A34A` (3,29:1) sang `#15803D` (Q-UI-14).
   - Tiêu đề tab riêng cho từng màn.
@@ -46,6 +46,12 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
   - Khung PC dùng được trên màn hẹp: dưới 768px chỉ còn dải icon.
   - Màn đăng nhập hết tràn ngang ở 375px.
   - Bản trình diễn bỏ lựa chọn Backend.
+- **Chỉnh cho buổi trình diễn khách hàng (11/12/2026):**
+  - 7 màn chi tiết Tablet trước chỉ có logo ở góc trái thanh trên, nay có nút "← Quay lại" đúng [04-button-placement §1.3](design-system/04-button-placement.md). Các màn: Phiên kiểm cảng (2 bước), Kiểm đếm, Bóc tách lô, Kiểm chéo, Duyệt biệt trữ, Kiểm nghiệm.
+  - Giao diện bỏ các dấu vết nội bộ: "Bản dựng GĐ1", mã rule `BR-*`, "DOCX §…", nhãn PROPOSED, "WBS … · API thật GĐ…" và link "Thư viện thành phần". Thẻ chức năng Tablet thay bằng mô tả ngắn. Trạng thái PROPOSED/OPEN vẫn theo dõi ở [OPEN_QUESTIONS](ui-ux/OPEN_QUESTIONS.md).
+  - Gỡ 3 nút bị khóa đang chờ quyết định: Xuất Excel (Q-UI-11), Từ chối duyệt biệt trữ (chưa có quy tắc), Thêm người dùng (chưa có API). Không còn nút trưng bày nào không bấm được.
+  - `/dev/components` chỉ còn ở bản dev; bản khách hàng trả 404.
+  - Nhãn "Dữ liệu demo" vẫn giữ trên mọi màn, vì số liệu là dữ liệu mẫu.
 
 ## 4. Phát triển
 

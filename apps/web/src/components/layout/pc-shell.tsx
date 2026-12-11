@@ -44,7 +44,7 @@ function NavLink({ item, collapsed, active }: { item: NavItem; collapsed: boolea
     <Link
       href={item.href}
       aria-current={active ? 'page' : undefined}
-      title={item.code ? `${item.label} (${item.code})` : item.label}
+      title={item.label}
       className={cn(
         'flex h-10 items-center gap-3 rounded-md px-3 text-text-inverse/85 hover:bg-primary-700 hover:text-text-inverse',
         active && 'bg-primary-600 font-semibold text-text-inverse',

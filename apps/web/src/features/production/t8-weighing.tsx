@@ -248,7 +248,7 @@ function BatchSummary({ order, batch }: { order: ProductionOrder; batch: Batch }
       <div className="mx-auto flex max-w-[1100px] flex-col gap-4">
         <Header order={order} batch={batch} idx={batch.items.length} />
         <Alert tone={batch.status === BatchStatus.DISPENSED ? 'success' : 'info'} title={batch.status === BatchStatus.DISPENSED ? `Đã cân đủ ${batch.items.length} nguyên liệu` : 'Lô đang ở Khâu phụ'}>
-          {batch.status === BatchStatus.DISPENSED ? 'Chuyển sang Khâu phụ để tiếp tục.' : 'Hoàn tất đóng gói để cấp mã lô thành phẩm liên kết toàn bộ nguyên liệu đã xuất (BR-PRD-03).'}
+          {batch.status === BatchStatus.DISPENSED ? 'Chuyển sang Khâu phụ để tiếp tục.' : 'Hoàn tất đóng gói để cấp mã lô thành phẩm liên kết toàn bộ nguyên liệu đã xuất.'}
         </Alert>
         <Panel title="Nguyên liệu đã cân">
           <table className="w-full text-body">

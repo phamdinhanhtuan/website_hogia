@@ -106,6 +106,7 @@ function LotLabeling({ lot, bags, onBack }: { lot: Lot; bags: Bag[]; onBack: () 
   return (
     <TabletScreen
       title={lot.lotCode}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={
@@ -158,7 +159,7 @@ function LotLabeling({ lot, bags, onBack }: { lot: Lot; bags: Bag[]; onBack: () 
         </Panel>
         {step === 0 && (
           <Alert tone="info" title={`Bóc tách lô thành ${lot.bagCount} bao lẻ`}>
-            Hệ thống sinh {lot.bagCount} bản ghi bao {bagSeqLabel(1, lot.bagCount)} … {bagSeqLabel(lot.bagCount, lot.bagCount)}, mỗi bao một mã QR (BR-QR-01/02).
+            Hệ thống sinh {lot.bagCount} bản ghi bao {bagSeqLabel(1, lot.bagCount)} … {bagSeqLabel(lot.bagCount, lot.bagCount)}, mỗi bao một mã QR.
           </Alert>
         )}
         {step >= 1 && (

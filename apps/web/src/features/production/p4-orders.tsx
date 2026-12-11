@@ -92,7 +92,7 @@ export function P4Orders() {
       <PageHeader
         title="Lệnh sản xuất & BOM"
         headingRef={listHeading}
-        description={`Mỗi lệnh ${BATCHES_PER_ORDER} lô, mỗi lô ${MATERIALS_PER_BATCH} nguyên liệu (BR-PRD-01). Định mức và dung sai nhập theo gram.`}
+        description={`Mỗi lệnh ${BATCHES_PER_ORDER} lô, mỗi lô ${MATERIALS_PER_BATCH} nguyên liệu. Định mức và dung sai nhập theo gram.`}
         actions={
           <Button variant="primary" icon={Plus} data-open-order={NEW} onClick={() => openForm(NEW)}>
             Tạo lệnh sản xuất
@@ -208,7 +208,7 @@ function OrderForm({ order, onClose }: { order: ProductionOrder | null; onClose:
           title={`Công thức BOM (${MATERIALS_PER_BATCH} nguyên liệu / lô)`}
           description={
             <>
-              Định mức lý thuyết và khoảng dung sai cân [min, max] cho phép (BR-PRD-02). Dạng nhập % hay tuyệt đối đang chờ BA chốt (docs/06 §G.4) — hiện nhập trực tiếp min/max theo gram.
+              Định mức lý thuyết và khoảng dung sai cân [min, max] cho phép, nhập theo gram.
             </>
           }
         >

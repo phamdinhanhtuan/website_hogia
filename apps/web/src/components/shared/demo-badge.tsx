@@ -8,7 +8,7 @@ export function DataModeBadge({ mode, className }: { mode: DataMode; className?:
     return (
       <span
         className={cn('inline-flex items-center gap-1.5 rounded-full border border-warning bg-warning-soft px-3 py-1 text-label text-warning-fg whitespace-nowrap', className)}
-        title="Dữ liệu mẫu cục bộ — không kết nối Backend nghiệp vụ"
+        title="Số liệu hiển thị là dữ liệu mẫu"
       >
         <DatabaseZap aria-hidden className="size-4" />
         Dữ liệu demo

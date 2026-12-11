@@ -137,6 +137,7 @@ function LotDetail({ lot, onBack }: { lot: Lot; onBack: () => void }) {
   return (
     <TabletScreen
       title={lot.lotCode}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={<BackAction onClick={onBack} />}
@@ -179,7 +180,7 @@ function LotDetail({ lot, onBack }: { lot: Lot; onBack: () => void }) {
         </Panel>
       </div>
       <ConfirmDialog open={open} tone="confirm" title="Duyệt chuyển biệt trữ QC?" confirmLabel="Duyệt chuyển biệt trữ QC" loading={busy} onCancel={() => setOpen(false)} onConfirm={approve}>
-        {lot.lotCode} ({lot.bagCount} bao) chuyển <b>Biệt trữ QC — Tem Vàng</b>, khóa xuất cứng cho tới khi QC có kết luận (BR-QC-01).
+        {lot.lotCode} ({lot.bagCount} bao) chuyển <b>Biệt trữ QC — Tem Vàng</b>, khóa xuất cứng cho tới khi QC có kết luận.
       </ConfirmDialog>
     </TabletScreen>
   );

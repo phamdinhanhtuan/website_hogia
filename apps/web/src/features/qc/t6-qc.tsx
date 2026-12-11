@@ -94,6 +94,7 @@ function QcDetail({ lot, onBack }: { lot: Lot; onBack: () => void }) {
   return (
     <TabletScreen
       title={lot.lotCode}
+      onBack={onBack}
       actionBar={
         <ActionBar
           left={<BackAction onClick={onBack} />}
@@ -133,10 +134,10 @@ function QcDetail({ lot, onBack }: { lot: Lot; onBack: () => void }) {
         {!decided && <TextareaField label="Ghi chú kết quả kiểm nghiệm (tùy chọn)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="VD: Số phiếu kiểm nghiệm, chỉ tiêu không đạt" />}
       </div>
       <ConfirmDialog open={dialog === 'pass'} tone="confirm" title="Xác nhận QC Đạt?" confirmLabel="QC Đạt" loading={busy} onCancel={() => setDialog(null)} onConfirm={() => decide(true)}>
-        {lot.lotCode} chuyển <b>Tem Xanh</b>, mở khóa khối lượng còn lại để xuất kho (BR-QC-02).
+        {lot.lotCode} chuyển <b>Tem Xanh</b>, mở khóa khối lượng còn lại để xuất kho.
       </ConfirmDialog>
       <ConfirmDialog open={dialog === 'fail'} tone="danger" title="Xác nhận QC Không đạt?" confirmLabel="QC Không đạt" loading={busy} onCancel={() => setDialog(null)} onConfirm={() => decide(false)}>
-        Lô {lot.lotCode} sẽ chuyển <b>Tem Đỏ và khóa vĩnh viễn</b>. Không thể hoàn tác (BR-QC-03).
+        Lô {lot.lotCode} sẽ chuyển <b>Tem Đỏ và khóa vĩnh viễn</b>. Không thể hoàn tác.
       </ConfirmDialog>
     </TabletScreen>
   );

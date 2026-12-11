@@ -16,7 +16,7 @@ export function PcFeatureScreen({ slug }: { slug: string }) {
     <RoleGate screen={screen}>
       {mode === 'api' ? (
         <>
-          <PageHeader title={screen.title} description={`${screen.code} · ${screen.wbs}`} />
+          <PageHeader title={screen.title} />
           <ApiPendingNotice endpoints={endpoints} />
         </>
       ) : (

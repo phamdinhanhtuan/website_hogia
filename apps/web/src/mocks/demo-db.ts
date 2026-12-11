@@ -232,7 +232,7 @@ function audit(
     summary,
     before,
     after,
-    ip: '— (demo, IP do Backend ghi)',
+    ip: '—',
     device: device(),
   });
 }

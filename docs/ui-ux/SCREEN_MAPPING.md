@@ -114,7 +114,7 @@ Ký hiệu nút: P = Primary, C = Confirm, D = Danger, W = Warning, S = Secondar
 | Bảng Mã lô / NL / Tồn còn / HSD / Trạng thái / Cảnh báo, sắp xếp, phân trang 20/50/100 | 06 P1, 06 "Bảng chuẩn" | UC24 | BR-DSH-01, BR-WGT-02 | |
 | Bộ lọc NL, trạng thái, mức cảnh báo, khoảng HSD · [Xóa lọc (G)] [Áp dụng (P)] cuối phải | 06 P1, 04 §2.2 | UC24 | — | |
 | [Xuất CSV (S)] — gram số nguyên, UTF-8 BOM | 06 P1 | UC05 | BR-API-01, BR-WGT-01 | |
-| [Xuất Excel (S)] khóa kèm lý do | 06 P1 | UC05 | BR-API-01 | Q-UI-11 |
+| [Xuất Excel (S)] — chưa hiển thị trên giao diện cho tới khi duyệt thư viện Excel | 06 P1 | UC05 | BR-API-01 | Q-UI-11 |
 
 ## P2 — Truy xuất 2 chiều (`features/trace/p2-trace.tsx`)
 

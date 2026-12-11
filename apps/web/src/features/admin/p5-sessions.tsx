@@ -33,7 +33,7 @@ export function P5Sessions() {
     {
       key: 's',
       header: 'Trạng thái',
-      cell: (r) => (Date.now() - r.lastActivity < IDLE_TIMEOUT_MS ? <span className="font-semibold text-success">Hoạt động</span> : <span className="text-warning-fg">Đã khóa do không thao tác 15 phút (BR-AUTH-03)</span>),
+      cell: (r) => (Date.now() - r.lastActivity < IDLE_TIMEOUT_MS ? <span className="font-semibold text-success">Hoạt động</span> : <span className="text-warning-fg">Đã khóa do không thao tác 15 phút</span>),
     },
     {
       key: 'act',
@@ -51,7 +51,7 @@ export function P5Sessions() {
 
   return (
     <>
-      <PageHeader title="Phiên làm việc" description="Mỗi tài khoản chỉ 1 phiên hoạt động (BR-AUTH-02). Danh sách tự cập nhật khi có đăng nhập/đóng phiên ở tab khác." />
+      <PageHeader title="Phiên làm việc" description="Mỗi tài khoản chỉ 1 phiên hoạt động. Danh sách tự cập nhật khi có đăng nhập/đóng phiên ở tab khác." />
       <DataTable caption="Phiên làm việc đang mở" columns={columns} rows={rows} rowKey={(r) => r.username} empty={<EmptyState icon={MonitorX} title="Không có phiên nào đang mở" />} />
       <ConfirmDialog
         open={!!target}

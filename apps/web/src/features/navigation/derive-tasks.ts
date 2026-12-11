@@ -104,14 +104,14 @@ export function notificationsFor(db: DemoDb, roles: Role[]): DemoNotification[] 
   }
   for (const l of db.lots) {
     if (l.status === LotStatus.QUARANTINE && qcWaitingDays(l) > QC_PENDING_WARNING_DAYS) {
-      all.push({ id: `qc-${l.lotCode}`, title: `Lô chờ QC quá ${QC_PENDING_WARNING_DAYS} ngày — ${l.lotCode}`, detail: 'Cron 00:00 gắn cờ cảnh báo (BR-JOB-03)', at: `${DEMO_TODAY}T00:00:00+07:00`, tone: 'warning', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
+      all.push({ id: `qc-${l.lotCode}`, title: `Lô chờ QC quá ${QC_PENDING_WARNING_DAYS} ngày — ${l.lotCode}`, detail: 'Quá hạn chờ kết luận kiểm nghiệm', at: `${DEMO_TODAY}T00:00:00+07:00`, tone: 'warning', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
     }
     const left = daysBetween(DEMO_TODAY, l.expDate);
     const live = l.status !== LotStatus.REJECTED && db.bags.some((b) => b.lotCode === l.lotCode && b.remainingG > 0);
     if (live && left < 0) {
-      all.push({ id: `ex-${l.lotCode}`, title: `Lô quá hạn — ${l.lotCode} ${l.materialName}`, detail: 'Bao còn tồn chuyển EXPIRED, khóa xuất (BR-JOB-01)', at: `${l.expDate}T00:00:00+07:00`, tone: 'danger', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
+      all.push({ id: `ex-${l.lotCode}`, title: `Lô quá hạn — ${l.lotCode} ${l.materialName}`, detail: 'Bao còn tồn chuyển EXPIRED, khóa xuất', at: `${l.expDate}T00:00:00+07:00`, tone: 'danger', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
     } else if (live && left < NEAR_EXPIRY_DAYS && l.status === LotStatus.AVAILABLE) { // BR-JOB-02: còn < 90 ngày
-      all.push({ id: `ne-${l.lotCode}`, title: `Lô cận hạn ${left} ngày — ${l.lotCode}`, detail: `${l.materialName} · HSD ${formatDate(l.expDate)} (BR-JOB-02)`, at: `${DEMO_TODAY}T00:00:00+07:00`, tone: 'warning', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
+      all.push({ id: `ne-${l.lotCode}`, title: `Lô cận hạn ${left} ngày — ${l.lotCode}`, detail: `${l.materialName} · HSD ${formatDate(l.expDate)}`, at: `${DEMO_TODAY}T00:00:00+07:00`, tone: 'warning', roles: [Role.TRUONG_KHO, Role.QC, Role.ADMIN] });
     }
   }
   return all.filter((n) => hasAnyRole(roles, n.roles)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
