@@ -121,7 +121,7 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
 | URL công khai | https://websitehogia.vercel.app (vào thẳng `/login`) |
 | Project | Vercel `website-hogia`, Root Directory `apps/web`, Node 22.x, framework Next.js |
 | Biến môi trường | `NEXT_PUBLIC_DATA_MODE=demo` (Production + Preview), không có biến bí mật nào |
-| Deployment | `dpl_2wWPA83zd82gdSLBxe3F8q6Z98vY`, commit `37f52c4`, trạng thái READY, đã gán tên miền trên |
+| Deployment | `dpl_8p461ht5hEDgLgvLtgWbBkxtdwHa`, commit `26ad6f7`, trạng thái READY, đã gán tên miền trên (11/12/2026). Bản trước: `dpl_EvqxZwEBpnd5vv79gNHM758mFee4` (`ca5bf50`), `dpl_2wWPA83zd82gdSLBxe3F8q6Z98vY` (`37f52c4`) |
 | Bảo mật | CSP `connect-src 'self'`, `frame-ancestors 'self'`, HSTS, `nosniff`, `Referrer-Policy: same-origin`, `X-Robots-Tag: noindex` và `robots.txt` chặn lập chỉ mục |
 
 **Lưu ý vận hành.**
@@ -136,7 +136,7 @@ Lý do chọn từng công nghệ và các phương án đã loại: [TECHNICAL_
 |-----|---------|
 | Repository | https://github.com/phamdinhanhtuan/website_hogia (private) |
 | Nhánh | `develop`, nối tiếp `main` (`9e9a642`, commit khởi tạo cũ); `main` giữ nguyên, chưa merge |
-| Commit | `d54959e` mã nguồn monorepo · `37f52c4` sửa build Vercel · commit kế tiếp: báo cáo này |
+| Commit | `d54959e` mã nguồn monorepo · `37f52c4` sửa build Vercel · `204d986` báo cáo · `ca5bf50` hoàn thiện giao diện trình diễn · `26ad6f7` sửa tràn ngang Tablet 768px |
 | Trạng thái | Đã push, đã kiểm tra trên GitHub (`gh api …/branches`). Cây file trên `develop` không có `.env`, `node_modules`, `.next`, `dist`, `.claude/`; chỉ có `.env.example` chứa giá trị mẫu |
 
 Đưa vào `main` cần một PR `develop → main`. Theo [07-git-workflow.md](07-git-workflow.md), PR này cần tech lead duyệt.
